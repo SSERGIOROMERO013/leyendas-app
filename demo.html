@@ -1685,8 +1685,8 @@ function stepAction(s,cls){const a=String(s.action_url||''),lb=esc(s.action_labe
  if(a.startsWith('#'))return `<a class="${cls}" href="${esc(a)}">${lb}</a>`;
  const u=safeUrl(a);return u?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${lb} ↗</a>`:''}
 async function routeData(){try{const p=await rpc('sync_route');if(p){await refreshStats();toast('+'+p+' pts · Pasos de tu ruta completados')}}catch(e){}
- const [mods,steps,prog]=await Promise.all([q(sb.from('route_modules').select('*').order('position')),q(sb.from('route_steps').select('*').order('position')),q(sb.from('route_progress').select('step_id').eq('user_id',ME.id))]);
- const noVid=!safeUrl(SET.welcome_video_url),done=new Set(prog.map(p=>p.step_id)),ordered=[];mods.forEach(m=>steps.filter(s=>s.module_id===m.id&&!(noVid&&s.auto==='video')).sort((a,b)=>a.position-b.position).forEach(s=>ordered.push(s)));
+ const [mods,steps,prog,nc]=await Promise.all([q(sb.from('route_modules').select('*').order('position')),q(sb.from('route_steps').select('*').order('position')),q(sb.from('route_progress').select('step_id').eq('user_id',ME.id)),sb.from('classes').select('id',{count:'exact',head:true}).then(r=>r.count??1,()=>1)]);
+ const noVid=!safeUrl(SET.welcome_video_url),done=new Set(prog.map(p=>p.step_id)),ordered=[];mods.forEach(m=>steps.filter(s=>s.module_id===m.id&&!(noVid&&s.auto==='video')&&!(nc===0&&s.auto==='class')).sort((a,b)=>a.position-b.position).forEach(s=>ordered.push(s)));
  const next=ordered.find(s=>!done.has(s.id))||null,pct=ordered.length?Math.round(done.size/ordered.length*100):0;return{mods,steps:ordered,done,next,pct}}
 function liveOpen(L){return Date.now()>new Date(L.starts_at).getTime()-15*60e3}
 function classNotice(L){const d=new Date(L.starts_at),today=d.toLocaleDateString('en-CA',{timeZone:TZL})===todayKey(),open=liveOpen(L)&&safeUrl(L.meet_url);
