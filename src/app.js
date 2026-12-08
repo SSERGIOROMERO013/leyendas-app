@@ -44,13 +44,35 @@ const fdate=(d,o)=>new Date(d).toLocaleString('es',{...o,timeZone:TZL});
 
 /* ---------- login ---------- */
 async function loadCountries(){try{return await q(sb.from('countries').select('*').order('position'))}catch(e){return[]}}
-$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const em=$('#email').value.trim().toLowerCase();if(!em)return;const b=$('#loginBtn');b.disabled=true;b.textContent='Enviando...';
- const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
- b.disabled=false;b.textContent='Enviarme el enlace';
- if(error){$('#loginMsg').innerHTML=/database|autorizado|saving/i.test(error.message)?'⚠️ Este correo no está autorizado. Pídele al equipo de Leyendas Ecom que lo agregue.':'⚠️ '+esc(error.message);$('#loginMsg').hidden=false;return}
- $('#loginMsg').innerHTML=`✅ Te enviamos un enlace a <b>${esc(em)}</b>. Ábrelo desde este mismo dispositivo para entrar. Revisa también la carpeta de spam.`;$('#loginMsg').hidden=false});
-
-sb.auth.onAuthStateChange((ev,session)=>{if(session&&!ME)boot(session);if(!session&&ev==='SIGNED_OUT'){ME=null;$('#app').hidden=true;$('#login').hidden=false}});
+let LMODE='in';
+const lmsg=(h)=>{$('#loginMsg').innerHTML=h;$('#loginMsg').hidden=!h};
+function setLMode(m){LMODE=m;document.querySelectorAll('#loginMode button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));$('#loginBtn').textContent=m==='new'?'Crear mi contraseña y entrar':'Entrar';$('#passLbl').textContent=m==='new'?'Crea tu contraseña':'Tu contraseña';$('#pass').autocomplete=m==='new'?'new-password':'current-password';lmsg('')}
+document.querySelectorAll('#loginMode button').forEach(x=>x.addEventListener('click',()=>setLMode(x.dataset.m)));
+const NOAUTH='⚠️ Este correo no está autorizado. Pídele al equipo de Leyendas Ecom que lo agregue.';
+$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const em=$('#email').value.trim().toLowerCase(),pw=$('#pass').value;if(!em||!pw)return;
+ if(pw.length<6){lmsg('⚠️ La contraseña debe tener mínimo 6 caracteres.');return}
+ const b=$('#loginBtn'),t=b.textContent;b.disabled=true;b.textContent='Un momento...';lmsg('');
+ let r;
+ if(LMODE==='new'){r=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});
+  if(!r.error&&r.data&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0)r={error:{message:'already'}};
+  if(!r.error&&!r.data.session){r=await sb.auth.signInWithPassword({email:em,password:pw})}}
+ else r=await sb.auth.signInWithPassword({email:em,password:pw});
+ b.disabled=false;b.textContent=t;
+ const er=r.error&&r.error.message||'';
+ if(!er)return;
+ if(/database|autorizado|saving/i.test(er))lmsg(NOAUTH);
+ else if(/already|registered|exists/i.test(er))lmsg('Este correo ya tiene cuenta. Toca <b>Entrar</b> y usa tu contraseña. Si no la recuerdas o nunca creaste una, toca <b>Olvidé mi contraseña</b>.');
+ else if(/invalid login|credentials/i.test(er))lmsg('⚠️ Correo o contraseña incorrectos. Si es tu primera vez, toca <b>Primera vez</b>. Si no recuerdas la contraseña, toca <b>Olvidé mi contraseña</b>.');
+ else if(/confirm/i.test(er))lmsg('⚠️ Tu correo aún no está confirmado. Escríbele al equipo de Leyendas Ecom.');
+ else if(/rate|limit/i.test(er))lmsg('⚠️ Demasiados intentos seguidos. Espera unos minutos y vuelve a intentar.');
+ else lmsg('⚠️ '+esc(er))});
+$('#forgot').addEventListener('click',async e=>{e.preventDefault();const em=$('#email').value.trim().toLowerCase();if(!em){lmsg('Escribe primero tu correo arriba y vuelve a tocar <b>Olvidé mi contraseña</b>.');$('#email').focus();return}
+ const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+ if(error){lmsg(/rate|limit/i.test(error.message)?'⚠️ Ya se enviaron muchos correos en esta hora. Intenta más tarde o pídele al equipo que te ayude.':'⚠️ '+esc(error.message));return}
+ lmsg(`✅ Te enviamos un correo a <b>${esc(em)}</b> para crear una contraseña nueva. Revisa también spam.`)});
+function askNewPassword(){modal(`<div class="box" role="dialog" aria-label="Nueva contraseña"><div class="body" style="display:grid;gap:14px"><h2 style="margin:0">Crea tu nueva contraseña</h2><div class="field"><label for="np">Contraseña nueva</label><input id="np" type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres"></div><button class="btn" id="npSave">Guardar contraseña</button></div></div>`,false);
+ $('#npSave').addEventListener('click',async()=>{const pw=$('#np').value;if(pw.length<6){toast('Mínimo 6 caracteres');return}const {error}=await sb.auth.updateUser({password:pw});if(error){toast(error.message);return}closeModal();toast('Contraseña guardada ✅')})}
+sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(askNewPassword,600);if(session&&!ME)boot(session);if(!session&&ev==='SIGNED_OUT'){ME=null;$('#app').hidden=true;$('#login').hidden=false}});
 (async()=>{const {data}=await sb.auth.getSession();if(data.session)boot(data.session);else{$('#login').hidden=false}})();
 
 async function boot(session){
