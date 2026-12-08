@@ -33,12 +33,24 @@ function av(name,url,cls){const u=safeUrl(url)||(/^blob:/.test(url||"")?url:"");
 const NIVELES=[['Aprendiz',0],['Explorador',300],['Vendedor',800],['Escalador',1600],['Maestro',3000],['Leyenda',5000]];
 function level(xp){let i=0;NIVELES.forEach((n,k)=>{if(xp>=n[1])i=k});const nx=NIVELES[i+1];return{i,name:NIVELES[i][0],pct:nx?Math.round((xp-NIVELES[i][1])/(nx[1]-NIVELES[i][1])*100):100,next:nx?nx[1]:NIVELES[i][1],nextName:nx?nx[0]:'Máximo'}}
 function ytId(u){u=String(u||'').trim();const m=u.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:'')}
-function ytEmbed(u,auto){u=String(u||'').trim();const id=ytId(u);if(id)return'https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&playsinline=1'+(auto?'&autoplay=1':'');u=safeUrl(u);const m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(m)return'https://player.vimeo.com/video/'+m[1]+(auto?'?autoplay=1':'');return''}
+function ytEmbed(u,auto){u=String(u||'').trim();const id=ytId(u);if(id)return'https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(auto?'&autoplay=1':'');u=safeUrl(u);const m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(m)return'https://player.vimeo.com/video/'+m[1]+(auto?'?autoplay=1':'');return''}
 const ytThumb=(u,hq)=>{const id=ytId(u);return id?'https://i.ytimg.com/vi/'+id+'/'+(hq?'maxresdefault':'hqdefault')+'.jpg':''};
 function coverOf(c){return safeUrl(c.cover_url)||ytThumb(c.video_url)}
 function domainOf(u){try{return new URL(safeUrl(u)).hostname.replace(/^www\./,'')}catch(e){return''}}
 const favicon=u=>{const d=domainOf(u);return d?'https://www.google.com/s2/favicons?domain='+d+'&sz=128':''};
 function player(u,title,auto){const emb=ytEmbed(u,auto);return emb?`<div class="player"><iframe src="${esc(emb)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${esc(title||'Video')}"></iframe></div>`:''}
+/* detecta cuando el video de YouTube se vio de verdad (80% del tiempo reproducido) */
+const WATCH={};let WID=0;
+function ytWatch(fr,onDone){if(!fr)return;const id='yt'+(++WID);fr.id=id;let fired=false,dur=0,prev=null,seen=0;
+ WATCH[id]=info=>{if(fired)return;if(info.duration)dur=info.duration;const t=info.currentTime;
+  if(typeof t==='number'){if(prev!==null&&t>prev&&t-prev<3)seen+=t-prev;prev=t}
+  if(dur>0&&seen>=dur*0.8){fired=true;delete WATCH[id];onDone()}};
+ const hello=()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id,channel:'widget'}),'*')}catch(e){}};
+ fr.addEventListener('load',()=>{hello();let k=0;const iv=setInterval(()=>{if(fired||!document.body.contains(fr)||++k>15){clearInterval(iv);return}hello()},1000)})}
+window.addEventListener('message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(_){return}if(!/(^|\.)youtube(-nocookie)?\.com$/.test(h))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}if(d&&d.id&&WATCH[d.id]&&d.info)WATCH[d.id](d.info)});
+async function afterAuto(msg){let p=0;try{p=await rpc('sync_route')||0}catch(e){}await refreshStats();const t=[msg,p?'+'+p+' pts de tu ruta':''].filter(Boolean).join(' · ');if(t)toast(t)}
+const isAuto=s=>!!(s.auto||s.class_id);
+const autoHint=s=>s.auto==='video'?'Se marca solo cuando ves el video completo':s.auto==='avatar'?'Se marca solo cuando subes tu foto':s.auto==='class'?'Se marca solo cuando terminas una clase':s.auto==='question'?'Se marca solo cuando le escribes al equipo':s.auto==='attend'?'Se marca solo cuando asistes a una clase en vivo':'Se marca solo cuando terminas la clase';
 const TZL=Intl.DateTimeFormat().resolvedOptions().timeZone||TZ;
 const fdate=(d,o)=>new Date(d).toLocaleString('es',{...o,timeZone:TZL});
 
@@ -134,7 +146,7 @@ async function route(){let v=(location.hash||'#inicio').slice(1);if(!L[v]||(v===
 /* ---------- encabezado + cómo funciona ---------- */
 const HOW={
  inicio:['Mira cuál es tu siguiente paso','Toca lo que quieras hacer hoy','Abre el cofre de regalo cada día'],
- ruta:['Abre el módulo que está en rojo','Toca el botón de cada paso para hacerlo','Cuando termines, toca "Ya lo hice" y ganas +30 pts'],
+ ruta:['Abre el módulo que está en rojo','Toca el botón de cada paso para hacerlo','Los puntos se suman solos cuando haces cada paso'],
  clases:['Toca una clase y mírala aquí mismo','Martes y jueves entra a la clase en vivo','Cada clase vista te da +50 pts'],
  productos:['El equipo sube productos que ya funcionan','Mira por qué es ganador y cuánto deja','Toca "Calcular" para ver cuánto ganarías'],
  calculadoras:['Elige tu país','Escribe a cuánto vendes y cuánto te cuesta','Mira abajo si ganas o pierdes dinero'],
@@ -167,7 +179,8 @@ function stepAction(s,cls){const a=String(s.action_url||''),lb=esc(s.action_labe
  if(a.startsWith('setting:')){const u=safeUrl(SET[a.slice(8)]);return u?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${lb} ↗</a>`:''}
  if(a.startsWith('#'))return `<a class="${cls}" href="${esc(a)}">${lb}</a>`;
  const u=safeUrl(a);return u?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${lb} ↗</a>`:''}
-async function routeData(){const [mods,steps,prog]=await Promise.all([q(sb.from('route_modules').select('*').order('position')),q(sb.from('route_steps').select('*').order('position')),q(sb.from('route_progress').select('step_id').eq('user_id',ME.id))]);
+async function routeData(){try{const p=await rpc('sync_route');if(p){await refreshStats();toast('+'+p+' pts · Pasos de tu ruta completados')}}catch(e){}
+ const [mods,steps,prog]=await Promise.all([q(sb.from('route_modules').select('*').order('position')),q(sb.from('route_steps').select('*').order('position')),q(sb.from('route_progress').select('step_id').eq('user_id',ME.id))]);
  const done=new Set(prog.map(p=>p.step_id)),ordered=[];mods.forEach(m=>steps.filter(s=>s.module_id===m.id).sort((a,b)=>a.position-b.position).forEach(s=>ordered.push(s)));
  const next=ordered.find(s=>!done.has(s.id))||null,pct=ordered.length?Math.round(done.size/ordered.length*100):0;return{mods,steps:ordered,done,next,pct}}
 function liveOpen(L){return Date.now()>new Date(L.starts_at).getTime()-15*60e3}
@@ -199,7 +212,7 @@ ${ME.avatar_url?'':`<button class="panel welcome" data-act="profile"><span class
  <div class="two">
  <section class="panel nextstep" aria-label="Tu siguiente paso">${nx?`<div class="eyebrow">Tu siguiente paso · ${stepN} de ${rd.steps.length}</div>
   <h3>${esc(nx.title)}</h3>${nx.description?`<p>${esc(nx.description)}</p>`:''}
-  <div class="row">${stepAction(nx)}<button class="btn ghost" data-act="step" data-id="${nx.id}">Ya lo hice</button></div>
+  <div class="row">${stepAction(nx)}${isAuto(nx)?`<span class="meta">✨ ${autoHint(nx)} · +30 pts</span>`:`<button class="btn ghost" data-act="step" data-id="${nx.id}">Marcar como hecho</button>`}</div>
   <div class="progress"><div class="bar thin"><i style="width:${rd.pct}%"></i></div><a href="#ruta">Módulo ${mi+1}: ${esc(rd.mods[mi].title)} · ver ruta →</a></div>`
   :`<div class="eyebrow">Ruta completa</div><h3>¡Terminaste la ruta!</h3><p>Ahora a escalar: busca tu próximo producto ganador y calcula tu ganancia.</p><div class="row"><a class="btn" href="#productos">Ver productos</a><a class="btn ghost" href="#calculadoras">Abrir calculadora</a></div>`}</section>
  ${NEXT_LIVE?liveCard(NEXT_LIVE,attended):`<div class="panel livecard"><div class="eyebrow">Clases en vivo</div><h3>Martes y jueves</h3><p class="meta">Pronto el equipo publica la próxima clase.</p></div>`}
@@ -225,8 +238,8 @@ R.ruta=async()=>{const rd=await routeData(),{mods,steps,done,next}=rd;const ss=m
  function modHtml(m,mi){const st=ss(m),dn=mdone(m),locked=mi>cur&&!st.some(s=>done.has(s.id)),n=st.filter(s=>done.has(s.id)).length;
   return `<details class="tmod ${dn?'complete':''} ${locked?'locked':''} ${mi===cur?'current':''}" ${mi===cur?'open':''}><summary><div class="mnum">${dn?'✓':mi+1}</div><div class="mt"><div class="eyebrow">Módulo ${mi+1}${mi===cur?' · estás aquí':''}</div><h3>${esc(m.title)}</h3><div class="meta">${esc(m.description||'')}</div></div><span class="pill ${dn?'teal':''} num">${n}/${st.length}</span><span class="chev" aria-hidden="true">⌄</span></summary>
   ${locked?'<div class="meta lockmsg">🔒 Se abre al terminar el módulo anterior. Puedes mirar los pasos, pero hazlos en orden.</div>':''}
-  <div class="tsteps">${st.map((s,i)=>{const d=done.has(s.id),isN=next&&s.id===next.id;return `<div class="tstep ${d?'done':''} ${isN?'next':''}"><button class="chk" ${d?'disabled':''} data-act="step" data-id="${s.id}" aria-label="Marcar hecho: ${esc(s.title)}">${d?'✓':i+1}</button><div class="txt"><b>${esc(s.title)}</b>${isN?' <span class="pill hot">SIGUIENTE</span>':''}${s.description?`<p>${esc(s.description)}</p>`:''}
-   <div class="row">${locked?'':stepAction(s,d?'btn ghost sm':'btn sm')}${d?'<span class="watched">✓ Hecho</span>':locked?'':`<button class="btn ghost sm" data-act="step" data-id="${s.id}">Ya lo hice · +30</button>`}</div></div></div>`}).join('')}</div></details>`}};
+  <div class="tsteps">${st.map((s,i)=>{const d=done.has(s.id),isN=next&&s.id===next.id;return `<div class="tstep ${d?'done':''} ${isN?'next':''}"><button class="chk" ${d||isAuto(s)?'disabled':''} data-act="step" data-id="${s.id}" aria-label="Marcar hecho: ${esc(s.title)}">${d?'✓':i+1}</button><div class="txt"><b>${esc(s.title)}</b>${isN?' <span class="pill hot">SIGUIENTE</span>':''}${s.description?`<p>${esc(s.description)}</p>`:''}
+   <div class="row">${locked?'':stepAction(s,d?'btn ghost sm':'btn sm')}${d?'<span class="watched">✓ Hecho</span>':locked?'':isAuto(s)?`<span class="meta">✨ ${autoHint(s)} · +30 pts</span>`:`<button class="btn ghost sm" data-act="step" data-id="${s.id}">Marcar como hecho</button>`}</div></div></div>`}).join('')}</div></details>`}};
 
 function classCard(c,w){const img=coverOf(c);return `<article class="card" data-q="${esc((c.title+' '+(c.category||'')+' '+(c.description||'')).toLowerCase())}"><button class="cover c${1+c.id%6}" data-act="openClass" data-id="${c.id}" aria-label="Ver ${esc(c.title)}">${img?`<img class="cimg" src="${esc(img)}" alt="" loading="lazy" data-fb>`:''}<span class="badge pill">${esc(c.category||'Clase')}</span>${img?'':`<img class="cph" src="${LOGO}" alt="">`}<span class="play"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l14 8-14 8z"/></svg></span></button>
  <div class="body"><h4>${esc(c.title)}</h4><div class="meta"><span>${esc(c.duration||'')}</span>${w?'<span class="watched">✓ Vista</span>':'<span class="pill gold">+50 pts</span>'}</div></div></article>`}
@@ -247,9 +260,10 @@ async function openClass(id){const c=CLASS_CACHE[id]||(await q(sb.from('classes'
  modal(`<div class="box wide" role="dialog" aria-label="${esc(c.title)}">${pl||`<div class="cover c${1+c.id%6}"><span class="ttl">${esc(c.title)}</span></div>`}
  <div class="body"><div class="meta"><span class="pill">${esc(c.category||'Clase')}</span><span>${esc(c.duration||'')}</span></div><h3 style="font-size:20px">${esc(c.title)}</h3>${c.description?`<p class="meta" style="margin:0">${esc(c.description)}</p>`:''}
  ${!pl&&url?`<a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">Abrir el video ↗</a>`:''}${!url?'<p class="meta" style="margin:0">El equipo aún no ha subido el video de esta clase.</p>':''}
- <div style="display:flex;gap:8px;flex-wrap:wrap">${w?'<span class="watched">✓ Ya viste esta clase</span>':`<button class="btn" data-act="watch" data-id="${id}">✓ Terminé la clase · +50 pts</button>`}${nxt?`<button class="btn ghost" data-act="openClass" data-id="${nxt.id}">Siguiente clase →</button>`:''}<button class="btn ghost" data-act="close">Cerrar</button></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">${w?'<span class="watched">✓ Ya viste esta clase</span>':ytId(c.video_url)?'<span class="meta" id="watchHint">▶ Mira la clase completa y ganas +50 pts automáticamente</span>':url?`<button class="btn" data-act="watch" data-id="${id}">✓ Terminé la clase · +50 pts</button>`:''}${nxt?`<button class="btn ghost" data-act="openClass" data-id="${nxt.id}">Siguiente clase →</button>`:''}<button class="btn ghost" data-act="close">Cerrar</button></div>
  <form class="composer" style="padding:0;border:0" id="askForm"><input id="askIn" placeholder="¿Te quedó una duda? Pregúntale al equipo (+20 pts)" autocomplete="off" maxlength="2000"><button class="btn ghost">Preguntar</button></form></div></div>`);
- $('#askForm').onsubmit=async e=>{e.preventDefault();const v=$('#askIn').value.trim();if(v.length<3)return;try{const ok=await rpc('ask_question',{p_class:id,p_body:v});$('#askIn').value='';toast(ok?'+20 pts · Pregunta enviada al equipo':'Pregunta enviada al equipo');await refreshStats()}catch(er){toast(errMsg(er))}}}
+ $('#askForm').onsubmit=async e=>{e.preventDefault();const v=$('#askIn').value.trim();if(v.length<3)return;try{const ok=await rpc('ask_question',{p_class:id,p_body:v});$('#askIn').value='';$('#askIn').value='';await afterAuto(ok?'+20 pts · Pregunta enviada al equipo':'Pregunta enviada al equipo')}catch(er){toast(errMsg(er))}};
+ if(!w&&ytId(c.video_url))ytWatch(document.querySelector('#modal iframe'),async()=>{try{const ok=await rpc('mark_class_viewed',{p_class:id});const h=$('#watchHint');if(h)h.outerHTML='<span class="watched">✓ Clase completa</span>';await afterAuto(ok?'+50 pts · Clase completa':'')}catch(e){}})}
 
 let CALC=null;
 async function calcDefaults(){if(!CALC)CALC=await q(sb.from('calc_defaults').select('*').order('country'));return CALC}
@@ -351,7 +365,7 @@ function chatBox(msgs,title,sub,quick){return `<div class="chat"><header><img sr
  <div>${quick?`<div class="quick">${['Mi meta del mes es...','¿Me revisan mi tienda?','Tengo una duda con mis anuncios'].map(t=>`<button type="button" data-act="fill" data-id="${t}">${t}</button>`).join('')}</div>`:''}<form class="composer" id="composer"><input id="msgIn" placeholder="Escribe tu mensaje..." autocomplete="off" maxlength="4000"><button class="btn">Enviar</button></form></div></div>`}
 let chatSub=null;
 function bindChat(member){const box=$('#msgs');box.scrollTop=box.scrollHeight;
- $('#composer').onsubmit=async e=>{e.preventDefault();const v=$('#msgIn').value.trim();if(!v)return;$('#msgIn').value='';try{await q(sb.from('messages').insert({member_id:member,sender_id:ME.id,body:v}));await refreshChat(member)}catch(er){toast(errMsg(er))}};
+ $('#composer').onsubmit=async e=>{e.preventDefault();const v=$('#msgIn').value.trim();if(!v)return;$('#msgIn').value='';try{await q(sb.from('messages').insert({member_id:member,sender_id:ME.id,body:v}));await refreshChat(member);if(member===ME.id)afterAuto('')}catch(er){toast(errMsg(er))}};
  if(chatSub)sb.removeChannel(chatSub);chatSub=sb.channel('chat_'+member).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'member_id=eq.'+member},()=>refreshChat(member)).subscribe()}
 async function refreshChat(member){const msgs=await rpc('message_authors',{p_member:member});const box=$('#msgs');if(!box)return;const tmp=document.createElement('div');tmp.innerHTML=chatBox(msgs,'','',false);box.innerHTML=tmp.querySelector('#msgs').innerHTML;box.scrollTop=box.scrollHeight}
 
@@ -417,7 +431,7 @@ async function onboarding(step,data){data=data||{};const countries=step===2?awai
  `<img src="${LOGO}" alt="" width="72" height="72" style="border-radius:16px"><h3 style="font-size:26px">Bienvenido a Leyendas Ecom</h3>${videoCard()}<p style="margin:0;color:var(--muted)">Mira el mensaje de Sergio: la historia de la comunidad, su misión y lo que viene. Aquí tienes todo en un solo lugar: ruta paso a paso, clases en vivo martes y jueves, retos, ranking, beneficios y el equipo para tus dudas.</p><div><button class="btn" data-ob="1">Empezar</button></div>`,
  `<h3 style="font-size:22px">Arma tu perfil</h3><div class="pfhead"><label class="pfphoto" for="obF"><span id="obPv">${data.photoUrl?`<span class="avatar xl"><img src="${data.photoUrl}" alt=""></span>`:av(data.name||ME.name||'L',ME.avatar_url,'xl')}</span><span class="pfcam">Subir foto</span></label><input type="file" id="obF" accept="image/*" hidden><div class="meta">Sube una foto tuya (opcional). Así la comunidad te reconoce en el ranking y en los logros.</div></div><div class="field"><label for="obN">Nombre de tu perfil</label><input id="obN" value="${esc(data.name||ME.name||'')}" maxlength="40"></div><h3 style="font-size:20px">¿Cuál es tu meta ahora?</h3><div class="choice">${['Hacer mi primera venta','Escalar mi tienda','Aprender desde cero'].map(o=>`<button type="button" class="${data.goal===o?'on':''}" data-goal="${o}">${o}</button>`).join('')}</div><div><button class="btn" data-ob="2">Siguiente</button></div>`,
  `<h3 style="font-size:24px">¿De qué país eres?</h3><div class="field"><label for="obP">País</label><select id="obP">${countries.map(c=>`<option ${ME.country===c.name?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div><div><button class="btn" data-ob="3">Siguiente</button></div>`,
- `<span class="pill hot">RETO INICIAL</span><h3 style="font-size:24px">Completa "Empieza aquí"</h3><p style="margin:0;color:var(--muted)">Son 4 pasos para sacarle todo el provecho a la herramienta: mira el video, arma tu perfil, mira tu primera clase y hazle tu primera pregunta al equipo. Cada paso suma +30 pts, y al terminar ganas la insignia 🧭 Primeros pasos.</p><div><button class="btn" data-ob="done">Aceptar el reto</button></div>`][step];
+ `<span class="pill hot">RETO INICIAL</span><h3 style="font-size:24px">Completa "Empieza aquí"</h3><p style="margin:0;color:var(--muted)">Son 4 pasos para sacarle todo el provecho a la herramienta: mira el video, arma tu perfil, mira tu primera clase y hazle tu primera pregunta al equipo. Los puntos se suman solos cuando completas cada paso, y al terminar ganas la insignia 🧭 Primeros pasos.</p><div><button class="btn" data-ob="done">Aceptar el reto</button></div>`][step];
  modal(`<div class="box" role="dialog" aria-label="Bienvenida"><div class="body" style="padding:24px">${dots}${body}</div></div>`,false);
  if(step===1){const f=$('#obF');f.onchange=async()=>{const x=f.files[0];if(!x)return;try{data.photo=await squareJpeg(x,400);data.photoUrl=URL.createObjectURL(data.photo);$('#obPv').innerHTML=`<span class="avatar xl"><img src="${data.photoUrl}" alt=""></span>`}catch(e){toast('No pudimos leer esa imagen')}}}
  document.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{data.goal=b.dataset.goal;data.name=val('obN');onboarding(1,data)});
@@ -428,8 +442,9 @@ async function onboarding(step,data){data=data||{};const countries=step===2?awai
   onboarding(+n,data)});
  const v=document.querySelector('.box [data-act="video"]');if(v)v.onclick=()=>playVideo(()=>onboarding(step,data))}
 function playVideo(after){const emb=ytEmbed(SET.welcome_video_url);
- modal(`<div class="box" role="dialog" aria-label="Video de bienvenida">${emb?`<div style="aspect-ratio:16/9;max-width:100%"><iframe src="${esc(emb)}" style="width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen title="Video de bienvenida"></iframe></div>`:'<div class="video" style="border-radius:0;border:0"><span class="pill hot">MENSAJE DE SERGIO</span></div>'}<div class="body"><h3 style="font-size:22px">Por qué creé Leyendas Ecom</h3>${emb?'':'<p class="meta" style="margin:0">El video estará disponible muy pronto.</p>'}<div style="display:flex;gap:8px"><button class="btn" id="vidDone">${ME.welcome_video_seen?'Cerrar':'Ya lo vi · +50 pts'}</button></div></div></div>`,false);
- $('#vidDone').onclick=async()=>{if(!ME.welcome_video_seen){try{await rpc('mark_welcome_video');ME.welcome_video_seen=true;await refreshStats();toast('+50 pts · Video de bienvenida')}catch(e){}}closeModal();if(after)after();else route()}}
+ modal(`<div class="box" role="dialog" aria-label="Video de bienvenida">${emb?`<div style="aspect-ratio:16/9;max-width:100%"><iframe src="${esc(emb)}" style="width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen title="Video de bienvenida"></iframe></div>`:'<div class="video" style="border-radius:0;border:0"><span class="pill hot">MENSAJE DE SERGIO</span></div>'}<div class="body"><h3 style="font-size:22px">Por qué creé Leyendas Ecom</h3>${emb?'':'<p class="meta" style="margin:0">El video estará disponible muy pronto.</p>'}${emb&&!ME.welcome_video_seen?'<p class="meta" id="vidHint" style="margin:0">▶ Míralo completo y ganas +50 pts automáticamente.</p>':''}<div style="display:flex;gap:8px"><button class="btn" id="vidDone">${ME.welcome_video_seen||!emb?'Continuar':'Cerrar'}</button></div></div></div>`,false);
+ if(emb&&!ME.welcome_video_seen)ytWatch(document.querySelector('#modal iframe'),async()=>{try{await rpc('mark_welcome_video');ME.welcome_video_seen=true;const h=$('#vidHint');if(h)h.outerHTML='<span class="watched">✓ Video completo</span>';$('#vidDone').textContent='Continuar';await afterAuto('+50 pts · Video de bienvenida')}catch(e){}});
+ $('#vidDone').onclick=()=>{closeModal();if(after)after();else route()}}
 async function askAttendance(){const wd=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:TZ}).format(new Date()),dow=wd==='Tue'||wd==='Thu';
  if(!dow)return false;const k='asked_'+todayKey();if(local.get(k,false))return false;
  const start=new Date(todayKey()+'T00:00:00-05:00').toISOString(),end=new Date(todayKey()+'T23:59:59-05:00').toISOString();
@@ -541,7 +556,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  case 'video':playVideo();break;
  case 'chest':busy(async()=>{const n=await rpc('open_chest');ME.last_chest=todayKey();await refreshStats();toast(n?`+${n} pts · Cofre del día`:'Ya abriste el cofre de hoy');route()});break;
  case 'attend':busy(async()=>{await rpc('mark_attendance',{p_session:+id});await refreshStats();toast('+100 pts · Asistencia marcada');route()});break;
- case 'step':busy(async()=>{const ok=await rpc('complete_route_step',{p_step:+id});await refreshStats();if(ok)toast('+30 pts · Paso de la ruta');route()});break;
+ case 'step':busy(async()=>{try{const ok=await rpc('complete_route_step',{p_step:+id});await refreshStats();toast(ok?'+30 pts · Paso de la ruta':'Paso marcado ✓')}catch(e){toast(errMsg(e))}route()});break;
  case 'openClass':openClass(+id);break;
  case 'watch':busy(async()=>{const ok=await rpc('mark_class_viewed',{p_class:+id});await refreshStats();if(ok)toast('+50 pts · Clase vista');closeModal();route()});break;
  case 'ctab':local.set('ctab',id);route();break;

@@ -322,7 +322,8 @@
    "title": "Confirma pedidos por WhatsApp",
    "description": "Confirmar reduce las devoluciones. Un bot te ayuda.",
    "action_label": "Ver bots",
-   "action_url": "#herramientas"
+   "action_url": "#herramientas",
+   "auto": null
   },
   {
    "id": 1,
@@ -331,7 +332,8 @@
    "title": "Mira el video de bienvenida",
    "description": "Sergio te cuenta la historia y cómo funciona todo.",
    "action_label": "Ver el video",
-   "action_url": "video"
+   "action_url": "video",
+   "auto": "video"
   },
   {
    "id": 8,
@@ -340,7 +342,8 @@
    "title": "Abre Shopify con 3 meses gratis",
    "description": "Usa el link de la comunidad para no pagar los primeros meses.",
    "action_label": "Ver herramienta",
-   "action_url": "#herramientas"
+   "action_url": "#herramientas",
+   "auto": null
   },
   {
    "id": 11,
@@ -350,7 +353,8 @@
    "description": "Crea tu primera campaña paso a paso.",
    "action_label": "Ver clases",
    "action_url": "#clases",
-   "class_id": 4
+   "class_id": 4,
+   "auto": null
   },
   {
    "id": 5,
@@ -360,7 +364,8 @@
    "description": "Aprende a reconocer un producto que se vende solo.",
    "action_label": "Ver clases",
    "action_url": "#clases",
-   "class_id": 2
+   "class_id": 2,
+   "auto": null
   },
   {
    "id": 9,
@@ -369,7 +374,8 @@
    "title": "Arma una tienda que convierte",
    "description": "Diseño, textos y fotos que generan confianza.",
    "action_label": "Ver clases",
-   "action_url": "#clases"
+   "action_url": "#clases",
+   "auto": null
   },
   {
    "id": 2,
@@ -378,7 +384,8 @@
    "title": "Arma tu perfil con nombre y foto",
    "description": "Así te reconocen en el ranking y en los logros.",
    "action_label": "Abrir mi perfil",
-   "action_url": "profile"
+   "action_url": "profile",
+   "auto": "avatar"
   },
   {
    "id": 6,
@@ -387,7 +394,8 @@
    "title": "Revisa los Productos de la semana",
    "description": "Productos que el equipo ya verificó.",
    "action_label": "Ver productos",
-   "action_url": "#productos"
+   "action_url": "#productos",
+   "auto": null
   },
   {
    "id": 12,
@@ -397,7 +405,8 @@
    "description": "Videos cortos que hacen que la gente compre.",
    "action_label": "Ver clases",
    "action_url": "#clases",
-   "class_id": 5
+   "class_id": 5,
+   "auto": null
   },
   {
    "id": 15,
@@ -406,7 +415,8 @@
    "title": "Despacha con Dropi",
    "description": "Envía tus pedidos y elige una bodega aliada.",
    "action_label": "Ver bodegas",
-   "action_url": "#bodegas"
+   "action_url": "#bodegas",
+   "auto": null
   },
   {
    "id": 16,
@@ -415,7 +425,8 @@
    "title": "Publica tu primera venta en Logros",
    "description": "¡Celébralo con la comunidad y gana +150 pts!",
    "action_label": "Ir a Logros",
-   "action_url": "#logros"
+   "action_url": "#logros",
+   "auto": null
   },
   {
    "id": 13,
@@ -424,7 +435,8 @@
    "title": "Lee tus métricas el día 3",
    "description": "Decide si sigues, cambias o apagas la campaña.",
    "action_label": "Ver clases",
-   "action_url": "#clases"
+   "action_url": "#clases",
+   "auto": null
   },
   {
    "id": 3,
@@ -433,7 +445,8 @@
    "title": "Mira tu primera clase",
    "description": "Elige la que más te sirva hoy. Cada clase vista suma puntos.",
    "action_label": "Ver clases",
-   "action_url": "#clases"
+   "action_url": "#clases",
+   "auto": "class"
   },
   {
    "id": 7,
@@ -442,7 +455,8 @@
    "title": "Calcula tu margen en Calculadoras",
    "description": "Mira si ganas o pierdes dinero antes de invertir.",
    "action_label": "Abrir calculadora",
-   "action_url": "#calculadoras"
+   "action_url": "#calculadoras",
+   "auto": null
   },
   {
    "id": 10,
@@ -451,7 +465,8 @@
    "title": "Instala el formulario contra entrega de Releasit",
    "description": "Para que tus clientes paguen al recibir.",
    "action_label": "Ver herramienta",
-   "action_url": "#herramientas"
+   "action_url": "#herramientas",
+   "auto": null
   },
   {
    "id": 4,
@@ -460,7 +475,8 @@
    "title": "Hazle tu primera pregunta al equipo",
    "description": "Cuéntanos en qué vas y qué necesitas. Te respondemos aquí mismo.",
    "action_label": "Escribir al equipo",
-   "action_url": "#mensajes"
+   "action_url": "#mensajes",
+   "auto": "question"
   },
   {
    "id": 101,
@@ -469,7 +485,8 @@
    "title": "Duplica lo que funciona",
    "description": "Sube el presupuesto poco a poco en los anuncios que ya venden.",
    "action_label": "Ver clases",
-   "action_url": "#clases"
+   "action_url": "#clases",
+   "auto": null
   },
   {
    "id": 102,
@@ -478,7 +495,8 @@
    "title": "Prueba 3 creativos nuevos por semana",
    "description": "Los creativos se cansan: renueva siempre.",
    "action_label": "Ver clases",
-   "action_url": "#clases"
+   "action_url": "#clases",
+   "auto": null
   },
   {
    "id": 103,
@@ -487,7 +505,8 @@
    "title": "Encuentra tu segundo producto ganador",
    "description": "No dependas de un solo producto.",
    "action_label": "Ver productos",
-   "action_url": "#productos"
+   "action_url": "#productos",
+   "auto": null
   },
   {
    "id": 104,
@@ -496,7 +515,8 @@
    "title": "Calcula tu ganancia real cada semana",
    "description": "Revisa fletes, devoluciones y publicidad.",
    "action_label": "Abrir calculadora",
-   "action_url": "#calculadoras"
+   "action_url": "#calculadoras",
+   "auto": null
   },
   {
    "id": 105,
@@ -505,7 +525,8 @@
    "title": "Sube tu efectividad de entrega",
    "description": "Confirma pedidos con un bot y baja las devoluciones.",
    "action_label": "Ver bots",
-   "action_url": "#herramientas"
+   "action_url": "#herramientas",
+   "auto": null
   },
   {
    "id": 106,
@@ -514,7 +535,8 @@
    "title": "Reporta tu facturación",
    "description": "Gana tu kit y tus placas por facturación.",
    "action_label": "Reportar",
-   "action_url": "#reconocimientos"
+   "action_url": "#reconocimientos",
+   "auto": null
   },
   {
    "id": 107,
@@ -523,7 +545,8 @@
    "title": "Elige una bodega aliada",
    "description": "Despacha más rápido y con beneficios.",
    "action_label": "Ver bodegas",
-   "action_url": "#bodegas"
+   "action_url": "#bodegas",
+   "auto": null
   },
   {
    "id": 108,
@@ -532,7 +555,8 @@
    "title": "Automatiza la atención",
    "description": "Usa bots e IA para responder y vender.",
    "action_label": "Ver herramientas",
-   "action_url": "#herramientas"
+   "action_url": "#herramientas",
+   "auto": null
   },
   {
    "id": 109,
@@ -541,7 +565,8 @@
    "title": "Comparte tu récord en el muro",
    "description": "Inspira a la comunidad y gana +150 pts.",
    "action_label": "Ir a Logros",
-   "action_url": "#logros"
+   "action_url": "#logros",
+   "auto": null
   }
  ],
  "challenges": [
