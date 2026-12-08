@@ -52,3 +52,6 @@ end $$;
 
 grant execute on function public.sync_route() to authenticated;
 revoke execute on function public._step_done(uuid, route_steps) from public, anon, authenticated;
+
+-- 2026-12-08: permiso para guardar el WhatsApp desde la app
+grant update (whatsapp) on public.profiles to authenticated;
