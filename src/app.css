@@ -700,3 +700,10 @@ body{font-size:16px}
 .cnode.cur .cring{background:conic-gradient(var(--accent) calc(var(--pc)*1%),color-mix(in srgb,var(--accent) 40%,var(--line)) 0)}
 @media(max-width:760px){.wdots{gap:3px}.wd{width:18px;height:18px;font-size:9.5px}}
 .logo-tile.own{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.leavenote{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--accent) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;color:var(--fg)}
+.leavenote .ei{color:var(--accent);margin-top:2px}
+.leader.danger{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+/* logo horizontal */
+.brand img.logo-h{width:210px;height:auto;border-radius:0}
+.mbrand img.logo-h{width:132px;height:auto;border-radius:0}
+.crest.crest-h{width:min(300px,80%);height:auto;border-radius:0;background:none;box-shadow:none}
