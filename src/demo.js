@@ -6,7 +6,7 @@ const SEED=window.DEMO_SEED;
 function nextSessions(){const out=[];let d=new Date();d.setUTCHours(1,0,0,0);for(let i=-1;out.length<4&&i<20;i++){const t=new Date(d.getTime()+i*day);const bog=new Date(t.getTime()-5*3600e3);const wd=bog.getUTCDay();if((wd===2||wd===4)&&t.getTime()>now-3*3600e3)out.push(t)}return out}
 const names=['Laura Gómez','Andrés Pérez','Camila Ruiz','Juan Torres','Valentina Díaz','Mateo López','Sofía Herrera','Daniel Castro'];
 const DB={
- profiles:[{id:UID,email:ls.get('email','tu.correo@ejemplo.com'),name:ls.get('name',null)||'',country:ls.get('country',null)||'Colombia',goal:ls.get('goal',null),onboarded:ls.get('onb',false),role:ROLE,welcome_video_seen:false,last_chest:null,revenue:12000,last_seen:iso(now)},...names.map((n,i)=>({id:'u'+i,email:'miembro'+i+'@ejemplo.com',name:n,country:['Colombia','México','Guatemala','Panamá'][i%4],role:'member',onboarded:true}))],
+ profiles:[{id:UID,email:ls.get('email','tu.correo@ejemplo.com'),name:ls.get('name',null)||'',country:ls.get('country',null)||'Colombia',goal:ls.get('goal',null),onboarded:ls.get('onb',false),whatsapp:ls.get('wa',null),role:ROLE,welcome_video_seen:false,last_chest:null,revenue:12000,last_seen:iso(now)},...names.map((n,i)=>({id:'u'+i,email:'miembro'+i+'@ejemplo.com',name:n,country:['Colombia','México','Guatemala','Panamá'][i%4],role:'member',onboarded:true}))],
  settings:SEED.settings,countries:SEED.countries,social_networks:SEED.social_networks,tools:SEED.tools,recognition_tiers:SEED.recognition_tiers,route_modules:SEED.route_modules,route_steps:SEED.route_steps,calc_defaults:SEED.calc_defaults,challenges:SEED.challenges,
  classes:[
   ['Bienvenida: cómo usar la plataforma','Empieza aquí','12 min','Un recorrido por cada sección para que sepas dónde está todo.'],
@@ -50,7 +50,8 @@ const pname=u=>{const p=DB.profiles.find(x=>x.id===u);return p?(p.name||p.email.
 function board(){return DB.profiles.filter(p=>p.role!=='admin'||p.id===UID).map(p=>({user_id:p.id,name:p.name||p.email.split('@')[0],points:pts(p.id),avatar_url:p.avatar_url})).filter(r=>r.points>0).sort((a,b)=>b.points-a.points).map((r,i)=>({...r,rank:i+1}))}
 const cnt=(t,u)=>DB[t].filter(x=>x.user_id===u).length;
 const RPC={
- my_stats:()=>{const t=pts(UID),b=board(),me=b.find(r=>r.user_id===UID);return{total:t,week:t,month:t,week_rank:me?me.rank:null,streak:3}},
+ my_stats:()=>{const t=pts(UID),b=board(),me=b.find(r=>r.user_id===UID);return{total:t,week:t,month:t,week_rank:me?me.rank:null,streak:3,racha:(DB.racha||[]).length,racha_days:(DB.racha||[]).slice()}},
+ checkin:()=>{DB.racha=DB.racha||(()=>{const o=[];for(let i=3;i>=1;i--)o.push(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota'}).format(new Date(Date.now()-i*864e5)));return o})();const d=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota'}).format(new Date());if(DB.racha.includes(d))return{racha:DB.racha.length,pts:0};DB.racha.push(d);const n=award(UID,'racha',d,10);return{racha:DB.racha.length,pts:n}},
  open_chest:()=>{const n=award(UID,'chest',today(),25);DB.profiles[0].last_chest=today();return n},
  mark_class_viewed:a=>{if(!DB.class_views.some(x=>x.class_id===a.p_class))DB.class_views.push({user_id:UID,class_id:a.p_class});return award(UID,'class',a.p_class,50)>0},
  mark_attendance:a=>{if(!DB.attendance.some(x=>x.session_id===a.p_session))DB.attendance.push({user_id:UID,session_id:a.p_session});return award(UID,'live',a.p_session,100)},
