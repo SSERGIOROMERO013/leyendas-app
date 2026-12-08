@@ -15,6 +15,10 @@
   {
    "key": "welcome_video_url",
    "value": ""
+  },
+  {
+   "key": "tutorial_video_url",
+   "value": ""
   }
  ],
  "countries": [
@@ -330,7 +334,7 @@
    "module_id": 1,
    "position": 1,
    "title": "Mira el video de bienvenida",
-   "description": "Sergio te cuenta la historia y cómo funciona todo.",
+   "description": "Sergio te cuenta cómo nació Leyendas Ecom, cuál es el objetivo y hacia dónde vamos.",
    "action_label": "Ver el video",
    "action_url": "video",
    "auto": "video"
@@ -380,7 +384,7 @@
   {
    "id": 2,
    "module_id": 1,
-   "position": 2,
+   "position": 3,
    "title": "Arma tu perfil con nombre y foto",
    "description": "Así te reconocen en el ranking y en los logros.",
    "action_label": "Abrir mi perfil",
@@ -441,7 +445,7 @@
   {
    "id": 3,
    "module_id": 1,
-   "position": 3,
+   "position": 4,
    "title": "Mira tu primera clase",
    "description": "Elige la que más te sirva hoy. Cada clase vista suma puntos.",
    "action_label": "Ver clases",
@@ -471,7 +475,7 @@
   {
    "id": 4,
    "module_id": 1,
-   "position": 4,
+   "position": 5,
    "title": "Hazle tu primera pregunta al equipo",
    "description": "Cuéntanos en qué vas y qué necesitas. Te respondemos aquí mismo.",
    "action_label": "Escribir al equipo",
@@ -567,6 +571,17 @@
    "action_label": "Ir a Logros",
    "action_url": "#logros",
    "auto": null
+  },
+  {
+   "id": 110,
+   "module_id": 1,
+   "position": 2,
+   "title": "Aprende a usar la herramienta",
+   "description": "Un recorrido corto: dónde está cada cosa y cómo ganar puntos.",
+   "action_label": "Ver el tutorial",
+   "action_url": "tutorial",
+   "auto": "tutorial",
+   "class_id": null
   }
  ],
  "challenges": [

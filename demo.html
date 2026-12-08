@@ -660,6 +660,15 @@ body{font-size:16px}
 .login-card h1 span{color:var(--accent)}
 #login{background:radial-gradient(1000px 520px at 80% -10%,rgba(217,45,32,.18),transparent 60%),var(--ink)}
 @media (max-width:760px){.topbar h2{font-size:24px}}
+/* v12: dos videos de inicio */
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.vidcard{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;color:var(--fg);cursor:pointer}
+.vidcard:hover{border-color:var(--accent,#D92D20)}
+.vthumb{aspect-ratio:16/9;border-radius:10px;background:#26262B center/cover no-repeat;display:grid;place-items:center}
+.vtxt{display:grid;gap:4px}.vtxt b{font-size:16px}.vtxt small{color:var(--muted);font-size:13px;line-height:1.4}
+@media(max-width:520px){.vidcard{grid-template-columns:110px 1fr}}
+.vidcard .wplay{width:42px;height:42px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.autoh{display:inline-flex;align-items:center;gap:6px}.autoi{color:var(--ok,#3DB97A);flex:none}
 </style>
 </head>
 <body>
@@ -703,6 +712,10 @@ body{font-size:16px}
   },
   {
    "key": "welcome_video_url",
+   "value": ""
+  },
+  {
+   "key": "tutorial_video_url",
    "value": ""
   }
  ],
@@ -1019,7 +1032,7 @@ body{font-size:16px}
    "module_id": 1,
    "position": 1,
    "title": "Mira el video de bienvenida",
-   "description": "Sergio te cuenta la historia y cómo funciona todo.",
+   "description": "Sergio te cuenta cómo nació Leyendas Ecom, cuál es el objetivo y hacia dónde vamos.",
    "action_label": "Ver el video",
    "action_url": "video",
    "auto": "video"
@@ -1069,7 +1082,7 @@ body{font-size:16px}
   {
    "id": 2,
    "module_id": 1,
-   "position": 2,
+   "position": 3,
    "title": "Arma tu perfil con nombre y foto",
    "description": "Así te reconocen en el ranking y en los logros.",
    "action_label": "Abrir mi perfil",
@@ -1130,7 +1143,7 @@ body{font-size:16px}
   {
    "id": 3,
    "module_id": 1,
-   "position": 3,
+   "position": 4,
    "title": "Mira tu primera clase",
    "description": "Elige la que más te sirva hoy. Cada clase vista suma puntos.",
    "action_label": "Ver clases",
@@ -1160,7 +1173,7 @@ body{font-size:16px}
   {
    "id": 4,
    "module_id": 1,
-   "position": 4,
+   "position": 5,
    "title": "Hazle tu primera pregunta al equipo",
    "description": "Cuéntanos en qué vas y qué necesitas. Te respondemos aquí mismo.",
    "action_label": "Escribir al equipo",
@@ -1256,6 +1269,17 @@ body{font-size:16px}
    "action_label": "Ir a Logros",
    "action_url": "#logros",
    "auto": null
+  },
+  {
+   "id": 110,
+   "module_id": 1,
+   "position": 2,
+   "title": "Aprende a usar la herramienta",
+   "description": "Un recorrido corto: dónde está cada cosa y cómo ganar puntos.",
+   "action_label": "Ver el tutorial",
+   "action_url": "tutorial",
+   "auto": "tutorial",
+   "class_id": null
   }
  ],
  "challenges": [
@@ -1462,11 +1486,12 @@ const RPC={
  mark_attendance:a=>{if(!DB.attendance.some(x=>x.session_id===a.p_session))DB.attendance.push({user_id:UID,session_id:a.p_session});return award(UID,'live',a.p_session,100)},
  ask_question:a=>{const id=++seq;DB.questions.push({id,user_id:UID,class_id:a.p_class,body:a.p_body});return award(UID,'question',id,20)>0},
  complete_route_step:a=>{const st=(DB.route_steps||[]).find(x=>x.id===a.p_step);if(st&&(st.auto||st.class_id))throw new Error('Este paso se marca solo cuando lo completes');if(DB.route_progress.some(x=>x.step_id===a.p_step))return false;DB.route_progress.push({user_id:UID,step_id:a.p_step});return award(UID,'route',a.p_step,30)>0},
- sync_route:()=>{const pr=DB.profiles[0];let n=0;(DB.route_steps||[]).filter(s=>s.auto||s.class_id).forEach(s=>{const ok=s.auto==='video'?pr.welcome_video_seen:s.auto==='avatar'?!!pr.avatar_url:s.auto==='class'?DB.class_views.some(v=>v.user_id===UID):s.auto==='question'?DB.messages.some(m=>m.sender_id===UID)||DB.questions.some(q=>q.user_id===UID):s.class_id?DB.class_views.some(v=>v.user_id===UID&&v.class_id===s.class_id):false;if(ok&&!DB.route_progress.some(x=>x.step_id===s.id)){DB.route_progress.push({user_id:UID,step_id:s.id});if(award(UID,'route',s.id,30)>0)n+=30}});return n},
+ sync_route:()=>{const pr=DB.profiles[0];let n=0;(DB.route_steps||[]).filter(s=>s.auto||s.class_id).forEach(s=>{const ok=s.auto==='video'?pr.welcome_video_seen:s.auto==='tutorial'?pr.tutorial_video_seen:s.auto==='avatar'?!!pr.avatar_url:s.auto==='class'?DB.class_views.some(v=>v.user_id===UID):s.auto==='question'?DB.messages.some(m=>m.sender_id===UID)||DB.questions.some(q=>q.user_id===UID):s.class_id?DB.class_views.some(v=>v.user_id===UID&&v.class_id===s.class_id):false;if(ok&&!DB.route_progress.some(x=>x.step_id===s.id)){DB.route_progress.push({user_id:UID,step_id:s.id});if(award(UID,'route',s.id,30)>0)n+=30}});return n},
  report_dropi:a=>{DB.dropi_signups=DB.dropi_signups||[];DB.dropi_signups=DB.dropi_signups.filter(x=>x.country!==a.p_country);DB.dropi_signups.push({id:Date.now(),user_id:UID,country:a.p_country,email:a.p_email,status:'pending'});return null},
  admin_pending_dropi:()=>(DB.dropi_signups||[]).filter(x=>x.status==='pending').map(x=>({...x,name:DB.profiles[0].name,member_email:DB.profiles[0].email})),
  admin_review_dropi:a=>{const x=(DB.dropi_signups||[]).find(y=>y.id===a.p_id);if(x){x.status=a.p_ok?'approved':'rejected';if(a.p_ok)award(x.user_id,'dropi',x.country,20)}return null},
  mark_welcome_video:()=>{DB.profiles[0].welcome_video_seen=true;return award(UID,'welcome','1',50)},
+ mark_tutorial_video:()=>{DB.profiles[0].tutorial_video_seen=true;return award(UID,'tutorial','1',30)},
  my_challenges:()=>DB.challenges.filter(c=>c.active!==false).map(c=>{const p={watched:cnt('class_views',UID),attend:cnt('attendance',UID),questions:cnt('questions',UID),route:cnt('route_progress',UID),follows:DB.social_follows.filter(x=>x.user_id===UID&&x.status==='approved').length,messages:DB.messages.filter(m=>m.sender_id===UID).length,manual:DB.manual_done.includes(c.id)?1:0}[c.kind]||0;return{...c,progress:Math.min(p,c.goal),claimed:DB.challenge_claims.includes(c.id)}}),
  mark_challenge_done:a=>{DB.manual_done.push(a.p_id);return true},
  claim_challenge:a=>{const c=DB.challenges.find(x=>x.id===a.p_id);DB.challenge_claims.push(a.p_id);return award(UID,'challenge',a.p_id,c.xp)},
@@ -1555,7 +1580,9 @@ function ytWatch(fr,onDone){if(!fr)return;const id='yt'+(++WID);fr.id=id;let fir
 window.addEventListener('message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(_){return}if(!/(^|\.)youtube(-nocookie)?\.com$/.test(h))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}if(d&&d.id&&WATCH[d.id]&&d.info)WATCH[d.id](d.info)});
 async function afterAuto(msg){let p=0;try{p=await rpc('sync_route')||0}catch(e){}await refreshStats();const t=[msg,p?'+'+p+' pts de tu ruta':''].filter(Boolean).join(' · ');if(t)toast(t)}
 const isAuto=s=>!!(s.auto||s.class_id);
-const autoHint=s=>s.auto==='video'?'Se marca solo cuando ves el video completo':s.auto==='avatar'?'Se marca solo cuando subes tu foto':s.auto==='class'?'Se marca solo cuando terminas una clase':s.auto==='question'?'Se marca solo cuando le escribes al equipo':s.auto==='attend'?'Se marca solo cuando asistes a una clase en vivo':'Se marca solo cuando terminas la clase';
+const stepPts=s=>30+(s.auto==='video'?50:s.auto==='tutorial'?30:0);
+const AUTO_I='<svg class="autoi" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>';
+const autoHint=s=>s.auto==='video'||s.auto==='tutorial'?'Se marca solo cuando ves el video completo':s.auto==='avatar'?'Se marca solo cuando subes tu foto':s.auto==='class'?'Se marca solo cuando terminas una clase':s.auto==='question'?'Se marca solo cuando le escribes al equipo':s.auto==='attend'?'Se marca solo cuando asistes a una clase en vivo':'Se marca solo cuando terminas la clase';
 const TZL=Intl.DateTimeFormat().resolvedOptions().timeZone||TZ;
 const fdate=(d,o)=>new Date(d).toLocaleString('es',{...o,timeZone:TZL});
 
@@ -1680,13 +1707,15 @@ async function top(title,sub){
 function stepAction(s,cls){const a=String(s.action_url||''),lb=esc(s.action_label||'Ir');cls=cls||'btn';
  if(s.class_id)return `<button class="${cls}" data-act="openClass" data-id="${s.class_id}">▶ Ver la clase</button>`;
  if(a==='video')return `<button class="${cls}" data-act="video">${lb}</button>`;
+ if(a==='tutorial')return `<button class="${cls}" data-act="tutorial">${lb}</button>`;
  if(a==='profile')return `<button class="${cls}" data-act="profile">${lb}</button>`;
  if(a.startsWith('setting:')){const u=safeUrl(SET[a.slice(8)]);return u?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${lb} ↗</a>`:''}
  if(a.startsWith('#'))return `<a class="${cls}" href="${esc(a)}">${lb}</a>`;
  const u=safeUrl(a);return u?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${lb} ↗</a>`:''}
+function modStep(rd,nx){const ms=rd.steps.filter(x=>x.module_id===nx.module_id);return `paso ${ms.indexOf(nx)+1} de ${ms.length} del módulo`}
 async function routeData(){try{const p=await rpc('sync_route');if(p){await refreshStats();toast('+'+p+' pts · Pasos de tu ruta completados')}}catch(e){}
  const [mods,steps,prog,nc]=await Promise.all([q(sb.from('route_modules').select('*').order('position')),q(sb.from('route_steps').select('*').order('position')),q(sb.from('route_progress').select('step_id').eq('user_id',ME.id)),sb.from('classes').select('id',{count:'exact',head:true}).then(r=>r.count??1,()=>1)]);
- const noVid=!safeUrl(SET.welcome_video_url),done=new Set(prog.map(p=>p.step_id)),ordered=[];mods.forEach(m=>steps.filter(s=>s.module_id===m.id&&!(noVid&&s.auto==='video')&&!(nc===0&&s.auto==='class')).sort((a,b)=>a.position-b.position).forEach(s=>ordered.push(s)));
+ const noVid=!safeUrl(SET.welcome_video_url),noTut=!safeUrl(SET.tutorial_video_url),done=new Set(prog.map(p=>p.step_id)),ordered=[];mods.forEach(m=>steps.filter(s=>s.module_id===m.id&&!(noVid&&s.auto==='video')&&!(noTut&&s.auto==='tutorial')&&!(nc===0&&s.auto==='class')).sort((a,b)=>a.position-b.position).forEach(s=>ordered.push(s)));
  const next=ordered.find(s=>!done.has(s.id))||null,pct=ordered.length?Math.round(done.size/ordered.length*100):0;return{mods,steps:ordered,done,next,pct}}
 function liveOpen(L){return Date.now()>new Date(L.starts_at).getTime()-15*60e3}
 function classNotice(L){const d=new Date(L.starts_at),today=d.toLocaleDateString('en-CA',{timeZone:TZL})===todayKey(),open=liveOpen(L)&&safeUrl(L.meet_url);
@@ -1712,17 +1741,17 @@ R.inicio=async()=>{const lv=level(STATS.total);const [classes,ch,rd,views]=await
  const head=await top(`Hola, ${nick()}`,'Esto es lo que te toca hoy');
  let attended=false;if(NEXT_LIVE)attended=!!(await q(sb.from('attendance').select('session_id').eq('user_id',ME.id).eq('session_id',NEXT_LIVE.id))).length;
  $('#view').innerHTML=head+`
- <div class="statrow"><div><small>Tus puntos</small><b class="num">${STATS.total.toLocaleString('es')}</b></div><div><small>Nivel ${lv.i+1}</small><b>${lv.name}</b><div class="bar thin"><i style="width:${lv.pct}%"></i></div></div><div><small>Puesto esta semana</small><b class="num">${STATS.week_rank?'#'+STATS.week_rank:'—'}</b></div><div><small>Cofre del día</small>${opened?'<b class="ok">Abierto ✓</b>':'<button class="btn sm" data-act="chest">Abrir · +25 pts</button>'}</div></div>
+ <div class="statrow"><div><small>Tus puntos</small><b class="num">${STATS.total.toLocaleString('es')}</b></div><div><small>Nivel ${lv.i+1}</small><b>${lv.name}</b><div class="bar thin"><i style="width:${lv.pct}%"></i></div></div><div><small>Puesto esta semana</small><b class="num">${STATS.week_rank?'#'+STATS.week_rank:'—'}</b></div><div><small>Cofre del día</small>${opened?'<b class="ok">Abierto ✓</b>':'<button class="btn ghost sm" data-act="chest">Abrir · +25 pts</button>'}</div></div>
 ${ME.avatar_url||rd.steps.some(x=>x.auto==='avatar'&&!rd.done.has(x.id))?'':`<button class="panel welcome" data-act="profile"><span class="avatar" style="width:42px;height:42px">📷</span><span><b>Sube tu foto de perfil</b><small>Así la comunidad te reconoce en el ranking, los logros y los mensajes. Toma 10 segundos.</small></span></button>`}
  <div class="two">
- <section class="panel nextstep" aria-label="Tu siguiente paso">${nx?`<div class="eyebrow">Tu siguiente paso · ${stepN} de ${rd.steps.length}</div>
+ <section class="panel nextstep" aria-label="Tu siguiente paso">${nx?`<div class="eyebrow">Tu siguiente paso · ${modStep(rd,nx)}</div>
   <h3>${esc(nx.title)}</h3>${nx.description?`<p>${esc(nx.description)}</p>`:''}
-  <div class="row">${stepAction(nx)}${isAuto(nx)?`<span class="meta">✨ ${autoHint(nx)} · +30 pts</span>`:`<button class="btn ghost" data-act="step" data-id="${nx.id}">Marcar como hecho</button>`}</div>
+  <div class="row">${stepAction(nx)}${isAuto(nx)?`<span class="meta autoh">${AUTO_I}${autoHint(nx)} · +${stepPts(nx)} pts</span>`:`<button class="btn ghost" data-act="step" data-id="${nx.id}">Marcar como hecho</button>`}</div>
   <div class="progress"><div class="bar thin"><i style="width:${rd.pct}%"></i></div><a href="#ruta">Módulo ${mi+1}: ${esc(rd.mods[mi].title)} · ver ruta →</a></div>`
   :`<div class="eyebrow">Ruta completa</div><h3>¡Terminaste la ruta!</h3><p>Ahora a escalar: busca tu próximo producto ganador y calcula tu ganancia.</p><div class="row"><a class="btn" href="#productos">Ver productos</a><a class="btn ghost" href="#calculadoras">Abrir calculadora</a></div>`}</section>
  ${NEXT_LIVE?liveCard(NEXT_LIVE,attended):`<div class="panel livecard"><div class="eyebrow">Clases en vivo</div><h3>Martes y jueves</h3><p class="meta">Pronto el equipo publica la próxima clase.</p></div>`}
  </div>
- ${ME.welcome_video_seen||!safeUrl(SET.welcome_video_url)||(nx&&nx.auto==='video')?'':`<button class="panel welcome" data-act="video"><span class="wplay"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l14 8-14 8z"/></svg></span><span><b>Mira el mensaje de bienvenida de Sergio</b><small>La historia de Leyendas Ecom, la misión y lo que viene · +50 pts</small></span></button>`}
+ ${startVideos(nx)}
  <div class="section-title"><h3>Continúa aprendiendo</h3><a href="#clases">Ver todas</a></div>
  ${classes.length?`<div class="grid">${classes.map(c=>classCard(c,viewed.has(c.id))).join('')}</div>`:empty('Pronto subimos las primeras clases','Mientras tanto, empieza tu ruta.')}
  <div class="section-title"><h3>Retos de la semana</h3><a href="#retos">Ver todos</a></div>
@@ -1744,7 +1773,7 @@ R.ruta=async()=>{const rd=await routeData(),{mods,steps,done,next}=rd;const ss=m
   return `<details class="tmod ${dn?'complete':''} ${locked?'locked':''} ${mi===cur?'current':''}" ${mi===cur?'open':''}><summary><div class="mnum">${dn?'✓':mi+1}</div><div class="mt"><div class="eyebrow">Módulo ${mi+1}${mi===cur?' · estás aquí':''}</div><h3>${esc(m.title)}</h3><div class="meta">${esc(m.description||'')}</div></div><span class="pill ${dn?'teal':''} num">${n}/${st.length}</span><span class="chev" aria-hidden="true">⌄</span></summary>
   ${locked?'<div class="meta lockmsg">🔒 Se abre al terminar el módulo anterior. Puedes mirar los pasos, pero hazlos en orden.</div>':''}
   <div class="tsteps">${st.map((s,i)=>{const d=done.has(s.id),isN=next&&s.id===next.id;return `<div class="tstep ${d?'done':''} ${isN?'next':''}"><button class="chk" ${d||isAuto(s)?'disabled':''} data-act="step" data-id="${s.id}" aria-label="Marcar hecho: ${esc(s.title)}">${d?'✓':i+1}</button><div class="txt"><b>${esc(s.title)}</b>${isN?' <span class="pill hot">SIGUIENTE</span>':''}${s.description?`<p>${esc(s.description)}</p>`:''}
-   <div class="row">${locked?'':stepAction(s,d?'btn ghost sm':'btn sm')}${d?'<span class="watched">✓ Hecho</span>':locked?'':isAuto(s)?`<span class="meta">✨ ${autoHint(s)} · +30 pts</span>`:`<button class="btn ghost sm" data-act="step" data-id="${s.id}">Marcar como hecho</button>`}</div></div></div>`}).join('')}</div></details>`}};
+   <div class="row">${locked?'':stepAction(s,isN?'btn sm':'btn ghost sm')}${d?'<span class="watched">✓ Hecho</span>':locked?'':isAuto(s)?`<span class="meta autoh">${AUTO_I}${autoHint(s)} · +${stepPts(s)} pts</span>`:`<button class="btn ghost sm" data-act="step" data-id="${s.id}">Marcar como hecho</button>`}</div></div></div>`}).join('')}</div></details>`}};
 
 function classCard(c,w){const img=coverOf(c);return `<article class="card" data-q="${esc((c.title+' '+(c.category||'')+' '+(c.description||'')).toLowerCase())}"><button class="cover c${1+c.id%6}" data-act="openClass" data-id="${c.id}" aria-label="Ver ${esc(c.title)}">${img?`<img class="cimg" src="${esc(img)}" alt="" loading="lazy" data-fb>`:''}<span class="badge pill">${esc(c.category||'Clase')}</span>${img?'':`<img class="cph" src="${LOGO}" alt="">`}<span class="play"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l14 8-14 8z"/></svg></span></button>
  <div class="body"><h4>${esc(c.title)}</h4><div class="meta"><span>${esc(c.duration||'')}</span>${w?'<span class="watched">✓ Vista</span>':'<span class="pill gold">+50 pts</span>'}</div></div></article>`}
@@ -1926,7 +1955,7 @@ R.admin=async()=>{if(!STAFF()){location.hash='inicio';return}
   <div class="leader"><div class="section-title"><h3>🗂️ Editar o borrar contenido</h3><span class="meta">Cambia logos, portadas, links y textos</span></div><div id="manage" class="list"><button class="btn ghost" data-act="loadManage">Ver contenido publicado</button></div></div>`}
  if(tab==='miembros')body=`<div class="leader"><div class="section-title"><h3>Autorizar correos</h3><span class="meta">${d.allowed} autorizados</span></div><p class="meta" style="margin:0">Pega los correos (uno por línea o separados por coma) o sube un archivo CSV. Solo esos correos podrán entrar.</p><div class="field"><label for="bulk">Correos</label><textarea id="bulk" rows="6" placeholder="ana@gmail.com&#10;pedro@hotmail.com"></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" data-act="bulk">Autorizar correos</button><label class="btn ghost" for="csv" style="cursor:pointer">Subir CSV</label><input id="csv" type="file" accept=".csv,.txt" hidden></div></div>
  <div class="leader"><div class="section-title"><h3>Registro de miembros</h3></div><p class="meta" style="margin:0">Descarga nombre, correo, país y WhatsApp de todos los que ya entraron. Se abre en Excel o Google Sheets.</p><div><button class="btn ghost" data-act="csvMembers">Descargar registro (CSV)</button></div></div>`;
- if(tab==='ajustes')body=`<div class="leader"><div class="section-title"><h3>Ajustes generales</h3></div><div class="form-grid">${field('sV','Link del video de bienvenida (YouTube no listado)',`value="${esc(SET.welcome_video_url||'')}"`,true)}${field('sW','Grupo de WhatsApp',`value="${esc(SET.whatsapp_url||'')}"`,true)}${field('sC','Cambio a la comunidad',`value="${esc(SET.cambio_url||'')}"`,true)}${field('sD','Carpeta de material (Drive)',`value="${esc(SET.drive_url||'')}"`,true)}</div><div><button class="btn" data-act="saveSettings">Guardar ajustes</button></div></div>
+ if(tab==='ajustes')body=`<div class="leader"><div class="section-title"><h3>Ajustes generales</h3></div><div class="form-grid">${field('sV','Video 1 · Bienvenida y motivación (YouTube no listado)',`value="${esc(SET.welcome_video_url||'')}"`,true)}${field('sT','Video 2 · Tutorial de cómo usar la herramienta (YouTube no listado)',`value="${esc(SET.tutorial_video_url||'')}"`,true)}${field('sW','Grupo de WhatsApp',`value="${esc(SET.whatsapp_url||'')}"`,true)}${field('sC','Cambio a la comunidad',`value="${esc(SET.cambio_url||'')}"`,true)}${field('sD','Carpeta de material (Drive)',`value="${esc(SET.drive_url||'')}"`,true)}</div><div><button class="btn" data-act="saveSettings">Guardar ajustes</button></div></div>
   <div class="leader"><div class="section-title"><h3>Valores de las calculadoras</h3><span class="meta">Fletes, efectividad y comisión reales por país</span></div>${cd.map(c=>`<div class="form-grid" style="border-top:1px solid var(--line);padding-top:10px"><div class="field"><label>${esc(c.flag+' '+c.country)}</label><span class="pill">${esc(c.currency)}</span></div>${CF.map(([k,l])=>`<div class="field"><label for="cd_${esc(c.country)}_${k}">${l}</label><input id="cd_${esc(c.country)}_${k}" type="number" step="any" value="${c[k]??0}"></div>`).join('')}<div class="field"><label>&nbsp;</label><button class="btn ghost" data-act="saveCalc" data-id="${esc(c.country)}">Guardar ${esc(c.country)}</button></div></div>`).join('')}</div>`;
  $('#view').innerHTML=await top('Panel de admins','Todo lo que el equipo maneja, en un solo lugar')+`<div class="chips">${T.map(([k,l])=>`<button class="${k===tab?'on':''}" data-act="atab" data-id="${k}">${l}${k==='aprobar'&&pc?` (${pc})`:''}</button>`).join('')}</div>${body}`;
  bindClassForm();bindImport();bindPicker('bL');bindPicker('tI');bindPicker('pI');const csv=$('#csv');if(csv)csv.onchange=()=>{const f=csv.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#bulk').value=r.result};r.readAsText(f)}};
@@ -1957,9 +1986,14 @@ async function onboarding(step,data){data=data||{};
   if(n==='done'){try{const row={name:data.name,goal:data.goal,country:data.country,whatsapp:data.whatsapp,onboarded:true};if(data.photo){try{row.avatar_url=await upload(data.photo,'avatars/'+ME.id)}catch(e){}}await q(sb.from('profiles').update(row).eq('id',ME.id));Object.assign(ME,row)}catch(e){toast(errMsg(e));return}closeModal();location.hash='ruta';route();toast('¡Reto aceptado!');return}
   onboarding(+n,data)});
  const v=document.querySelector('.box [data-act="video"]');if(v)v.onclick=()=>playVideo(()=>onboarding(step,data))}
-function playVideo(after){const emb=ytEmbed(SET.welcome_video_url);
- modal(`<div class="box" role="dialog" aria-label="Video de bienvenida">${emb?`<div style="aspect-ratio:16/9;max-width:100%"><iframe src="${esc(emb)}" style="width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen title="Video de bienvenida"></iframe></div>`:'<div class="video" style="border-radius:0;border:0"><span class="pill hot">MENSAJE DE SERGIO</span></div>'}<div class="body"><h3 style="font-size:22px">Por qué creé Leyendas Ecom</h3>${emb?'':'<p class="meta" style="margin:0">El video estará disponible muy pronto.</p>'}${emb&&!ME.welcome_video_seen?'<p class="meta" id="vidHint" style="margin:0">▶ Míralo completo y ganas +50 pts automáticamente.</p>':''}<div style="display:flex;gap:8px"><button class="btn" id="vidDone">${ME.welcome_video_seen||!emb?'Continuar':'Cerrar'}</button></div></div></div>`,false);
- if(emb&&!ME.welcome_video_seen)ytWatch(document.querySelector('#modal iframe'),async()=>{try{await rpc('mark_welcome_video');ME.welcome_video_seen=true;const h=$('#vidHint');if(h)h.outerHTML='<span class="watched">✓ Video completo</span>';$('#vidDone').textContent='Continuar';await afterAuto('+50 pts · Video de bienvenida')}catch(e){}});
+const VIDS={welcome:{set:'welcome_video_url',seen:'welcome_video_seen',rpc:'mark_welcome_video',pts:50,tag:'BIENVENIDA',title:'Bienvenido a Leyendas Ecom',sub:'Cómo nació la comunidad, cuál es el objetivo y hacia dónde vamos juntos.'},
+ tutorial:{set:'tutorial_video_url',seen:'tutorial_video_seen',rpc:'mark_tutorial_video',pts:30,tag:'TUTORIAL',title:'Cómo usar la herramienta',sub:'Un recorrido corto: dónde está cada cosa y cómo ganar puntos.'}};
+function startVideos(nx){const list=['welcome','tutorial'].filter(k=>{const v=VIDS[k];return safeUrl(SET[v.set])&&!ME[v.seen]&&!(nx&&nx.auto===(k==='welcome'?'video':'tutorial'))});
+ if(!list.length)return '';
+ return `<div class="section-title"><h3>Empieza por aquí</h3></div><div class="vids">${list.map(k=>{const v=VIDS[k],id=ytId(SET[v.set]);return `<button class="vidcard" data-act="${k==='welcome'?'video':'tutorial'}"><span class="vthumb"${id?` style="background-image:url(https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg)"`:''}><span class="wplay"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l14 8-14 8z"/></svg></span></span><span class="vtxt"><span class="eyebrow">${v.tag}</span><b>${v.title}</b><small>${v.sub} · +${v.pts} pts</small></span></button>`}).join('')}</div>`}
+function playVideo(after,kind){const v=VIDS[kind||'welcome'],emb=ytEmbed(SET[v.set]),seen=!!ME[v.seen];
+ modal(`<div class="box" role="dialog" aria-label="${v.title}">${emb?`<div style="aspect-ratio:16/9;max-width:100%"><iframe src="${esc(emb)}" style="width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen title="${v.title}"></iframe></div>`:`<div class="video" style="border-radius:0;border:0"><span class="pill hot">${v.tag}</span></div>`}<div class="body"><h3 style="font-size:22px">${v.title}</h3><p class="meta" style="margin:0">${v.sub}</p>${emb?'':'<p class="meta" style="margin:0">El video estará disponible muy pronto.</p>'}${emb&&!seen?`<p class="meta" id="vidHint" style="margin:0">▶ Míralo completo y ganas +${v.pts} pts automáticamente.</p>`:''}<div style="display:flex;gap:8px"><button class="btn" id="vidDone">${seen||!emb?'Continuar':'Cerrar'}</button></div></div></div>`,false);
+ if(emb&&!seen)ytWatch(document.querySelector('#modal iframe'),async()=>{try{await rpc(v.rpc);ME[v.seen]=true;const h=$('#vidHint');if(h)h.outerHTML='<span class="watched">✓ Video completo</span>';$('#vidDone').textContent='Continuar';await afterAuto(`+${v.pts} pts · ${v.title}`)}catch(e){}});
  $('#vidDone').onclick=()=>{closeModal();if(after)after();else route()}}
 async function askAttendance(){const wd=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:TZ}).format(new Date()),dow=wd==='Tue'||wd==='Thu';
  if(!dow)return false;const k='asked_'+todayKey();if(local.get(k,false))return false;
@@ -2070,6 +2104,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  case 'addStep':busy(async()=>{const t=val('rsT'),m=+val('rsM');if(!t||!m){toast('Elige el módulo y escribe el título');return}const st=await q(sb.from('route_steps').select('position').eq('module_id',m));await q(sb.from('route_steps').insert({module_id:m,title:t,description:val('rsD')||null,class_id:+val('rsC')||null,action_label:val('rsB')||null,action_url:val('rsU')||null,position:Math.max(0,...st.map(x=>x.position||0))+1}));toast('Paso agregado');route()});break;
  case 'saveEdit':busy(()=>saveEdit(el.dataset.t,+id));break;
  case 'video':playVideo();break;
+  case 'tutorial':playVideo(null,'tutorial');break;
  case 'chest':busy(async()=>{const n=await rpc('open_chest');ME.last_chest=todayKey();await refreshStats();toast(n?`+${n} pts · Cofre del día`:'Ya abriste el cofre de hoy');route()});break;
  case 'attend':busy(async()=>{await rpc('mark_attendance',{p_session:+id});await refreshStats();toast('+100 pts · Asistencia marcada');route()});break;
  case 'step':busy(async()=>{try{const ok=await rpc('complete_route_step',{p_step:+id});await refreshStats();toast(ok?'+30 pts · Paso de la ruta':'Paso marcado ✓')}catch(e){toast(errMsg(e))}route()});break;
@@ -2105,7 +2140,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  case 'addEvent':busy(async()=>{const t=val('evT');if(!t){toast('Escribe el nombre del evento');return}const f=val('evF');await q(sb.from('events').insert({title:t,kind:val('evK'),place:val('evL')||null,description:val('evD')||null,starts_at:f?new Date(f+'T12:00:00Z').toISOString():null}));toast('Evento publicado. Les aparece a todos al entrar');route()});break;
  case 'addWh':busy(async()=>{const n=val('bN');if(!n){toast('Escribe el nombre de la bodega');return}const img=await upload($('#bL').files[0],'warehouses');await q(sb.from('warehouses').insert({name:n,country:val('bP'),city:val('bC')||null,whatsapp:val('bW')||null,email:val('bM')||null,benefits:val('bB').split('\n').map(s=>s.trim()).filter(Boolean),how_to:val('bH')||null,logo_url:img}));toast('Bodega agregada');route()});break;
  case 'addTool':busy(async()=>{const n=val('tN');if(!n){toast('Escribe el nombre');return}const img=await upload($('#tI').files[0],'tools');await q(sb.from('tools').insert({name:n,category:val('tC'),code:val('tK')||null,link:safeUrl(val('tL'))||null,description:val('tD')||null,website:safeUrl(val('tW'))||null,logo_url:img,position:99}));toast('Herramienta agregada');route()});break;
- case 'saveSettings':busy(async()=>{const rows=[['welcome_video_url','sV'],['whatsapp_url','sW'],['cambio_url','sC'],['drive_url','sD']].map(([k,i])=>({key:k,value:val(i)}));await q(sb.from('settings').upsert(rows));rows.forEach(r=>SET[r.key]=r.value);toast('Ajustes guardados')});break;
+ case 'saveSettings':busy(async()=>{const rows=[['welcome_video_url','sV'],['tutorial_video_url','sT'],['whatsapp_url','sW'],['cambio_url','sC'],['drive_url','sD']].map(([k,i])=>({key:k,value:val(i)}));await q(sb.from('settings').upsert(rows));rows.forEach(r=>SET[r.key]=r.value);toast('Ajustes guardados')});break;
  case 'saveCalc':busy(async()=>{const row={};CF.forEach(([k])=>row[k]=+val(`cd_${id}_${k}`)||0);await q(sb.from('calc_defaults').update(row).eq('country',id));CALC=null;toast('Valores de '+id+' guardados')});break;
  case 'loadManage':busy(async()=>{const T=[['classes','Clases','title'],['products','Productos','name'],['events','Eventos','title'],['warehouses','Bodegas','name'],['tools','Herramientas','name'],['route_modules','Módulos de la ruta','title'],['route_steps','Pasos de la ruta','title']];const res=await Promise.all(T.map(([t])=>q(sb.from(t).select('*').order('id',{ascending:false}).limit(50))));
   $('#manage').innerHTML=T.map(([t,l,f],i)=>`<div><div class="eyebrow" style="margin:8px 0">${l}</div><div class="rank-table">${res[i].map(r=>`<div class="rrow" style="grid-template-columns:1fr auto"><span>${esc(r[f])}</span><span class="row"><button class="btn ghost sm" data-act="edit" data-t="${t}" data-id="${r.id}">Editar</button>${OWNER()?`<button class="btn ghost sm" data-act="del" data-t="${t}" data-id="${r.id}">Borrar</button>`:''}</span></div>`).join('')||'<p class="meta" style="padding:10px">Vacío</p>'}</div></div>`).join('')});break;
