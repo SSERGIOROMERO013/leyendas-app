@@ -619,6 +619,9 @@ details.how ol{margin:10px 0 0;padding:12px 16px 12px 34px;background:var(--pane
 .sel{background:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:8px 12px;color:var(--fg)}
 @media (max-width:600px){.lvlbar{grid-template-columns:1fr}.lvl{padding:12px 14px}}
 .navlink.navprof{margin-top:0}
+/* banderas redondas */
+.flg{width:20px;height:20px;border-radius:50%;object-fit:cover;vertical-align:-5px;margin-right:7px;box-shadow:0 0 0 1px rgba(255,255,255,.18);background:var(--panel2)}
+.flg.lg{width:34px;height:34px;margin:0;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -679,15 +682,15 @@ details.how ol{margin:10px 0 0;padding:12px 16px 12px 34px;background:var(--pane
    "position": 2
   },
   {
-   "name": "Ecuador",
-   "flag": "🇪🇨",
-   "dropi_url": "https://app.dropi.ec/leyendasecom",
+   "name": "Panamá",
+   "flag": "🇵🇦",
+   "dropi_url": "https://app.dropi.pa/leyendasecom",
    "position": 3
   },
   {
-   "name": "Chile",
-   "flag": "🇨🇱",
-   "dropi_url": "https://app.dropi.cl/leyendasecom",
+   "name": "Ecuador",
+   "flag": "🇪🇨",
+   "dropi_url": "https://app.dropi.ec/leyendasecom",
    "position": 4
   },
   {
@@ -697,39 +700,39 @@ details.how ol{margin:10px 0 0;padding:12px 16px 12px 34px;background:var(--pane
    "position": 5
   },
   {
-   "name": "Guatemala",
-   "flag": "🇬🇹",
-   "dropi_url": "https://app.dropi.gt/leyendasecom",
+   "name": "Chile",
+   "flag": "🇨🇱",
+   "dropi_url": "https://app.dropi.cl/leyendasecom",
    "position": 6
-  },
-  {
-   "name": "Panamá",
-   "flag": "🇵🇦",
-   "dropi_url": "https://app.dropi.pa/leyendasecom",
-   "position": 7
   },
   {
    "name": "Paraguay",
    "flag": "🇵🇾",
    "dropi_url": "https://app.dropi.com.py/leyendasecom",
-   "position": 8
-  },
-  {
-   "name": "Costa Rica",
-   "flag": "🇨🇷",
-   "dropi_url": "https://app.dropi.cr/leyendasecom",
-   "position": 9
-  },
-  {
-   "name": "Argentina",
-   "flag": "🇦🇷",
-   "dropi_url": "https://app.dropi.ar/leyendasecom",
-   "position": 10
+   "position": 7
   },
   {
    "name": "Venezuela",
    "flag": "🇻🇪",
    "dropi_url": "https://app.dropi.com.ve/leyendasecom",
+   "position": 8
+  },
+  {
+   "name": "Argentina",
+   "flag": "🇦🇷",
+   "dropi_url": "https://app.dropi.ar/leyendasecom",
+   "position": 9
+  },
+  {
+   "name": "Guatemala",
+   "flag": "🇬🇹",
+   "dropi_url": "https://app.dropi.gt/leyendasecom",
+   "position": 10
+  },
+  {
+   "name": "Costa Rica",
+   "flag": "🇨🇷",
+   "dropi_url": "https://app.dropi.cr/leyendasecom",
    "position": 11
   }
  ],
@@ -1447,6 +1450,18 @@ document.addEventListener('DOMContentLoaded',()=>{const n=document.querySelector
 })();
 </script>
 <script>
+/* ---------- países del mundo: código ISO + indicativo de WhatsApp ---------- */
+const DIAL_RAW='AF93 AL355 DZ213 AD376 AO244 AG1268 AR54 AM374 AU61 AT43 AZ994 BS1242 BH973 BD880 BB1246 BY375 BE32 BZ501 BJ229 BT975 BO591 BA387 BW267 BR55 BN673 BG359 BF226 BI257 CV238 KH855 CM237 CA1 CF236 TD235 CL56 CN86 CO57 KM269 CG242 CD243 CR506 CI225 HR385 CU53 CY357 CZ420 DK45 DJ253 DM1767 DO1809 EC593 EG20 SV503 GQ240 ER291 EE372 SZ268 ET251 FJ679 FI358 FR33 GA241 GM220 GE995 DE49 GH233 GR30 GD1473 GT502 GN224 GW245 GY592 HT509 HN504 HU36 IS354 IN91 ID62 IR98 IQ964 IE353 IL972 IT39 JM1876 JP81 JO962 KZ7 KE254 KI686 KW965 KG996 LA856 LV371 LB961 LS266 LR231 LY218 LI423 LT370 LU352 MG261 MW265 MY60 MV960 ML223 MT356 MH692 MR222 MU230 MX52 FM691 MD373 MC377 MN976 ME382 MA212 MZ258 MM95 NA264 NR674 NP977 NL31 NZ64 NI505 NE227 NG234 KP850 MK389 NO47 OM968 PK92 PW680 PS970 PA507 PG675 PY595 PE51 PH63 PL48 PT351 PR1787 QA974 RO40 RU7 RW250 KN1869 LC1758 VC1784 WS685 SM378 ST239 SA966 SN221 RS381 SC248 SL232 SG65 SK421 SI386 SB677 SO252 ZA27 KR82 SS211 ES34 LK94 SD249 SR597 SE46 CH41 SY963 TW886 TJ992 TZ255 TH66 TL670 TG228 TO676 TT1868 TN216 TR90 TM993 TV688 UG256 UA380 AE971 GB44 US1 UY598 UZ998 VU678 VA39 VE58 VN84 YE967 ZM260 ZW263 HK852 MO853 AW297 CW599 GF594 GP590 MQ596 RE262 GI350 GL299 BM1441 KY1345 VG1284 VI1340 TC1649 AI1264 MS1664 SX1721 BQ599 XK383';
+const REGION_ES=(()=>{try{return new Intl.DisplayNames(['es'],{type:'region'})}catch(e){return null}})();
+const WORLD=DIAL_RAW.split(' ').map(x=>{const iso=x.slice(0,2),dial='+'+x.slice(2);let name=iso;try{name=REGION_ES?REGION_ES.of(iso):iso}catch(e){}if(iso==='XK')name='Kosovo';return{iso,name,dial}}).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+const normC=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const WORLD_BY=Object.fromEntries(WORLD.map(c=>[normC(c.name),c]));
+const isoOf=name=>{const c=WORLD_BY[normC(name)];return c?c.iso.toLowerCase():''};
+const dialOf=name=>{const c=WORLD_BY[normC(name)];return c?c.dial:''};
+function flagImg(name,cls){const i=isoOf(name);return i?`<img class="flg ${cls||''}" src="https://flagcdn.com/w80/${i}.png" alt="" loading="lazy" width="20" height="20">`:''}
+const CUR={co:['COP','es-CO',0],mx:['MXN','es-MX',0],pa:['USD','es-PA',2],ec:['USD','es-EC',2],pe:['PEN','es-PE',2],cl:['CLP','es-CL',0],py:['PYG','es-PY',0],ve:['USD','es-VE',2],ar:['ARS','es-AR',0],gt:['GTQ','es-GT',2],cr:['CRC','es-CR',0]};
+function moneyOf(name){const c=CUR[isoOf(name)]||['USD','es',2];return{currency:c[0],locale:c[1],decimals:c[2]}}
+
 (function(){
 'use strict';
 const SB_URL='https://wpuwvjjvbmuqeoqntwdl.supabase.co';
@@ -1544,7 +1559,7 @@ async function boot(session){
  await refreshStats();
  window.addEventListener('hashchange',route);
  await route();
- if(!ME.onboarded)onboarding(0);else if(!(await askAttendance()))await showEvents(false);
+ if(!ME.onboarded)onboarding(0);else if(!ME.whatsapp)askWhatsapp();else if(!(await askAttendance()))await showEvents(false);
 }
 async function refreshStats(){try{STATS=await rpc('my_stats')}catch(e){}}
 
@@ -1718,13 +1733,13 @@ let CALC=null;
 async function calcDefaults(){if(!CALC)CALC=await q(sb.from('calc_defaults').select('*').order('country'));return CALC}
 function calcRun(v){const N=100,ent=N*v.effectiveness/100,devs=N-ent,ingreso=ent*v.price,prod=ent*v.cost,flete=N*v.shipping+devs*v.return_shipping,ads=N*v.cpa,rec=ingreso*v.collection_fee/100,extra=N*(v.extra||0),gan=ingreso-prod-flete-ads-rec-extra;
  return{ent,devs,ingreso,prod,flete,ads,rec,extra,gan,perEnt:ent?gan/ent:0,margen:ingreso?gan/ingreso*100:0,pe:ent?(prod+flete+ads+extra)/(ent*(1-v.collection_fee/100)):0,cpaMax:(ingreso-prod-flete-rec-extra)/N}}
-R.productos=async()=>{const cd=await calcDefaults(),byC=Object.fromEntries(cd.map(c=>[c.country,c]));const f=local.get('pp','Todos');let qy=sb.from('products').select('*').order('published_at',{ascending:false}).limit(60);if(f!=='Todos')qy=qy.eq('country',f);const list=await q(qy);
+R.productos=async()=>{const [cd,pcs]=await Promise.all([calcDefaults(),loadCountries()]),byC=Object.fromEntries(cd.map(c=>[c.country,c]));const f=local.get('pp','Todos');let qy=sb.from('products').select('*').order('published_at',{ascending:false}).limit(60);if(f!=='Todos')qy=qy.eq('country',f);const list=await q(qy);
  $('#view').innerHTML=await top('Productos de la semana','Productos ganadores verificados por el equipo')+`
- <div class="chips">${['Todos',...cd.map(c=>c.country)].map(n=>`<button class="${n===f?'on':''}" data-act="pp" data-id="${esc(n)}">${n==='Todos'?'Todos':esc(byC[n].flag+' '+n)}</button>`).join('')}</div>
- ${list.length?`<div class="grid">${list.map(p=>{const c=byC[p.country]||cd[0],r=calcRun({...c,price:+p.price,cost:+p.cost}),img=safeUrl(p.image_url),dl=safeUrl(p.dropi_url),cr=safeUrl(p.creatives_url);
+ <div class="chips">${['Todos',...pcs.map(c=>c.name)].map(n=>`<button class="${n===f?'on':''}" data-act="pp" data-id="${esc(n)}">${n==='Todos'?'Todos':flagImg(n)+esc(n)}</button>`).join('')}</div>
+ ${list.length?`<div class="grid">${list.map(p=>{const hasC=!!byC[p.country],c=byC[p.country]||moneyOf(p.country),r=hasC?calcRun({...c,price:+p.price,cost:+p.cost}):null,img=safeUrl(p.image_url),dl=safeUrl(p.dropi_url),cr=safeUrl(p.creatives_url);
  return `<div class="prod"><div class="img"><span class="tag pill hot">✓ VERIFICADO</span>${img?`<img src="${esc(img)}" alt="" style="width:100%;height:100%;object-fit:cover">`:'📦'}</div><div class="body">
- <div class="meta"><span class="pill">${esc((c.flag||'')+' '+p.country)}</span>${p.category?`<span class="pill">${esc(p.category)}</span>`:''}<span>${esc(p.week_label||'')}</span></div><h4 style="margin:0;font-family:var(--display);font-size:18px">${esc(p.name)}</h4>
- <div class="nums3"><div><b>${fmtMoney(p.price,c)}</b><small>venta</small></div><div><b>${fmtMoney(p.cost,c)}</b><small>costo</small></div><div><b style="color:${r.margen>=0?'var(--teal)':'var(--coral)'}">${r.margen.toFixed(0)}%</b><small>margen est.</small></div></div>
+ <div class="meta"><span class="pill">${flagImg(p.country)}${esc(p.country)}</span>${p.category?`<span class="pill">${esc(p.category)}</span>`:''}<span>${esc(p.week_label||'')}</span></div><h4 style="margin:0;font-family:var(--display);font-size:18px">${esc(p.name)}</h4>
+ <div class="nums3"><div><b>${fmtMoney(p.price,c)}</b><small>venta</small></div><div><b>${fmtMoney(p.cost,c)}</b><small>costo</small></div><div>${r?`<b style="color:${r.margen>=0?'var(--teal)':'var(--coral)'}">${r.margen.toFixed(0)}%</b>`:'<b>—</b>'}<small>margen est.</small></div></div>
  ${p.why?`<p class="meta" style="margin:0"><b style="color:var(--fg)">Por qué es ganador:</b> ${esc(p.why)}</p>`:''}
  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="toCalc" data-id="${p.id}">Calcular rentabilidad</button>${dl?`<a class="btn ghost" style="text-decoration:none" href="${esc(dl)}" target="_blank" rel="noopener">Ver en Dropi</a>`:''}${cr?`<a class="btn ghost" style="text-decoration:none" href="${esc(cr)}" target="_blank" rel="noopener">Creativos</a>`:''}</div></div></div>`}).join('')}</div>`:empty('Todavía no hay productos de la semana','El equipo los publica desde el panel de admins.')}`};
 const CG=[['Tu producto',[['price','¿A cuánto lo vendes?','El precio que paga tu cliente'],['cost','¿Cuánto te cuesta?','Lo que le pagas al proveedor en Dropi']]],
@@ -1740,7 +1755,7 @@ function calcOut(r,c){const fm=n=>fmtMoney(n,c),ver=verdict(r);return `<div clas
  <div class="breakdown limits"><div><span>Precio mínimo para no perder</span><b>${fm(r.pe)}</b></div><div><span>Máximo que puedes pagar en publicidad por pedido</span><b>${fm(r.cpaMax)}</b></div></div>`}
 R.calculadoras=async()=>{const cd=await calcDefaults();const pais=local.get('cp',ME.country&&cd.some(x=>x.country===ME.country)?ME.country:cd[0]?.country||'Colombia'),c=cd.find(x=>x.country===pais)||cd[0];const saved=local.get('calc_'+c.country,null),from=local.get('calcFrom',null);const v={};CF.forEach(([k])=>v[k]=+(saved&&saved[k]!=null?saved[k]:c[k]||0));
  $('#view').innerHTML=await top('Calculadora de ganancia','¿Gano o pierdo con este producto? Contra entrega, por país')+`
-  <div class="chips">${cd.map(x=>`<button class="${x.country===c.country?'on':''}" data-act="cp" data-id="${esc(x.country)}">${esc(x.flag+' '+x.country)}</button>`).join('')}</div>
+  <div class="chips">${cd.map(x=>`<button class="${x.country===c.country?'on':''}" data-act="cp" data-id="${esc(x.country)}">${flagImg(x.country)}${esc(x.country)}</button>`).join('')}</div>
  ${from&&saved?`<div class="demo-banner">📦 Cargado desde Productos ganadores: <b>${esc(from)}</b></div>`:''}
  <div class="calc"><form class="inputs" id="calcForm" onsubmit="return false">
  ${CG.map(([g,fs],gi)=>`<fieldset class="cgroup"><legend><i>${gi+1}</i>${g}${gi===0?` <span class="pill num">${esc(c.currency)}</span>`:''}</legend>${fs.map(([k,l,h])=>`<div class="field"><label for="c_${k}">${l}</label><input id="c_${k}" name="${k}" type="number" inputmode="decimal" step="any" min="0" value="${v[k]}"><small>${h}</small></div>`).join('')}</fieldset>`).join('')}
@@ -1797,8 +1812,8 @@ const HOWTO_WH=['Escríbele a la bodega por WhatsApp con el botón de abajo','Di
 R.bodegas=async()=>{const [countries,all]=await Promise.all([loadCountries(),q(sb.from('warehouses').select('*').order('name'))]);const cur=local.get('bp',ME.country||'Colombia'),list=all.filter(b=>b.country===cur),cnt=p=>all.filter(b=>b.country===p).length;const cf=countries.find(c=>c.name===cur);
  $('#view').innerHTML=await top('Bodegas aliadas','Bodegas con beneficios para miembros en cada país')+`
  <div class="eyebrow">1 · Elige tu país</div>
- <div class="chips">${countries.map(p=>`<button class="${p.name===cur?'on':''} ${cnt(p.name)?'':'dim'}" data-act="bp" data-id="${esc(p.name)}">${esc(p.flag+' '+p.name)}${cnt(p.name)?` <span class="num">${cnt(p.name)}</span>`:''}</button>`).join('')}</div>
- <div class="eyebrow">2 · Escoge tu bodega ${cf?esc('en '+cf.flag+' '+cur):''}</div>
+ <div class="chips">${countries.map(p=>`<button class="${p.name===cur?'on':''} ${cnt(p.name)?'':'dim'}" data-act="bp" data-id="${esc(p.name)}">${flagImg(p.name)}${esc(p.name)}${cnt(p.name)?` <span class="num">${cnt(p.name)}</span>`:''}</button>`).join('')}</div>
+ <div class="eyebrow">2 · Escoge tu bodega ${cf?'en '+flagImg(cur)+esc(cur):''}</div>
  ${list.length?`<div class="grid">${list.map(b=>{const wa=String(b.whatsapp||'').replace(/\D/g,''),steps=String(b.how_to||'').split('\n').map(s=>s.trim()).filter(Boolean);return `<article class="tool wh2"><header>${logoTile(b.name,b.color,b.logo_url,b.website,true)}<div style="min-width:0"><h4>${esc(b.name)}</h4><div class="meta">📍 ${esc([b.city,b.country].filter(Boolean).join(', '))}</div></div></header>
  ${(b.benefits||[]).length?`<div><div class="eyebrow">Lo que te dan por ser miembro</div><ul class="ticks">${b.benefits.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
  <div class="howto"><div class="eyebrow">Cómo pedir tu beneficio</div><ol>${(steps.length?steps:HOWTO_WH).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
@@ -1822,7 +1837,7 @@ R.comunidad=async()=>{const [countries,nets,mine]=await Promise.all([loadCountri
  $('#view').innerHTML=await top('Comunidad','Grupo, Dropi por país y redes')+`
  <div class="live" style="background:rgba(61,214,140,.08);border-color:rgba(61,214,140,.4)"><div class="info"><b style="font-size:17px">Grupo de WhatsApp de Leyendas Ecom</b><div class="meta">Te ayudamos gratis${ME.country?' · Tu país: '+esc(ME.country):''}</div></div>${safeUrl(SET.whatsapp_url)?`<a class="btn teal" style="text-decoration:none" href="${esc(SET.whatsapp_url)}" target="_blank" rel="noopener">Unirme al grupo</a>`:''}${safeUrl(SET.cambio_url)?`<a class="btn ghost" style="text-decoration:none" href="${esc(SET.cambio_url)}" target="_blank" rel="noopener">Solicitar cambio a la comunidad</a>`:''}</div>
  <div class="section-title"><h3>Dropi en tu país</h3><span class="meta">Regístrate y vende gratis</span></div>
- <div class="grid">${countries.map(p=>`<div class="country"><span class="flag">${esc(p.flag)}</span><div class="info"><b>${esc(p.name)}</b><span class="meta">Dropi ${esc(p.name)}</span></div>${safeUrl(p.dropi_url)?`<a class="btn" style="text-decoration:none;padding:8px 12px" href="${esc(p.dropi_url)}" target="_blank" rel="noopener">Registrarme</a>`:''}</div>`).join('')}</div>
+ <div class="grid">${countries.map(p=>`<div class="country"><span class="flag">${flagImg(p.name,'lg')||esc(p.flag)}</span><div class="info"><b>${esc(p.name)}</b><span class="meta">Dropi ${esc(p.name)}</span></div>${safeUrl(p.dropi_url)?`<a class="btn" style="text-decoration:none;padding:8px 12px" href="${esc(p.dropi_url)}" target="_blank" rel="noopener">Registrarme</a>`:''}</div>`).join('')}</div>
  <div class="section-title"><h3>Síguenos y gana puntos</h3></div>
  <div class="list">${nets.map(r=>{const s=st[r.key];return `<div class="social"><div class="info"><b>${esc(r.name)}</b><div class="meta">${esc(r.description||'')}</div></div>${s==='approved'?`<span class="watched">✓ Validado · +${r.xp} pts</span>`:s==='pending'?'<span class="pill">En revisión del equipo</span>':`${safeUrl(r.link)?`<a class="btn ghost" style="text-decoration:none" href="${esc(r.link)}" target="_blank" rel="noopener">Seguir</a>`:''}<input id="u_${esc(r.key)}" placeholder="Tu usuario" style="background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:150px"><button class="btn" data-act="follow" data-id="${esc(r.key)}">Ya lo sigo · +${r.xp}</button>`}</div>`}).join('')}</div>
  <p class="meta" style="margin:0">Instagram y YouTube no dejan comprobar seguidores automáticamente. Escribes tu usuario y un admin lo revisa antes de dar los puntos.</p>`};
@@ -1854,7 +1869,7 @@ R.admin=async()=>{if(!STAFF()){location.hash='inicio';return}
    <div id="cvOwn" hidden>${imgPicker('clI','','Tu portada','Tip: en Canva busca la plantilla “Miniatura de YouTube”, que ya viene en 1280 × 720.')}</div></div>
    <div><button class="btn" data-act="addClass">Publicar clase</button></div>
    <details class="calcdet" style="border-top:1px solid var(--line);padding-top:12px"><summary>¿Tienes varios videos? Súbelos todos de una vez</summary><div class="form-grid"><div class="field" style="grid-column:1/-1"><label for="clM">Pega los links de YouTube, uno por línea</label><textarea id="clM" rows="5" placeholder="https://youtu.be/...&#10;https://youtu.be/..."></textarea></div>${field('clMC','Categoría para todos','placeholder="Publicidad" list="catList"')}</div><p class="meta" style="margin:0">El título se toma de YouTube y la portada es la miniatura del video. Después puedes cambiar cualquier cosa en “Editar”.</p><div><button class="btn ghost" data-act="addMany">Publicar todos</button></div></details></div>
-  <div class="leader"><div class="section-title"><h3>📦 Producto de la semana</h3></div><div class="form-grid">${field('pN','Producto')}<div class="field"><label for="pP">País</label><select id="pP">${cd.map(c=>`<option>${esc(c.country)}</option>`).join('')}</select></div>${field('pV','Precio de venta','type="number" step="any"')}${field('pC','Costo proveedor','type="number" step="any"')}${field('pK','Categoría')}${field('pW','Semana','placeholder="Semana 49"')}${field('pL','Link en Dropi','placeholder="https://"')}${field('pR','Link de creativos','placeholder="https://"')}${imgPicker('pI','','Foto del producto','Cuadrada o 4:3, JPG o PNG.')}${field('pY','Por qué es ganador','',true)}</div><div><button class="btn" data-act="addProd">Publicar producto</button></div></div>
+  <div class="leader"><div class="section-title"><h3>📦 Producto de la semana</h3></div><div class="form-grid">${field('pN','Producto')}<div class="field"><label for="pP">País</label><select id="pP">${countries.map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></div>${field('pV','Precio de venta','type="number" step="any"')}${field('pC','Costo proveedor','type="number" step="any"')}${field('pK','Categoría')}${field('pW','Semana','placeholder="Semana 49"')}${field('pL','Link en Dropi','placeholder="https://"')}${field('pR','Link de creativos','placeholder="https://"')}${imgPicker('pI','','Foto del producto','Cuadrada o 4:3, JPG o PNG.')}${field('pY','Por qué es ganador','',true)}</div><div><button class="btn" data-act="addProd">Publicar producto</button></div></div>
   <div class="leader"><div class="section-title"><h3>🔔 Evento</h3><span class="meta">Le aparece a todos como notificación al entrar</span></div><div class="form-grid">${field('evT','Evento','placeholder="Encuentro presencial en Cali"')}<div class="field"><label for="evK">Tipo</label><select id="evK"><option>Presencial</option><option>Reto</option><option>Virtual</option><option>Anuncio</option></select></div>${field('evL','Lugar')}${field('evF','Fecha','type="date"')}${field('evD','Descripción','',true)}</div><div><button class="btn" data-act="addEvent">Publicar evento</button></div></div>
   <div class="leader"><div class="section-title"><h3>🏭 Bodega aliada</h3></div><div class="form-grid">${field('bN','Nombre')}<div class="field"><label for="bP">País</label><select id="bP">${countries.map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></div>${field('bC','Ciudad')}${field('bW','WhatsApp','placeholder="+57 ..."')}${field('bM','Correo')}${imgPicker('bL','','Logo de la bodega','Cuadrado, 512 × 512 px, PNG o JPG.')}<div class="field" style="grid-column:1/-1"><label for="bB">Beneficios (uno por línea)</label><textarea id="bB" rows="3" placeholder="Primer mes de almacenamiento gratis&#10;Despacho el mismo día"></textarea></div><div class="field" style="grid-column:1/-1"><label for="bH">Cómo pedir el beneficio (opcional, un paso por línea)</label><textarea id="bH" rows="2" placeholder="Si lo dejas vacío, mostramos 3 pasos generales"></textarea></div></div><div><button class="btn" data-act="addWh">Agregar bodega</button></div></div>
   <div class="leader"><div class="section-title"><h3>🧰 Herramienta</h3></div><div class="form-grid">${field('tN','Nombre')}<div class="field"><label for="tC">Categoría</label><select id="tC"><option>Bots</option><option>IA</option><option>Productos</option><option>Tienda</option></select></div>${field('tK','Código de descuento')}${field('tL','Link','placeholder="https://"')}${field('tW','Página web (opcional)','placeholder="https://"')}${field('tD','Para qué sirve','',true)}${imgPicker('tI','','Logo de la herramienta','Cuadrado, 512 × 512 px. Si no subes logo, usamos el ícono de su página web.')}</div><div><button class="btn" data-act="addTool">Agregar herramienta</button></div></div>
@@ -1866,28 +1881,37 @@ R.admin=async()=>{if(!STAFF()){location.hash='inicio';return}
    <div class="form-grid">${field('rmT','Nuevo módulo')}<div class="field"><label for="rmL">Nivel</label><select id="rmL"><option value="1">1 · Arranque</option><option value="2">2 · Primera venta</option><option value="3">3 · Escalar</option></select></div>${field('rmD','Descripción corta','',true)}</div><div><button class="btn ghost" data-act="addMod">Agregar módulo</button></div>
    <div class="form-grid" style="border-top:1px solid var(--line);padding-top:12px"><div class="field"><label for="rsM">Módulo</label><select id="rsM">${mods.map(m=>`<option value="${m.id}">${lvOf(m)} · ${esc(m.title)}</option>`).join('')}</select></div>${field('rsT','Título del paso')}<div class="field"><label for="rsC">Video de la clase (opcional)</label><select id="rsC">${CLO}</select></div>${field('rsD','Qué debe hacer el miembro','',true)}${field('rsB','Texto del botón (si no hay video)','placeholder="Ver herramientas"')}${field('rsU','A dónde lleva el botón','placeholder="#herramientas o https://..."')}</div><div><button class="btn ghost" data-act="addStep">Agregar paso</button></div></div>
   <div class="leader"><div class="section-title"><h3>🗂️ Editar o borrar contenido</h3><span class="meta">Cambia logos, portadas, links y textos</span></div><div id="manage" class="list"><button class="btn ghost" data-act="loadManage">Ver contenido publicado</button></div></div>`}
- if(tab==='miembros')body=`<div class="leader"><div class="section-title"><h3>Autorizar correos</h3><span class="meta">${d.allowed} autorizados</span></div><p class="meta" style="margin:0">Pega los correos (uno por línea o separados por coma) o sube un archivo CSV. Solo esos correos podrán entrar.</p><div class="field"><label for="bulk">Correos</label><textarea id="bulk" rows="6" placeholder="ana@gmail.com&#10;pedro@hotmail.com"></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" data-act="bulk">Autorizar correos</button><label class="btn ghost" for="csv" style="cursor:pointer">Subir CSV</label><input id="csv" type="file" accept=".csv,.txt" hidden></div></div>`;
+ if(tab==='miembros')body=`<div class="leader"><div class="section-title"><h3>Autorizar correos</h3><span class="meta">${d.allowed} autorizados</span></div><p class="meta" style="margin:0">Pega los correos (uno por línea o separados por coma) o sube un archivo CSV. Solo esos correos podrán entrar.</p><div class="field"><label for="bulk">Correos</label><textarea id="bulk" rows="6" placeholder="ana@gmail.com&#10;pedro@hotmail.com"></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" data-act="bulk">Autorizar correos</button><label class="btn ghost" for="csv" style="cursor:pointer">Subir CSV</label><input id="csv" type="file" accept=".csv,.txt" hidden></div></div>
+ <div class="leader"><div class="section-title"><h3>Registro de miembros</h3></div><p class="meta" style="margin:0">Descarga nombre, correo, país y WhatsApp de todos los que ya entraron. Se abre en Excel o Google Sheets.</p><div><button class="btn ghost" data-act="csvMembers">Descargar registro (CSV)</button></div></div>`;
  if(tab==='ajustes')body=`<div class="leader"><div class="section-title"><h3>Ajustes generales</h3></div><div class="form-grid">${field('sV','Link del video de bienvenida (YouTube no listado)',`value="${esc(SET.welcome_video_url||'')}"`,true)}${field('sW','Grupo de WhatsApp',`value="${esc(SET.whatsapp_url||'')}"`,true)}${field('sC','Cambio a la comunidad',`value="${esc(SET.cambio_url||'')}"`,true)}${field('sD','Carpeta de material (Drive)',`value="${esc(SET.drive_url||'')}"`,true)}</div><div><button class="btn" data-act="saveSettings">Guardar ajustes</button></div></div>
   <div class="leader"><div class="section-title"><h3>Valores de las calculadoras</h3><span class="meta">Fletes, efectividad y comisión reales por país</span></div>${cd.map(c=>`<div class="form-grid" style="border-top:1px solid var(--line);padding-top:10px"><div class="field"><label>${esc(c.flag+' '+c.country)}</label><span class="pill">${esc(c.currency)}</span></div>${CF.map(([k,l])=>`<div class="field"><label for="cd_${esc(c.country)}_${k}">${l}</label><input id="cd_${esc(c.country)}_${k}" type="number" step="any" value="${c[k]??0}"></div>`).join('')}<div class="field"><label>&nbsp;</label><button class="btn ghost" data-act="saveCalc" data-id="${esc(c.country)}">Guardar ${esc(c.country)}</button></div></div>`).join('')}</div>`;
  $('#view').innerHTML=await top('Panel de admins','Todo lo que el equipo maneja, en un solo lugar')+`<div class="chips">${T.map(([k,l])=>`<button class="${k===tab?'on':''}" data-act="atab" data-id="${k}">${l}${k==='aprobar'&&pc?` (${pc})`:''}</button>`).join('')}</div>${body}`;
  bindClassForm();bindImport();bindPicker('bL');bindPicker('tI');bindPicker('pI');const csv=$('#csv');if(csv)csv.onchange=()=>{const f=csv.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#bulk').value=r.result};r.readAsText(f)}};
 async function openConv(member,name){const msgs=await rpc('message_authors',{p_member:member});$('#convBox').innerHTML=chatBox(msgs,name,'Conversación con el miembro',false);bindChat(member);$('#convBox').scrollIntoView({behavior:'smooth'})}
 
+/* ---------- país (todos los del mundo) + WhatsApp ---------- */
+function countryFields(px,country,wa){return `<div class="field"><label for="${px}C">Tu país</label><input id="${px}C" list="worldList" value="${esc(country||'')}" placeholder="Escribe tu país y elígelo de la lista" autocomplete="off"><datalist id="worldList">${WORLD.map(c=>`<option value="${esc(c.name)}"></option>`).join('')}</datalist></div><div class="field"><label for="${px}W">Tu WhatsApp (con el + y el indicativo de tu país)</label><input id="${px}W" type="tel" inputmode="tel" value="${esc(wa||(dialOf(country)?dialOf(country)+' ':''))}" placeholder="+57 300 123 4567" autocomplete="tel"></div>`}
+function bindCountry(px){const c=$('#'+px+'C'),w=$('#'+px+'W');if(!c||!w)return;const f=()=>{const d=dialOf(c.value);if(d&&(!w.value.trim()||/^\+\d{0,4}$/.test(w.value.trim())))w.value=d+' '};c.addEventListener('input',f);c.addEventListener('change',f)}
+function readCountry(px){const c=WORLD_BY[normC(val(px+'C'))],w=val(px+'W').replace(/[^\d+]/g,'');if(!c){toast('Escribe tu país y elígelo de la lista');return null}if(!/^\+\d{8,15}$/.test(w)){toast('Escribe tu WhatsApp completo, con el + y el indicativo');return null}return{country:c.name,whatsapp:w}}
+function askWhatsapp(){modal(`<div class="box" role="dialog" aria-label="Completa tus datos"><div class="body" style="display:grid;gap:14px;padding:24px"><h3 style="font-size:22px;margin:0">Completa tus datos</h3><p class="meta" style="margin:0">Necesitamos tu país y tu WhatsApp para tener el registro de la comunidad.</p>${countryFields('aw',ME.country,ME.whatsapp)}<div><button class="btn" id="awSave">Guardar</button></div></div></div>`,false);bindCountry('aw');
+ $('#awSave').onclick=async()=>{const r=readCountry('aw');if(!r)return;try{await q(sb.from('profiles').update(r).eq('id',ME.id));Object.assign(ME,r);closeModal();toast('Datos guardados ✓');route()}catch(e){toast(errMsg(e))}}}
+
 /* ---------- onboarding, asistencia, eventos, video ---------- */
-async function onboarding(step,data){data=data||{};const countries=step===2?await loadCountries():[];
+async function onboarding(step,data){data=data||{};
  const dots=`<div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
  const body=[
  `<img src="${LOGO}" alt="" width="72" height="72" style="border-radius:16px"><h3 style="font-size:26px">Bienvenido a Leyendas Ecom</h3>${videoCard()}<p style="margin:0;color:var(--muted)">Mira el mensaje de Sergio: la historia de la comunidad, su misión y lo que viene. Aquí tienes todo en un solo lugar: ruta paso a paso, clases en vivo martes y jueves, retos, ranking, beneficios y el equipo para tus dudas.</p><div><button class="btn" data-ob="1">Empezar</button></div>`,
  `<h3 style="font-size:22px">Arma tu perfil</h3><div class="pfhead"><label class="pfphoto" for="obF"><span id="obPv">${data.photoUrl?`<span class="avatar xl"><img src="${data.photoUrl}" alt=""></span>`:av(data.name||ME.name||'L',ME.avatar_url,'xl')}</span><span class="pfcam">Subir foto</span></label><input type="file" id="obF" accept="image/*" hidden><div class="meta">Sube una foto tuya (opcional). Así la comunidad te reconoce en el ranking y en los logros.</div></div><div class="field"><label for="obN">Nombre de tu perfil</label><input id="obN" value="${esc(data.name||ME.name||'')}" maxlength="40"></div><h3 style="font-size:20px">¿Cuál es tu meta ahora?</h3><div class="choice">${['Hacer mi primera venta','Escalar mi tienda','Aprender desde cero'].map(o=>`<button type="button" class="${data.goal===o?'on':''}" data-goal="${o}">${o}</button>`).join('')}</div><div><button class="btn" data-ob="2">Siguiente</button></div>`,
- `<h3 style="font-size:24px">¿De qué país eres?</h3><div class="field"><label for="obP">País</label><select id="obP">${countries.map(c=>`<option ${ME.country===c.name?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div><div><button class="btn" data-ob="3">Siguiente</button></div>`,
+ `<h3 style="font-size:24px">¿De qué país eres?</h3>${countryFields('ob',data.country||ME.country,data.whatsapp||ME.whatsapp)}<div><button class="btn" data-ob="3">Siguiente</button></div>`,
  `<span class="pill hot">RETO INICIAL</span><h3 style="font-size:24px">Completa "Empieza aquí"</h3><p style="margin:0;color:var(--muted)">Son 4 pasos para sacarle todo el provecho a la herramienta: mira el video, arma tu perfil, mira tu primera clase y hazle tu primera pregunta al equipo. Los puntos se suman solos cuando completas cada paso, y al terminar ganas la insignia 🧭 Primeros pasos.</p><div><button class="btn" data-ob="done">Aceptar el reto</button></div>`][step];
  modal(`<div class="box" role="dialog" aria-label="Bienvenida"><div class="body" style="padding:24px">${dots}${body}</div></div>`,false);
+ if(step===2)bindCountry('ob');
  if(step===1){const f=$('#obF');f.onchange=async()=>{const x=f.files[0];if(!x)return;try{data.photo=await squareJpeg(x,400);data.photoUrl=URL.createObjectURL(data.photo);$('#obPv').innerHTML=`<span class="avatar xl"><img src="${data.photoUrl}" alt=""></span>`}catch(e){toast('No pudimos leer esa imagen')}}}
  document.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{data.goal=b.dataset.goal;data.name=val('obN');onboarding(1,data)});
  document.querySelectorAll('[data-ob]').forEach(b=>b.onclick=async()=>{const n=b.dataset.ob;
   if(n==='2'){data.name=val('obN');if(!data.name){toast('Escribe tu nombre');return}if(!data.goal){toast('Elige tu meta');return}}
-  if(n==='3')data.country=val('obP');
-  if(n==='done'){try{const row={name:data.name,goal:data.goal,country:data.country,onboarded:true};if(data.photo){try{row.avatar_url=await upload(data.photo,'avatars/'+ME.id)}catch(e){}}await q(sb.from('profiles').update(row).eq('id',ME.id));Object.assign(ME,row)}catch(e){toast(errMsg(e));return}closeModal();location.hash='ruta';route();toast('¡Reto aceptado!');return}
+  if(n==='3'){const r=readCountry('ob');if(!r)return;data.country=r.country;data.whatsapp=r.whatsapp}
+  if(n==='done'){try{const row={name:data.name,goal:data.goal,country:data.country,whatsapp:data.whatsapp,onboarded:true};if(data.photo){try{row.avatar_url=await upload(data.photo,'avatars/'+ME.id)}catch(e){}}await q(sb.from('profiles').update(row).eq('id',ME.id));Object.assign(ME,row)}catch(e){toast(errMsg(e));return}closeModal();location.hash='ruta';route();toast('¡Reto aceptado!');return}
   onboarding(+n,data)});
  const v=document.querySelector('.box [data-act="video"]');if(v)v.onclick=()=>playVideo(()=>onboarding(step,data))}
 function playVideo(after){const emb=ytEmbed(SET.welcome_video_url);
@@ -1922,13 +1946,13 @@ async function openSearch(){modal(`<div class="box" role="dialog" aria-label="Bu
   out.innerHTML=r.length?r.map((x,i)=>`<button class="sitem" data-si="${i}"><span class="em">${x.ic}</span><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></button>`).join(''):'<p class="meta" style="margin:0">No encontramos nada con esa palabra. Prueba con otra o pregúntale al equipo en Mensajes.</p>';
   out.querySelectorAll('[data-si]').forEach(b=>b.onclick=()=>{const x=r[+b.dataset.si];closeModal();if(x.set)local.set(x.set[0],x.set[1]);if(x.cls){openClass(x.cls);return}if(location.hash===x.go)route();else location.hash=x.go})};
  inp.oninput=draw;draw()}
-async function openProfile(){const countries=await loadCountries(),lv=level(STATS.total);
+async function openProfile(){const lv=level(STATS.total);
  modal(`<div class="box" role="dialog" aria-label="Mi perfil"><div class="body"><div class="eyebrow">Mi perfil</div>
  <div class="pfhead"><label class="pfphoto" for="pfF" title="Cambiar foto"><span id="pfPv">${av(nick(),ME.avatar_url,'xl')}</span><span class="pfcam">Cambiar foto</span></label><input type="file" id="pfF" accept="image/*" hidden><div><b style="font-size:18px">${esc(nick())}</b><div class="meta">${esc(ME.email)}</div><div class="meta">${STATS.total} pts · ${esc(lv.name)}${STATS.week_rank?' · #'+STATS.week_rank+' esta semana':''}</div></div></div>
- <div class="form-grid">${field('pfN','Nombre de tu perfil (así te ven en el ranking)',`value="${esc(ME.name||'')}" maxlength="40"`)}<div class="field"><label for="pfP">Tu país</label><select id="pfP">${countries.map(c=>`<option ${ME.country===c.name?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+ <div class="form-grid">${field('pfN','Nombre de tu perfil (así te ven en el ranking)',`value="${esc(ME.name||'')}" maxlength="40"`)}${countryFields('pf',ME.country,ME.whatsapp)}
  <div class="field" style="grid-column:1/-1"><label for="pfG">Tu meta</label><select id="pfG">${['Hacer mi primera venta','Escalar mi tienda','Aprender desde cero'].map(o=>`<option ${ME.goal===o?'selected':''}>${o}</option>`).join('')}</select></div></div>
  <div class="row"><button class="btn" data-act="saveProfile">Guardar</button><button class="btn ghost" data-act="close">Cancelar</button><button class="btn ghost" data-act="newpw">Crear o cambiar contraseña</button><button class="btn ghost" data-act="logout" style="margin-left:auto">Cerrar sesión</button></div></div></div>`);
- bindPhoto('pfF','pfPv')}
+ bindPhoto('pfF','pfPv');bindCountry('pf')}
 let PHOTO=null;
 function bindPhoto(inp,pv){PHOTO=null;const f=$('#'+inp);f.onchange=async()=>{const x=f.files[0];if(!x)return;try{PHOTO=await squareJpeg(x,400);$('#'+pv).innerHTML=`<span class="avatar xl"><img src="${URL.createObjectURL(PHOTO)}" alt=""></span>`}catch(e){toast('No pudimos leer esa imagen. Prueba con una foto JPG o PNG.')}}}
 function squareJpeg(file,size){return new Promise((ok,ko)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=size;const s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,size,size);c.toBlob(b=>b?ok(new File([b],'foto.jpg',{type:'image/jpeg'})):ko(),'image/jpeg',.85)};img.onerror=ko;img.src=URL.createObjectURL(file)})}
@@ -1993,7 +2017,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  case 'events':showEvents(true);break;
  case 'search':openSearch();break;
  case 'profile':openProfile();break;
- case 'saveProfile':busy(async()=>{const n=val('pfN');if(!n){toast('Escribe tu nombre');return}const row={name:n,country:val('pfP'),goal:val('pfG')};const ph=await savePhoto();if(ph)row.avatar_url=ph;await q(sb.from('profiles').update(row).eq('id',ME.id));Object.assign(ME,row);closeModal();toast('Perfil guardado');route()});break;
+ case 'saveProfile':busy(async()=>{const n=val('pfN');if(!n){toast('Escribe tu nombre');return}const rc=readCountry('pf');if(!rc)return;const row={name:n,...rc,goal:val('pfG')};const ph=await savePhoto();if(ph)row.avatar_url=ph;await q(sb.from('profiles').update(row).eq('id',ME.id));Object.assign(ME,row);closeModal();toast('Perfil guardado');route()});break;
  case 'ccat':local.set('ccat',id);route();break;
  case 'edit':openEdit(el.dataset.t,+id);break;
  case 'tpl':{const c=IMP[val('imK')],csv='﻿'+[c.h,c.ex].map(r=>r.map(x=>/[",;\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='plantilla-'+(val('imK')==='tools'?'herramientas':'bodegas')+'.csv';document.body.appendChild(a);a.click();a.remove();break}
@@ -2010,6 +2034,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  case 'watch':busy(async()=>{const ok=await rpc('mark_class_viewed',{p_class:+id});await refreshStats();if(ok)toast('+50 pts · Clase vista');closeModal();route()});break;
  case 'ctab':local.set('ctab',id);route();break;
  case 'pp':local.set('pp',id);route();break;
+  case 'csvMembers':busy(async()=>{const rows=await q(sb.from('profiles').select('name,email,country,whatsapp,created_at').order('created_at'));const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv='\ufeff'+[['Nombre','Correo','País','WhatsApp','Fecha de ingreso'],...rows.map(r=>[r.name,r.email,r.country,r.whatsapp,r.created_at?new Date(r.created_at).toLocaleDateString('es'):''])].map(r=>r.map(cell).join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='miembros-leyendas-ecom.csv';document.body.appendChild(a);a.click();a.remove();toast(rows.length+' miembros descargados')});break;
  case 'cp':local.set('cp',id);local.set('calcFrom',null);route();break;
  case 'calcReset':local.set('calc_'+local.get('cp','Colombia'),null);local.set('calcFrom',null);route();break;
  case 'toCalc':{const p=(await q(sb.from('products').select('*').eq('id',+id).single())),c=(await calcDefaults()).find(x=>x.country===p.country);if(c){local.set('calc_'+c.country,{...Object.fromEntries(CF.map(([k])=>[k,+c[k]||0])),price:+p.price,cost:+p.cost});local.set('cp',c.country);local.set('calcFrom',p.name)}location.hash='calculadoras';break}
