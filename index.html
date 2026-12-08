@@ -1112,7 +1112,7 @@ async function openProfile(){const countries=await loadCountries(),lv=level(STAT
  <div class="pfhead"><label class="pfphoto" for="pfF" title="Cambiar foto"><span id="pfPv">${av(nick(),ME.avatar_url,'xl')}</span><span class="pfcam">Cambiar foto</span></label><input type="file" id="pfF" accept="image/*" hidden><div><b style="font-size:18px">${esc(nick())}</b><div class="meta">${esc(ME.email)}</div><div class="meta">${STATS.total} pts · ${esc(lv.name)}${STATS.week_rank?' · #'+STATS.week_rank+' esta semana':''}</div></div></div>
  <div class="form-grid">${field('pfN','Nombre de tu perfil (así te ven en el ranking)',`value="${esc(ME.name||'')}" maxlength="40"`)}<div class="field"><label for="pfP">Tu país</label><select id="pfP">${countries.map(c=>`<option ${ME.country===c.name?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
  <div class="field" style="grid-column:1/-1"><label for="pfG">Tu meta</label><select id="pfG">${['Hacer mi primera venta','Escalar mi tienda','Aprender desde cero'].map(o=>`<option ${ME.goal===o?'selected':''}>${o}</option>`).join('')}</select></div></div>
- <div class="row"><button class="btn" data-act="saveProfile">Guardar</button><button class="btn ghost" data-act="close">Cancelar</button><button class="btn ghost" data-act="logout" style="margin-left:auto">Cerrar sesión</button></div></div></div>`);
+ <div class="row"><button class="btn" data-act="saveProfile">Guardar</button><button class="btn ghost" data-act="close">Cancelar</button><button class="btn ghost" data-act="newpw">Crear o cambiar contraseña</button><button class="btn ghost" data-act="logout" style="margin-left:auto">Cerrar sesión</button></div></div></div>`);
  bindPhoto('pfF','pfPv')}
 let PHOTO=null;
 function bindPhoto(inp,pv){PHOTO=null;const f=$('#'+inp);f.onchange=async()=>{const x=f.files[0];if(!x)return;try{PHOTO=await squareJpeg(x,400);$('#'+pv).innerHTML=`<span class="avatar xl"><img src="${URL.createObjectURL(PHOTO)}" alt=""></span>`}catch(e){toast('No pudimos leer esa imagen. Prueba con una foto JPG o PNG.')}}}
@@ -1171,7 +1171,8 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  const busy=async fn=>{if(el.tagName==='BUTTON')el.disabled=true;try{await fn()}catch(er){toast(errMsg(er))}finally{if(el.tagName==='BUTTON')el.disabled=false}};
  switch(a){
  case 'close':closeModal();break;
- case 'logout':closeModal();await sb.auth.signOut();location.hash='';location.reload();break;
+ case 'newpw':askNewPassword();break;
+  case 'logout':closeModal();await sb.auth.signOut();location.hash='';location.reload();break;
  case 'howOpen':{const b=document.querySelector('details.how');if(b)b.open=true;break}
  case 'howClose':break;
  case 'events':showEvents(true);break;
