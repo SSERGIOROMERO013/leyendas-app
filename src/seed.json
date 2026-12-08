@@ -637,7 +637,7 @@
    "xp": 300,
    "goal": 1,
    "kind": "manual",
-   "active": true,
+   "active": false,
    "position": 7
   },
   {
@@ -647,7 +647,7 @@
    "xp": 400,
    "goal": 1,
    "kind": "manual",
-   "active": true,
+   "active": false,
    "position": 8
   }
  ],

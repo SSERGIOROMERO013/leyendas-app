@@ -61,7 +61,7 @@ const RPC={
  admin_pending_dropi:()=>(DB.dropi_signups||[]).filter(x=>x.status==='pending').map(x=>({...x,name:DB.profiles[0].name,member_email:DB.profiles[0].email})),
  admin_review_dropi:a=>{const x=(DB.dropi_signups||[]).find(y=>y.id===a.p_id);if(x){x.status=a.p_ok?'approved':'rejected';if(a.p_ok)award(x.user_id,'dropi',x.country,20)}return null},
  mark_welcome_video:()=>{DB.profiles[0].welcome_video_seen=true;return award(UID,'welcome','1',50)},
- my_challenges:()=>DB.challenges.map(c=>{const p={watched:cnt('class_views',UID),attend:cnt('attendance',UID),questions:cnt('questions',UID),route:cnt('route_progress',UID),follows:DB.social_follows.filter(x=>x.user_id===UID&&x.status==='approved').length,messages:DB.messages.filter(m=>m.sender_id===UID).length,manual:DB.manual_done.includes(c.id)?1:0}[c.kind]||0;return{...c,progress:Math.min(p,c.goal),claimed:DB.challenge_claims.includes(c.id)}}),
+ my_challenges:()=>DB.challenges.filter(c=>c.active!==false).map(c=>{const p={watched:cnt('class_views',UID),attend:cnt('attendance',UID),questions:cnt('questions',UID),route:cnt('route_progress',UID),follows:DB.social_follows.filter(x=>x.user_id===UID&&x.status==='approved').length,messages:DB.messages.filter(m=>m.sender_id===UID).length,manual:DB.manual_done.includes(c.id)?1:0}[c.kind]||0;return{...c,progress:Math.min(p,c.goal),claimed:DB.challenge_claims.includes(c.id)}}),
  mark_challenge_done:a=>{DB.manual_done.push(a.p_id);return true},
  claim_challenge:a=>{const c=DB.challenges.find(x=>x.id===a.p_id);DB.challenge_claims.push(a.p_id);return award(UID,'challenge',a.p_id,c.xp)},
  leaderboard:()=>board(),
