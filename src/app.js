@@ -91,7 +91,7 @@ async function refreshStats(){try{STATS=await rpc('my_stats')}catch(e){}}
 const VIEWS=[['inicio','Inicio'],['ruta','Mi ruta'],['clases','Clases'],['productos','Productos ganadores'],['calculadoras','Calculadora'],['herramientas','Herramientas'],['bodegas','Bodegas aliadas'],['retos','Retos'],['ranking','Ranking'],['logros','Logros'],['reconocimientos','Reconocimientos'],['mensajes','Mensajes'],['comunidad','Grupo y redes'],['admin','Panel de admins']];
 const L=Object.fromEntries(VIEWS);
 const GROUPS=[
- {n:'Empieza aquí',e:'🧭',d:'Tu camino paso a paso, de cero a tu primera venta.',v:['ruta']},
+ {n:'Empieza aquí',e:'🧭',d:'Tu camino paso a paso dentro de la herramienta, hasta escalar.',v:['ruta']},
  {n:'Aprende',e:'📚',d:'Clases grabadas y en vivo, y productos que ya se venden.',v:['clases','productos']},
  {n:'Para vender',e:'🧰',d:'Calcula tu ganancia, usa herramientas con descuento y bodegas aliadas.',v:['calculadoras','herramientas','bodegas']},
  {n:'Compite',e:'🏆',d:'Gana puntos, cumple retos, sube en el ranking y recibe premios.',v:['retos','ranking','logros','reconocimientos']},
@@ -163,6 +163,7 @@ async function top(title,sub){
 function stepAction(s,cls){const a=String(s.action_url||''),lb=esc(s.action_label||'Ir');cls=cls||'btn';
  if(s.class_id)return `<button class="${cls}" data-act="openClass" data-id="${s.class_id}">▶ Ver la clase</button>`;
  if(a==='video')return `<button class="${cls}" data-act="video">${lb}</button>`;
+ if(a==='profile')return `<button class="${cls}" data-act="profile">${lb}</button>`;
  if(a.startsWith('setting:')){const u=safeUrl(SET[a.slice(8)]);return u?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${lb} ↗</a>`:''}
  if(a.startsWith('#'))return `<a class="${cls}" href="${esc(a)}">${lb}</a>`;
  const u=safeUrl(a);return u?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${lb} ↗</a>`:''}
@@ -416,7 +417,7 @@ async function onboarding(step,data){data=data||{};const countries=step===2?awai
  `<img src="${LOGO}" alt="" width="72" height="72" style="border-radius:16px"><h3 style="font-size:26px">Bienvenido a Leyendas Ecom</h3>${videoCard()}<p style="margin:0;color:var(--muted)">Mira el mensaje de Sergio: la historia de la comunidad, su misión y lo que viene. Aquí tienes todo en un solo lugar: ruta paso a paso, clases en vivo martes y jueves, retos, ranking, beneficios y el equipo para tus dudas.</p><div><button class="btn" data-ob="1">Empezar</button></div>`,
  `<h3 style="font-size:22px">Arma tu perfil</h3><div class="pfhead"><label class="pfphoto" for="obF"><span id="obPv">${data.photoUrl?`<span class="avatar xl"><img src="${data.photoUrl}" alt=""></span>`:av(data.name||ME.name||'L',ME.avatar_url,'xl')}</span><span class="pfcam">Subir foto</span></label><input type="file" id="obF" accept="image/*" hidden><div class="meta">Sube una foto tuya (opcional). Así la comunidad te reconoce en el ranking y en los logros.</div></div><div class="field"><label for="obN">Nombre de tu perfil</label><input id="obN" value="${esc(data.name||ME.name||'')}" maxlength="40"></div><h3 style="font-size:20px">¿Cuál es tu meta ahora?</h3><div class="choice">${['Hacer mi primera venta','Escalar mi tienda','Aprender desde cero'].map(o=>`<button type="button" class="${data.goal===o?'on':''}" data-goal="${o}">${o}</button>`).join('')}</div><div><button class="btn" data-ob="2">Siguiente</button></div>`,
  `<h3 style="font-size:24px">¿De qué país eres?</h3><div class="field"><label for="obP">País</label><select id="obP">${countries.map(c=>`<option ${ME.country===c.name?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div><div><button class="btn" data-ob="3">Siguiente</button></div>`,
- `<span class="pill hot">RETO INICIAL</span><h3 style="font-size:24px">Completa "Empieza aquí"</h3><p style="margin:0;color:var(--muted)">Son 4 pasos: mira el video, únete al WhatsApp, crea tu cuenta Dropi y preséntate al equipo. Cada paso suma +30 pts, y al terminar ganas la insignia 🧭 Primeros pasos.</p><div><button class="btn" data-ob="done">Aceptar el reto</button></div>`][step];
+ `<span class="pill hot">RETO INICIAL</span><h3 style="font-size:24px">Completa "Empieza aquí"</h3><p style="margin:0;color:var(--muted)">Son 4 pasos para sacarle todo el provecho a la herramienta: mira el video, arma tu perfil, mira tu primera clase y hazle tu primera pregunta al equipo. Cada paso suma +30 pts, y al terminar ganas la insignia 🧭 Primeros pasos.</p><div><button class="btn" data-ob="done">Aceptar el reto</button></div>`][step];
  modal(`<div class="box" role="dialog" aria-label="Bienvenida"><div class="body" style="padding:24px">${dots}${body}</div></div>`,false);
  if(step===1){const f=$('#obF');f.onchange=async()=>{const x=f.files[0];if(!x)return;try{data.photo=await squareJpeg(x,400);data.photoUrl=URL.createObjectURL(data.photo);$('#obPv').innerHTML=`<span class="avatar xl"><img src="${data.photoUrl}" alt=""></span>`}catch(e){toast('No pudimos leer esa imagen')}}}
  document.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{data.goal=b.dataset.goal;data.name=val('obN');onboarding(1,data)});
