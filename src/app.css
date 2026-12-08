@@ -699,3 +699,4 @@ body{font-size:16px}
 @media(max-width:760px){.statrow{grid-template-columns:repeat(2,minmax(0,1fr))}.statrow>div:nth-child(3){border-left:0}.statrow>div:nth-child(n+3){border-top:1px solid var(--line)}}
 .cnode.cur .cring{background:conic-gradient(var(--accent) calc(var(--pc)*1%),color-mix(in srgb,var(--accent) 40%,var(--line)) 0)}
 @media(max-width:760px){.wdots{gap:3px}.wd{width:18px;height:18px;font-size:9.5px}}
+.logo-tile.own{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
