@@ -141,7 +141,7 @@ async function boot(session){
 async function refreshStats(){try{STATS=await rpc('my_stats')}catch(e){}}
 
 /* ---------- navegación ---------- */
-const VIEWS=[['inicio','Inicio'],['ruta','Mi ruta'],['clases','Clases'],['productos','Productos ganadores'],['calculadoras','Calculadora'],['herramientas','Herramientas'],['bodegas','Bodegas aliadas'],['retos','Retos'],['ranking','Ranking'],['logros','Logros'],['reconocimientos','Reconocimientos'],['mensajes','Mensajes'],['comunidad','Grupo y redes'],['admin','Panel de admins']];
+const VIEWS=[['inicio','Inicio'],['ruta','Mi ruta'],['clases','Clases'],['productos','Productos ganadores'],['calculadoras','Calculadora'],['beneficios','Beneficios'],['herramientas','Herramientas'],['bodegas','Bodegas aliadas'],['retos','Retos'],['ranking','Ranking'],['logros','Logros'],['reconocimientos','Reconocimientos'],['mensajes','Mensajes'],['comunidad','Grupo y redes'],['admin','Panel de admins']];
 const L=Object.fromEntries(VIEWS);
 const GROUPS=[
  {n:'Empieza aquí',e:'🧭',d:'Tu camino paso a paso dentro de la herramienta, hasta escalar.',v:['ruta']},
@@ -149,7 +149,7 @@ const GROUPS=[
  {n:'Para vender',e:'🧰',d:'Calcula tu ganancia, usa herramientas con descuento y bodegas aliadas.',v:['calculadoras','herramientas','bodegas']},
  {n:'Compite',e:'🏆',d:'Gana puntos, cumple retos, sube en el ranking y recibe premios.',v:['retos','ranking','logros','reconocimientos']},
  {n:'Comunidad',e:'🤝',d:'Habla con el equipo, únete al grupo de tu país y sigue las redes.',v:['mensajes','comunidad']}];
-const KEYS={ruta:'empezar pasos ruta guia principiante cero primera venta',clases:'clases videos vivo meet zoom martes jueves grabadas aprender',productos:'productos ganadores semana vender dropi',calculadoras:'calculadora ganancia rentabilidad margen flete precio costo cuanto gano contra entrega',herramientas:'herramientas descuentos codigos bots ia shopify releasit chatea',bodegas:'bodegas aliadas envios despacho logistica pais',retos:'retos puntos premios',ranking:'ranking tabla puntos semanal mensual',logros:'logros ventas muro compartir instagram whatsapp',reconocimientos:'reconocimientos premios placa camiseta termo gorra facturacion',mensajes:'mensajes preguntas equipo ayuda soporte sergio',comunidad:'grupo whatsapp redes instagram youtube dropi pais registro'};
+const KEYS={beneficios:'beneficios ventajas comision dropi networking catalogo privado soporte pareto importaciones marca propia expansion',ruta:'empezar pasos ruta guia principiante cero primera venta',clases:'clases videos vivo meet zoom martes jueves grabadas aprender',productos:'productos ganadores semana vender dropi',calculadoras:'calculadora ganancia rentabilidad margen flete precio costo cuanto gano contra entrega',herramientas:'herramientas descuentos codigos bots ia shopify releasit chatea',bodegas:'bodegas aliadas envios despacho logistica pais',retos:'retos puntos premios',ranking:'ranking tabla puntos semanal mensual',logros:'logros ventas muro compartir instagram whatsapp',reconocimientos:'reconocimientos premios placa camiseta termo gorra facturacion',mensajes:'mensajes preguntas equipo ayuda soporte sergio',comunidad:'grupo whatsapp redes instagram youtube dropi pais registro'};
 const ICON={
  inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',
  ruta:'<path d="M5 20c0-6 14-4 14-10a4 4 0 00-8 0"/><circle cx="5" cy="20" r="1.5"/><circle cx="15" cy="5" r="1.5"/>',
@@ -160,6 +160,7 @@ const ICON={
  ranking:'<path d="M8 21V11M16 21V7M12 21V3M4 21h16"/>',
  logros:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4"/>',
  reconocimientos:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/>',
+ beneficios:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1z"/>',
  herramientas:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1z"/>',
  bodegas:'<path d="M3 10l9-6 9 6v10H3z"/><path d="M7 20v-6h10v6M7 17h10"/>',
  mensajes:'<path d="M4 5h16v11H9l-5 4z"/>',
@@ -171,8 +172,8 @@ const ICON={
  bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</svg>`;
 let UNREAD=0;
-const NAV=[['inicio'],['ruta'],['clases'],['productos'],['calculadoras'],['herramientas','Beneficios',['herramientas','bodegas']],['ranking','Ranking y premios',['ranking','retos','logros','reconocimientos']],['mensajes'],['comunidad','Comunidad']];
-const SUBL={herramientas:'Herramientas',bodegas:'Bodegas aliadas',ranking:'Ranking',retos:'Retos',logros:'Muro de logros',reconocimientos:'Reconocimientos'};
+const NAV=[['inicio'],['ruta'],['clases'],['productos'],['calculadoras'],['beneficios','Beneficios',['beneficios','herramientas','bodegas']],['ranking','Ranking y premios',['ranking','retos','logros','reconocimientos']],['mensajes'],['comunidad','Comunidad']];
+const SUBL={beneficios:'Tus beneficios',herramientas:'Herramientas',bodegas:'Bodegas aliadas',ranking:'Ranking',retos:'Retos',logros:'Muro de logros',reconocimientos:'Reconocimientos'};
 const PARENT={};NAV.forEach(n=>(n[2]||[n[0]]).forEach(k=>PARENT[k]=n));
 function renderNav(){const MOB=['inicio','ruta','clases','mensajes'],items=[...NAV];if(STAFF())items.push(['admin','Panel de admins']);
  const link=n=>{const k=n[0],on=(n[2]||[k]).includes(CUR);return `<a class="navlink ${on?'on':''} ${MOB.includes(k)?'mob':''} ${k==='admin'?'sep':''}" href="#${k}">${svg(k)}<span>${esc(n[1]||L[k])}</span>${k==='mensajes'&&UNREAD?`<span class="dot">${UNREAD}</span>`:''}</a>`};
@@ -250,7 +251,7 @@ R.inicio=async()=>{const lv=level(STATS.total);const [classes,ch,rd,views]=await
  const opened=ME.last_chest===todayKey(),nx=rd.next,mi=nx?rd.mods.findIndex(m=>m.id===nx.module_id):-1,stepN=nx?rd.steps.indexOf(nx)+1:rd.steps.length;
  const head=await top(`Hola, ${nick()}`,'Esto es lo que te toca hoy');
  let attended=false;if(NEXT_LIVE)attended=!!(await q(sb.from('attendance').select('session_id').eq('user_id',ME.id).eq('session_id',NEXT_LIVE.id))).length;
- $('#view').innerHTML=head+`
+ $('#view').innerHTML=head+(local.get('benvisto',false)?'':`<a class="benbanner" href="#beneficios"><span class="bico">${icon('gift',20)}</span><span><b>Conoce tus beneficios como Leyenda</b><small>0% de comisión con Dropi, catálogo privado, soporte prioritario y más.</small></span><span class="go">Ver →</span></a>`)+`
  <div class="statrow"><div><small>Tus puntos</small><b class="num">${STATS.total.toLocaleString('es')}</b></div><div><small>Nivel ${lv.i+1}</small><b>${lv.name}</b><div class="bar thin"><i style="width:${lv.pct}%"></i></div>${lv.nextName!=='Máximo'?`<small class="lvnext">Te faltan ${(lv.next-STATS.total).toLocaleString('es')} pts para ${lv.nextName}</small>`:''}</div><div><small>Puesto esta semana</small><b class="num">${STATS.week_rank?'#'+STATS.week_rank:'—'}</b></div><div><small>Racha</small><b class="num">${STATS.racha||0} ${(STATS.racha||0)===1?'día':'días'}</b>${weekDots()}</div></div>
 ${ME.avatar_url||rd.steps.some(x=>x.auto==='avatar'&&!rd.done.has(x.id))?'':`<button class="panel welcome" data-act="profile"><span class="avatar" style="width:42px;height:42px">${icon('camera',20)}</span><span><b>Sube tu foto de perfil</b><small>Así la comunidad te reconoce en el ranking, los logros y los mensajes. Toma 10 segundos.</small></span></button>`}
  <div class="two">
@@ -385,6 +386,24 @@ R.reconocimientos=async()=>{const tiers=await q(sb.from('recognition_tiers').sel
 
 function logoTile(name,color,url,link,big){const bg=/^#[0-9a-f]{3,8}$/i.test(color||'')?color:'#E63A3A',own=safeUrl(url),src=own||favicon(link);
  return `<div class="logo-tile ${big?'big':''} ${own?'own':src?'fav':''}" style="background:${bg}"><span>${esc(initials(name))}</span>${src?`<img src="${esc(src)}" alt="Logo de ${esc(name)}" loading="lazy" data-fb>`:''}</div>`}
+
+const BENEF=[
+ ['dollar','0% de comisión con Dropi','Vende más y conserva el 100% de tus ganancias.',null,null],
+ ['users','Networking de élite','Clases + grupo de WhatsApp con vendedores top.',['Comparte experiencias reales','Aprende de quienes ya venden','Encuentra aliados y sinergias','Descubre estrategias que funcionan','Impulsa tu crecimiento más rápido'],['comunidad','Ir a mi grupo']],
+ ['video','Clases semanales exclusivas','Contenido de alto nivel para llevar tu negocio al siguiente nivel. En vivo martes y jueves, y grabadas cuando quieras.',null,['clases','Ver clases']],
+ ['gift','Descuentos en herramientas','Para creativos, publicidad, automatización y más.',null,['herramientas','Ver descuentos']],
+ ['msg','Soporte prioritario','Atención rápida, oportuna y eficiente por parte del equipo de Leyendas Ecom.',null,['mensajes','Escribir al equipo']],
+ ['pkg','Catálogo privado','Un catálogo seleccionado con proveedores premium y exclusivos.',['Productos validados','Proveedores confiables','Alta rotación y demanda','Mejores condiciones y precios','Actualizaciones constantes'],['productos','Ver productos']],
+ ['compass','Expansión internacional','Te ayudamos a abrir nuevos países.',null,['bodegas','Ver bodegas aliadas']],
+ ['building','Importaciones + marca propia','Desarrolla un negocio escalable con tu propia marca.',null,null]];
+R.beneficios=async()=>{local.set('benvisto',true);const head=await top('Beneficios','Exclusivos para miembros activos de la comunidad');
+ const items=BENEF.map((b,i)=>`<article class="ben"><div class="bnum">${i+1}</div><div class="bico">${icon(b[0],22)}</div><div class="bbody"><h3>${esc(b[1])}</h3><p>${esc(b[2])}</p>${b[3]?`<ul class="blist">${b[3].map(x=>`<li>${AUTO_I}${esc(x)}</li>`).join('')}</ul>`:''}${b[4]?`<a class="blink" href="#${b[4][0]}">${esc(b[4][1])} →</a>`:''}</div></article>`).join('');
+ $('#view').innerHTML=head+`<div class="benhero"><div><div class="eyebrow">Bienvenido a Leyendas Ecom</div><h2>Todo lo que ganas por ser parte de la familia</h2><p>Estos beneficios son solo para miembros activos. Úsalos desde hoy: cada uno te acerca a tu próxima venta.</p></div></div>
+ <div class="benlist">${items}</div>
+ <article class="ben bonus"><div class="bico">${icon('star',22)}</div><div class="bbody"><div class="eyebrow">Bonus final</div><h3>Todo a la mano</h3><p>Semáforos de ciudades, calculadoras de precios y todo lo necesario para vender, dentro de esta misma plataforma.</p><a class="blink" href="#calculadoras">Abrir calculadora →</a></div></article>
+ <section class="pareto"><div class="eyebrow">Beneficio para los que escalan</div><h2>Sé parte del Pareto de Dropi</h2><p class="sub">Para vendedores que llevan su operación al siguiente nivel.</p>
+ <div class="psteps"><div><span>1</span><b>Supera las 1.000 órdenes al mes</b><small>Ese es el requisito para entrar al Pareto.</small></div><div><span>2</span><b>Tendrás una agente especializada</b><small>Dedicada a resolver todas tus solicitudes.</small></div><div><span>3</span><b>Línea directa</b><small>Contactas a tu agente y obtienes atención prioritaria en toda tu operación.</small></div></div></section>
+ <p class="benfoot">Conocimiento real · Resultados tangibles · <b>Juntos vamos más lejos</b></p>${leaveNote()}`};
 R.herramientas=async()=>{const all=await q(sb.from('tools').select('*').order('position'));const cat=local.get('tc','Todas'),cats=['Todas',...new Set(all.map(t=>t.category).filter(Boolean))],list=all.filter(t=>cat==='Todas'||t.category===cat),n=c=>c==='Todas'?all.length:all.filter(t=>t.category===c).length;
  $('#view').innerHTML=await top('Herramientas','Bots, IA y apps con precio especial para miembros')+`
  <div class="chips">${cats.map(c=>`<button class="${c===cat?'on':''}" data-act="tc" data-id="${esc(c)}">${esc(c)} <span class="num">${n(c)}</span></button>`).join('')}</div>
