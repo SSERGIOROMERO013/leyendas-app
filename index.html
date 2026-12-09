@@ -869,11 +869,12 @@ const favicon=u=>{const d=domainOf(u);return d?'https://www.google.com/s2/favico
 function player(u,title,auto){const emb=ytEmbed(u,auto);return emb?`<div class="player"><iframe src="${esc(emb)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${esc(title||'Video')}"></iframe></div>`:''}
 /* detecta cuando el video de YouTube se vio de verdad (80% del tiempo reproducido) */
 const WATCH={};let WID=0;
-function ytWatch(fr,onDone,onProg){if(!fr)return;const id='yt'+(++WID);fr.id=id;let fired=false,dur=0,prev=null,seen=0;
+function ytWatch(fr,onDone,onProg){if(!fr)return;const id='yt'+(++WID);fr.id=id;let fired=false,dur=0,prev=null,seen=0,far=0;
  WATCH[id]=info=>{if(fired)return;if(info.duration)dur=info.duration;const t=info.currentTime;
-  if(typeof t==='number'){if(prev!==null&&t>prev&&t-prev<3)seen+=t-prev;prev=t}
-  if(onProg&&dur>0)onProg(Math.min(100,Math.round(seen/dur*100)));
-  if(dur>0&&seen>=dur*0.8){fired=true;delete WATCH[id];onDone()}};
+  if(typeof t==='number'){if(prev!==null&&t>prev&&t-prev<3)seen+=t-prev;prev=t;if(t>far)far=t}
+  const pos=Math.max(seen,far);const end=info.playerState===0;
+  if(onProg&&dur>0)onProg(end?100:Math.min(100,Math.round(pos/dur*100)));
+  if(dur>0&&(end||pos>=dur*0.8)){fired=true;delete WATCH[id];onDone()}};
  const hello=()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id,channel:'widget'}),'*')}catch(e){}};
  fr.addEventListener('load',()=>{hello();let k=0;const iv=setInterval(()=>{if(fired||!document.body.contains(fr)||++k>15){clearInterval(iv);return}hello()},1000)})}
 window.addEventListener('message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(_){return}if(!/(^|\.)youtube(-nocookie)?\.com$/.test(h))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}if(d&&d.id&&WATCH[d.id]&&d.info)WATCH[d.id](d.info)});
@@ -881,7 +882,7 @@ async function afterAuto(msg){let p=0;try{p=await rpc('sync_route')||0}catch(e){
 const isAuto=s=>!!(s.auto||s.class_id);
 const stepPts=s=>30+(s.auto==='video'?50:s.auto==='tutorial'?30:0);
 const AUTO_I='<svg class="autoi" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>';
-const autoHint=s=>s.auto==='video'||s.auto==='tutorial'?'Se marca solo cuando ves el video completo':s.auto==='avatar'?'Se marca solo cuando subes tu foto':s.auto==='class'?'Se marca solo cuando terminas una clase':s.auto==='question'?'Se marca solo cuando le escribes al equipo':s.auto==='attend'?'Se marca solo cuando asistes a una clase en vivo':'Se marca solo cuando terminas la clase';
+const autoHint=s=>s.auto==='video'||s.auto==='tutorial'?'Se marca solo cuando llegas al final del video':s.auto==='avatar'?'Se marca solo cuando subes tu foto':s.auto==='class'?'Se marca solo cuando terminas una clase':s.auto==='question'?'Se marca solo cuando le escribes al equipo':s.auto==='attend'?'Se marca solo cuando asistes a una clase en vivo':'Se marca solo cuando terminas la clase';
 const TZL=Intl.DateTimeFormat().resolvedOptions().timeZone||TZ;
 const fdate=(d,o)=>new Date(d).toLocaleString('es',{...o,timeZone:TZL});
 
