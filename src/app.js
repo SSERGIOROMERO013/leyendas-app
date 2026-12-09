@@ -127,9 +127,8 @@ async function boot(session){
  try{ME=(await q(sb.from('profiles').select('*').eq('id',session.user.id).single()))}catch(e){toast('No pudimos cargar tu perfil');return}
  $('#login').hidden=true;$('#app').hidden=false;
  sb.from('profiles').update({last_seen:new Date().toISOString()}).eq('id',ME.id).then(()=>{});
- try{(await q(sb.from('settings').select('*'))).forEach(r=>SET[r.key]=r.value)}catch(e){}
- await refreshStats();
- try{const ck='ci_'+todayKey();if(!local.get(ck,false)){const r=await rpc('checkin');local.set(ck,true);if(r&&r.pts){await refreshStats();setTimeout(()=>toast(`Racha de ${r.racha} ${r.racha===1?'día':'días'} · +${r.pts} pts`),1200)}}}catch(e){}
+ await Promise.all([q(sb.from('settings').select('*')).then(rs=>rs.forEach(r=>SET[r.key]=r.value),()=>{}),refreshStats()]);
+ (async()=>{try{const ck='ci_'+todayKey();if(!local.get(ck,false)){const r=await rpc('checkin');local.set(ck,true);if(r&&r.pts){await refreshStats();setTimeout(()=>toast(`Racha de ${r.racha} ${r.racha===1?'día':'días'} · +${r.pts} pts`),1200)}}}catch(e){}})();
  window.addEventListener('hashchange',route);
  await route();
  if(!ME.onboarded)onboarding(0);else if(!ME.whatsapp)askWhatsapp();else if(!(await askAttendance()))await showEvents(false);
@@ -218,8 +217,9 @@ function stepAction(s,cls){const a=String(s.action_url||''),lb=esc(s.action_labe
  if(a.startsWith('#'))return `<a class="${cls}" href="${esc(a)}">${lb}</a>`;
  const u=safeUrl(a);return u?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${lb} ↗</a>`:''}
 function modStep(rd,nx){const ms=rd.steps.filter(x=>x.module_id===nx.module_id);return `paso ${ms.indexOf(nx)+1} de ${ms.length} del módulo`}
-async function routeData(){try{const p=await rpc('sync_route');if(p){await refreshStats();toast('+'+p+' pts · Pasos de tu ruta completados')}}catch(e){}
- const [mods,steps,prog,nc]=await Promise.all([q(sb.from('route_modules').select('*').order('position')),q(sb.from('route_steps').select('*').order('position')),q(sb.from('route_progress').select('step_id').eq('user_id',ME.id)),sb.from('classes').select('id',{count:'exact',head:true}).then(r=>r.count??1,()=>1)]);
+async function routeData(){const syncP=rpc('sync_route').catch(()=>0);
+ let [mods,steps,prog,nc,sp]=await Promise.all([q(sb.from('route_modules').select('*').order('position')),q(sb.from('route_steps').select('*').order('position')),q(sb.from('route_progress').select('step_id').eq('user_id',ME.id)),sb.from('classes').select('id',{count:'exact',head:true}).then(r=>r.count??1,()=>1),syncP]);
+ if(sp){prog=await q(sb.from('route_progress').select('step_id').eq('user_id',ME.id));await refreshStats();toast('+'+sp+' pts · Pasos de tu ruta completados')}
  const noVid=!safeUrl(SET.welcome_video_url),noTut=!safeUrl(SET.tutorial_video_url),done=new Set(prog.map(p=>p.step_id)),ordered=[];mods.forEach(m=>steps.filter(s=>s.module_id===m.id&&!(noVid&&s.auto==='video')&&!(noTut&&s.auto==='tutorial')&&!(nc===0&&s.auto==='class')).sort((a,b)=>a.position-b.position).forEach(s=>ordered.push(s)));
  const next=ordered.find(s=>!done.has(s.id))||null,pct=ordered.length?Math.round(done.size/ordered.length*100):0;return{mods,steps:ordered,done,next,pct}}
 function liveOpen(L){return Date.now()>new Date(L.starts_at).getTime()-15*60e3}
