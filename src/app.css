@@ -764,7 +764,7 @@ html[data-theme=light] .statrow b{color:#141416}
 html[data-theme=light] .panel,html[data-theme=light] .card,html[data-theme=light] .nextstep,html[data-theme=light] .social,html[data-theme=light] .pod,html[data-theme=light] .rank-table{box-shadow:0 1px 2px rgba(16,16,20,.04)}
 html[data-theme=light] nav.side{background:#FFFFFF!important;border-right:1px solid #E4E4E8!important}
 html[data-theme=light] .navlink{color:#55555E!important}
-html[data-theme=light] .navlink.on{background:#FCEDEC!important;color:#B4231A!important}
+html[data-theme=light] .navlink.on{background:#EEEEF0!important;color:#141416!important;box-shadow:inset 3px 0 0 #D92D20}
 html[data-theme=light] .navlink.on svg{color:#D92D20!important}
 html[data-theme=light] .navlink:hover{background:#F1F1F3!important}
 html[data-theme=light] .brand small,html[data-theme=light] .mbrand small{color:#62626B!important}
@@ -776,3 +776,18 @@ html[data-theme=light] .modal .box,html[data-theme=light] #modal .box{background
 html[data-theme=light] img.logo-h,html[data-theme=light] img.crest-h{content:url(logos/leyendas-h-dark.png)}
 html[data-theme=light] .fenixc{display:none!important}
 @media(max-width:860px){html[data-theme=light] nav.side{background:rgba(255,255,255,.97)!important;border-top:1px solid #E4E4E8!important}}
+
+/* v15b: sin tonos rosados */
+.pill.hot,.live .pill.hot{background:#D92D20!important;color:#fff!important}
+.navlink.on{box-shadow:inset 3px 0 0 #D92D20}
+.rrow.you{background:rgba(255,255,255,.05)!important;box-shadow:inset 3px 0 0 #D92D20}
+html[data-theme=light] .rrow.you{background:#F1F1F3!important}
+html[data-theme=light] .choice button.on,html[data-theme=light] .covopt:has(input:checked),html[data-theme=light] .drop.over{background:#F1F1F3!important}
+html[data-theme=light] #login{background:#F6F6F7!important}
+html[data-theme=light] .nextstep{background:#fff!important;border-color:#E4E4E8!important}
+html[data-theme=light] .pod.p1{background:#fff!important}
+html[data-theme=light] .verdict.bad{background:#F1F1F3!important;color:#B4231A!important}
+html[data-theme=light] .pill:not(.hot){background:#F1F1F3;color:#3F3F46}
+html[data-theme=light] .tmod.current{box-shadow:none!important}
+.iconbtn.themet svg{display:block}
+html[data-theme=light] .chips button.on{background:#141416;border-color:#141416;color:#fff}
