@@ -915,8 +915,9 @@ $('#forgot').addEventListener('click',async e=>{e.preventDefault();const em=$('#
  if(error){lmsg(/rate|limit/i.test(error.message)?'⚠️ Ya se enviaron muchos correos en esta hora. Intenta más tarde o pídele al equipo que te ayude.':'⚠️ '+esc(error.message));return}
  lmsg(`✅ Te enviamos un correo a <b>${esc(em)}</b> para crear una contraseña nueva. Revisa también spam.`)});
 function askNewPassword(){modal(`<div class="box" role="dialog" aria-label="Nueva contraseña"><div class="body" style="display:grid;gap:14px"><h2 style="margin:0">Crea tu nueva contraseña</h2><div class="field"><label for="np">Contraseña nueva</label><input id="np" type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres"></div><button class="btn" id="npSave">Guardar contraseña</button></div></div>`,false);
- $('#npSave').addEventListener('click',async()=>{const pw=$('#np').value;if(pw.length<6){toast('Mínimo 6 caracteres');return}const {error}=await sb.auth.updateUser({password:pw});if(error){toast(error.message);return}closeModal();toast('Contraseña guardada ✅')})}
-sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(askNewPassword,600);if(session&&!ME)boot(session);if(!session&&ev==='SIGNED_OUT'){ME=null;$('#app').hidden=true;$('#login').hidden=false}});
+ $('#npSave').addEventListener('click',async()=>{const pw=$('#np').value;if(pw.length<6){toast('Mínimo 6 caracteres');return}const {error}=await sb.auth.updateUser({password:pw});if(error){toast(error.message);return}RECOV=false;closeModal();toast('Contraseña guardada ✅');if(!ME.onboarded)onboarding(0);else if(!ME.whatsapp)askWhatsapp()})}
+let RECOV=/type=recovery/.test(location.hash+location.search);
+sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){RECOV=true;if(ME)askNewPassword()}if(session&&!ME)boot(session);if(!session&&ev==='SIGNED_OUT'){ME=null;$('#app').hidden=true;$('#login').hidden=false}});
 (async()=>{const {data}=await sb.auth.getSession();if(data.session)boot(data.session);else{$('#login').hidden=false}})();
 
 async function boot(session){
@@ -927,6 +928,7 @@ async function boot(session){
  (async()=>{try{const ck='ci_'+todayKey();if(!local.get(ck,false)){const r=await rpc('checkin');local.set(ck,true);if(r&&r.pts){await refreshStats();setTimeout(()=>toast(`Racha de ${r.racha} ${r.racha===1?'día':'días'} · +${r.pts} pts`),1200)}}}catch(e){}})();
  window.addEventListener('hashchange',route);
  await route();
+ if(RECOV){askNewPassword();return}
  if(!ME.onboarded)onboarding(0);else if(!ME.whatsapp)askWhatsapp();else if(!(await askAttendance()))await showEvents(false);
 }
 async function refreshStats(){try{STATS=await rpc('my_stats')}catch(e){}}
