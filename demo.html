@@ -805,25 +805,29 @@ html[data-theme=light] .tmod.current{box-shadow:none!important}
 html[data-theme=light] .chips button.on{background:#141416;border-color:#141416;color:#fff}
 
 /* Beneficios */
-.benhero{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:linear-gradient(135deg,rgba(217,45,32,.16),transparent 55%),var(--panel)}
+.benhero{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:var(--panel)}
 .benhero h2{font-size:26px;margin:6px 0 8px}.benhero p{color:var(--muted);margin:0;max-width:640px}
-.benlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.ben{display:grid;grid-template-columns:auto auto 1fr;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.ben .bnum{font-weight:700;font-size:13px;color:var(--muted);width:22px;padding-top:12px}
-.ben .bico{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:#D92D20;color:#fff}
-.ben h3{font-size:17px;margin:2px 0 4px}.ben p{margin:0;color:var(--muted);font-size:14.5px}
-.blist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;font-size:14px}.blist li{display:flex;gap:8px;align-items:center}.blist .autoi{color:#3DB97A}
-.blink{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:var(--fg);text-decoration:none;border-bottom:2px solid #D92D20}
-.ben.bonus{grid-template-columns:auto 1fr;margin-top:12px;border-color:#D92D20}
-.pareto{margin-top:16px;border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--panel)}
-.pareto h2{font-size:24px;margin:6px 0 4px}.pareto .sub{color:var(--muted);margin:0 0 16px}
-.psteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.psteps>div{border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:6px;background:var(--panel2)}
+.benidx{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.benidx a{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;font-weight:600;font-size:14px;background:var(--panel2)}
+.benidx a span,.bgroup .gnum{width:24px;height:24px;border-radius:50%;background:#D92D20;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.bgroup{margin-top:32px;scroll-margin-top:16px}
+.bgroup>header{display:flex;gap:12px;align-items:flex-start;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.bgroup>header .gnum{width:30px;height:30px;font-size:15px;margin-top:2px}
+.bgroup h2{font-size:21px;margin:0 0 2px}.bgroup>header p{margin:0;color:var(--muted);font-size:14.5px}
+.benlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ben{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.ben .bico{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:#D92D20;color:#fff;margin-bottom:14px}
+.ben h3{font-size:17px;margin:0 0 6px}.ben p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+.blist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:7px;font-size:14px}.blist li{display:flex;gap:8px;align-items:center}.blist .autoi{color:#3DB97A}
+.bfoot{margin-top:auto;padding-top:16px}
+.blink{display:inline-block;font-weight:700;font-size:14px;color:var(--fg);text-decoration:none;border-bottom:2px solid #D92D20}
+.psteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.psteps>div{border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:8px;align-content:start;background:var(--panel)}
 .psteps span{width:28px;height:28px;border-radius:50%;background:#D92D20;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
-.psteps small{color:var(--muted);font-size:13.5px}
-.benfoot{text-align:center;color:var(--muted);margin:22px 0 8px}
-@media(max-width:760px){.benlist,.psteps{grid-template-columns:1fr}.ben{padding:16px}.benhero{padding:20px}}
-html[data-theme=light] .benhero{background:#fff}
+.psteps small{color:var(--muted);font-size:14px}
+.benfoot{text-align:center;color:var(--muted);margin:28px 0 10px}
+@media(max-width:1000px){.benlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.benlist,.psteps{grid-template-columns:1fr}.benhero{padding:20px}.bgroup{margin-top:26px}}
 .benbanner{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--fg);background:var(--panel);border:1px solid #D92D20;border-radius:var(--r);padding:14px 18px;margin-bottom:14px}
 .benbanner .bico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#D92D20;color:#fff;flex:none}
 .benbanner b{display:block}.benbanner small{color:var(--muted)}.benbanner .go{margin-left:auto;font-weight:700;white-space:nowrap}
@@ -2092,13 +2096,16 @@ const BENEF=[
  ['compass','Expansión internacional','Te ayudamos a abrir nuevos países.',null,['bodegas','Ver bodegas aliadas']],
  ['building','Importaciones + marca propia','Desarrolla un negocio escalable con tu propia marca.',null,null]];
 R.beneficios=async()=>{local.set('benvisto',true);const head=await top('Beneficios','Exclusivos para miembros activos de la comunidad');
- const items=BENEF.map((b,i)=>`<article class="ben"><div class="bnum">${i+1}</div><div class="bico">${icon(b[0],22)}</div><div class="bbody"><h3>${esc(b[1])}</h3><p>${esc(b[2])}</p>${b[3]?`<ul class="blist">${b[3].map(x=>`<li>${AUTO_I}${esc(x)}</li>`).join('')}</ul>`:''}${b[4]?`<a class="blink" href="#${b[4][0]}">${esc(b[4][1])} →</a>`:''}</div></article>`).join('');
- $('#view').innerHTML=head+`<div class="benhero"><div><div class="eyebrow">Bienvenido a Leyendas Ecom</div><h2>Todo lo que ganas por ser parte de la familia</h2><p>Estos beneficios son solo para miembros activos. Úsalos desde hoy: cada uno te acerca a tu próxima venta.</p></div></div>
- <div class="benlist">${items}</div>
- <article class="ben bonus"><div class="bico">${icon('star',22)}</div><div class="bbody"><div class="eyebrow">Bonus final</div><h3>Todo a la mano</h3><p>Semáforos de ciudades, calculadoras de precios y todo lo necesario para vender, dentro de esta misma plataforma.</p><a class="blink" href="#calculadoras">Abrir calculadora →</a></div></article>
- <section class="pareto"><div class="eyebrow">Beneficio para los que escalan</div><h2>Sé parte del Pareto de Dropi</h2><p class="sub">Para vendedores que llevan su operación al siguiente nivel.</p>
+ const BX=[...BENEF,['star','Todo a la mano','Semáforos de ciudades, calculadoras de precios y todo lo necesario para vender, dentro de esta misma plataforma.',null,['calculadoras','Abrir calculadora']]];
+ const card=b=>`<article class="ben"><div class="bico">${icon(b[0],22)}</div><h3>${esc(b[1])}</h3><p>${esc(b[2])}</p>${b[3]?`<ul class="blist">${b[3].map(x=>`<li>${AUTO_I}${esc(x)}</li>`).join('')}</ul>`:''}${b[4]?`<div class="bfoot"><a class="blink" href="#${b[4][0]}">${esc(b[4][1])} →</a></div>`:''}</article>`;
+ const G=[['1','Ahorra y vende más','Lo que te deja más plata en cada venta.',[0,3,8]],['2','Aprende y conéctate','Clases, comunidad y un equipo que te responde.',[2,1,4]],['3','Crece y escala','Para cuando quieras llevar tu negocio más lejos.',[5,6,7]]];
+ $('#view').innerHTML=head+`<div class="benhero"><div class="eyebrow">Bienvenido a Leyendas Ecom</div><h2>Todo lo que ganas por ser parte de la familia</h2><p>Estos beneficios son solo para miembros activos. Úsalos desde hoy: cada uno te acerca a tu próxima venta.</p>
+ <div class="benidx">${G.map(g=>`<a href="#beneficios" data-bgo="bg${g[0]}"><span>${g[0]}</span>${esc(g[1])}</a>`).join('')}<a href="#beneficios" data-bgo="bg4"><span>4</span>Pareto de Dropi</a></div></div>
+ ${G.map(g=>`<section class="bgroup" id="bg${g[0]}"><header><span class="gnum">${g[0]}</span><div><h2>${esc(g[1])}</h2><p>${esc(g[2])}</p></div></header><div class="benlist">${g[3].map(i=>card(BX[i])).join('')}</div></section>`).join('')}
+ <section class="bgroup" id="bg4"><header><span class="gnum">4</span><div><h2>Sé parte del Pareto de Dropi</h2><p>Para vendedores que llevan su operación al siguiente nivel.</p></div></header>
  <div class="psteps"><div><span>1</span><b>Supera las 1.000 órdenes al mes</b><small>Ese es el requisito para entrar al Pareto.</small></div><div><span>2</span><b>Tendrás una agente especializada</b><small>Dedicada a resolver todas tus solicitudes.</small></div><div><span>3</span><b>Línea directa</b><small>Contactas a tu agente y obtienes atención prioritaria en toda tu operación.</small></div></div></section>
- <p class="benfoot">Conocimiento real · Resultados tangibles · <b>Juntos vamos más lejos</b></p>${leaveNote()}`};
+ <p class="benfoot">Conocimiento real · Resultados tangibles · <b>Juntos vamos más lejos</b></p>${leaveNote()}`;
+ document.querySelectorAll('[data-bgo]').forEach(x=>x.onclick=e=>{e.preventDefault();document.getElementById(x.dataset.bgo).scrollIntoView({behavior:'smooth',block:'start'})})};
 R.herramientas=async()=>{const all=await q(sb.from('tools').select('*').order('position'));const cat=local.get('tc','Todas'),cats=['Todas',...new Set(all.map(t=>t.category).filter(Boolean))],list=all.filter(t=>cat==='Todas'||t.category===cat),n=c=>c==='Todas'?all.length:all.filter(t=>t.category===c).length;
  $('#view').innerHTML=await top('Herramientas','Bots, IA y apps con precio especial para miembros')+`
  <div class="chips">${cats.map(c=>`<button class="${c===cat?'on':''}" data-act="tc" data-id="${esc(c)}">${esc(c)} <span class="num">${n(c)}</span></button>`).join('')}</div>
