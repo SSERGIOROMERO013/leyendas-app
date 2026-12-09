@@ -737,3 +737,4 @@ nav.side{background:rgba(16,16,18,.78)!important}
 .fx::after{background:none}
 @media(max-width:760px){#fuego{height:42vh}}
 .fenix{display:none!important}.fenixc{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+#fuego{object-fit:cover;display:block}

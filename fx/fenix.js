@@ -1,9 +1,9 @@
 /* Fénix de fuego: cruza la pantalla batiendo las alas cada cierto tiempo. */
 (()=>{
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.hardwareConcurrency||4)<=2)return;
 const c=document.createElement('canvas');c.className='fenixc';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
 const g=c.getContext('2d');let W=0,H=0,D=1;
-function rs(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D}
+function rs(){D=1;W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D}
 rs();addEventListener('resize',rs);
 const PERIOD=(window.FENIX_PERIOD||50)*1000,DUR=(window.FENIX_DUR||9)*1000,DELAY=window.FENIX_DELAY!=null?window.FENIX_DELAY:10000;
 const T0=performance.now();let parts=[],last=0,running=false;
@@ -99,7 +99,7 @@ function frame(now){
     g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(1,p*8,(1-p)*8);
     g.setTransform(D*sc*C(ang),D*sc*S(ang),-D*sc*S(ang),D*sc*C(ang),D*X,D*(Y+bob));
     M=[sc*C(ang),sc*S(ang),-sc*S(ang),sc*C(ang),X,Y+bob];
-    g.shadowColor='rgba(255,70,10,.9)';g.shadowBlur=10*sc*D;
+    
     wing(-1,ph,t,amp,.55,true);
     tail(t,sc);body(t);
     wing(1,ph,t,amp,.85,true);
