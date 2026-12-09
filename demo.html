@@ -1652,7 +1652,7 @@ const EMO={'🧭':'compass','📚':'book','🧰':'briefcase','🏆':'trophy','�
 const EMO_RE=/(?:[\u{1F300}-\u{1FAFF}\u{1F000}-\u{1F2FF}☀-⛿✀-➿⭐⭕])️?/gu;
 const KEEP=new Set(['✓','✔','↗','↺','●','→','←','⌄','·','▶']);
 function deEmoji(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),hits=[];let n;
- while(n=w.nextNode()){EMO_RE.lastIndex=0;if(EMO_RE.test(n.nodeValue))hits.push(n)}
+ while(n=w.nextNode()){const v=n.nodeValue;if(!v||(n.parentNode&&n.parentNode.classList&&n.parentNode.classList.contains('eiw')))continue;const ms=v.match(EMO_RE);if(ms&&ms.some(m=>!KEEP.has(m.replace('️',''))))hits.push(n)}
  hits.forEach(t=>{const par=t.parentNode;if(!par)return;const tag=par.nodeName;const txt=t.nodeValue;
   if(tag==='OPTION'||tag==='TEXTAREA'||tag==='TITLE'||tag==='SCRIPT'||tag==='STYLE'){t.nodeValue=txt.replace(EMO_RE,m=>KEEP.has(m[0])?m:'').replace(/^\s+/,'');return}
   const span=document.createElement('span');span.className='eiw';
