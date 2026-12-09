@@ -738,3 +738,41 @@ nav.side{background:rgba(16,16,18,.78)!important}
 @media(max-width:760px){#fuego{height:42vh}}
 .fenix{display:none!important}.fenixc{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
 #fuego{object-fit:cover;display:block}
+/* ===== v15: Roboto + tema oscuro/claro (elige cada miembro) ===== */
+:root{--ink:#0B0B0C;--panel:#141416;--panel2:#1C1C1F;--line:#26262A;--line2:#303035;--fg:#F5F5F6;--muted:#9A9AA2;--gold:#D92D20;--accent:#D92D20;--violet:#D92D20;
+--display:"Roboto",system-ui,sans-serif;--body:"Roboto",system-ui,sans-serif;--mono:"Roboto",system-ui,sans-serif;--r:10px}
+.fx{display:none!important}
+html,body{background:#0B0B0C!important}
+body{font-size:15px;letter-spacing:0}
+.topbar h2{font-size:28px!important;font-weight:700!important;letter-spacing:-.01em!important}
+h3{font-weight:700;letter-spacing:-.005em}
+.statrow{background:none!important;border:0!important;gap:12px}
+.statrow>div{background:var(--panel);border:1px solid var(--line)!important;border-radius:10px;padding:16px 18px!important}
+.statrow small{font-size:13px!important;color:var(--muted);font-weight:500}
+.statrow b{font-size:28px!important;font-weight:700}
+nav.side{background:#0E0E10!important;border-right:1px solid #1F1F23!important}
+.navlink{font-weight:500!important;font-size:15px}
+.navlink.on{background:#1C1C1F!important;color:#fff!important}
+.btn{border-radius:8px!important;font-weight:700!important;text-transform:none}
+
+/* tema claro */
+html[data-theme=light]{--ink:#F6F6F7;--panel:#FFFFFF;--panel2:#F1F1F3;--line:#E4E4E8;--line2:#D9D9DE;--fg:#141416;--muted:#62626B;--gold:#D92D20;--accent:#D92D20;--violet:#D92D20;color-scheme:light}
+html[data-theme=light],html[data-theme=light] body{background:#F6F6F7!important;color:#141416!important}
+html[data-theme=light] .topbar h2,html[data-theme=light] h1,html[data-theme=light] h2,html[data-theme=light] h3,html[data-theme=light] h4{color:#141416}
+html[data-theme=light] .statrow>div{background:#fff;border-color:#E4E4E8!important;box-shadow:0 1px 2px rgba(16,16,20,.04)}
+html[data-theme=light] .statrow b{color:#141416}
+html[data-theme=light] .panel,html[data-theme=light] .card,html[data-theme=light] .nextstep,html[data-theme=light] .social,html[data-theme=light] .pod,html[data-theme=light] .rank-table{box-shadow:0 1px 2px rgba(16,16,20,.04)}
+html[data-theme=light] nav.side{background:#FFFFFF!important;border-right:1px solid #E4E4E8!important}
+html[data-theme=light] .navlink{color:#55555E!important}
+html[data-theme=light] .navlink.on{background:#FCEDEC!important;color:#B4231A!important}
+html[data-theme=light] .navlink.on svg{color:#D92D20!important}
+html[data-theme=light] .navlink:hover{background:#F1F1F3!important}
+html[data-theme=light] .brand small,html[data-theme=light] .mbrand small{color:#62626B!important}
+html[data-theme=light] .btn.ghost{color:#141416!important;border-color:#D9D9DE!important}
+html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:#fff!important;color:#141416!important;border-color:#D9D9DE!important}
+html[data-theme=light] .countdown div{background:#F1F1F3!important;color:#141416}
+html[data-theme=light] .iconbtn{color:#141416}
+html[data-theme=light] .modal .box,html[data-theme=light] #modal .box{background:#fff;color:#141416}
+html[data-theme=light] img.logo-h,html[data-theme=light] img.crest-h{content:url(logos/leyendas-h-dark.png)}
+html[data-theme=light] .fenixc{display:none!important}
+@media(max-width:860px){html[data-theme=light] nav.side{background:rgba(255,255,255,.97)!important;border-top:1px solid #E4E4E8!important}}
