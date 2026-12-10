@@ -387,24 +387,35 @@ R.reconocimientos=async()=>{const tiers=await q(sb.from('recognition_tiers').sel
 function logoTile(name,color,url,link,big){const bg=/^#[0-9a-f]{3,8}$/i.test(color||'')?color:'#E63A3A',own=safeUrl(url),src=own||favicon(link);
  return `<div class="logo-tile ${big?'big':''} ${own?'own':src?'fav':''}" style="background:${bg}"><span>${esc(initials(name))}</span>${src?`<img src="${esc(src)}" alt="Logo de ${esc(name)}" loading="lazy" data-fb>`:''}</div>`}
 
+Object.assign(ICO,{b_pct:'<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+b_tag:'<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+b_calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><rect x="8" y="6" width="8" height="3" rx=".5"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/>',
+b_live:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 7.5v5l4-2.5z"/>',
+b_net:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+b_head:'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+b_box:'<path d="M16 16l2 2 4-4"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/>',
+b_globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+b_ship:'<path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.4 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.9 5.3 2.8 7.8"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4M12 2v3"/>',
+b_trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.8 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.2.6 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0z"/>'});
 const BENEF=[
- ['dollar','0% de comisión con Dropi','Vende más y conserva el 100% de tus ganancias.',null,null],
- ['users','Networking de élite','Clases + grupo de WhatsApp con vendedores top.',['Comparte experiencias reales','Aprende de quienes ya venden','Encuentra aliados y sinergias','Descubre estrategias que funcionan','Impulsa tu crecimiento más rápido'],['comunidad','Ir a mi grupo']],
- ['video','Clases semanales exclusivas','Contenido de alto nivel para llevar tu negocio al siguiente nivel. En vivo martes y jueves, y grabadas cuando quieras.',null,['clases','Ver clases']],
- ['gift','Descuentos en herramientas','Para creativos, publicidad, automatización y más.',null,['herramientas','Ver descuentos']],
- ['msg','Soporte prioritario','Atención rápida, oportuna y eficiente por parte del equipo de Leyendas Ecom.',null,['mensajes','Escribir al equipo']],
- ['pkg','Catálogo privado','Un catálogo seleccionado con proveedores premium y exclusivos.',['Productos validados','Proveedores confiables','Alta rotación y demanda','Mejores condiciones y precios','Actualizaciones constantes'],['productos','Ver productos']],
- ['compass','Expansión internacional','Te ayudamos a abrir nuevos países.',null,['bodegas','Ver bodegas aliadas']],
- ['building','Importaciones + marca propia','Desarrolla un negocio escalable con tu propia marca.',null,null]];
+ ['b_pct','0% de comisión con Dropi','Vende más y conserva el 100% de tus ganancias.',null,null],
+ ['b_net','Networking de élite','Clases + grupo de WhatsApp con vendedores top.',['Comparte experiencias reales','Aprende de quienes ya venden','Encuentra aliados y sinergias','Descubre estrategias que funcionan','Impulsa tu crecimiento más rápido'],['comunidad','Ir a mi grupo']],
+ ['b_live','Clases semanales exclusivas','Contenido de alto nivel para llevar tu negocio al siguiente nivel. En vivo martes y jueves, y grabadas cuando quieras.',null,['clases','Ver clases']],
+ ['b_tag','Descuentos en herramientas','Para creativos, publicidad, automatización y más.',null,['herramientas','Ver descuentos']],
+ ['b_head','Soporte prioritario','Atención rápida, oportuna y eficiente por parte del equipo de Leyendas Ecom.',null,['mensajes','Escribir al equipo']],
+ ['b_box','Catálogo privado','Un catálogo seleccionado con proveedores premium y exclusivos.',['Productos validados','Proveedores confiables','Alta rotación y demanda','Mejores condiciones y precios','Actualizaciones constantes'],['productos','Ver productos']],
+ ['b_globe','Expansión internacional','Te ayudamos a abrir nuevos países.',null,['bodegas','Ver bodegas aliadas']],
+ ['b_ship','Importaciones + marca propia','Desarrolla un negocio escalable con tu propia marca.',null,null]];
 R.beneficios=async()=>{local.set('benvisto',true);const head=await top('Beneficios','Exclusivos para miembros activos de la comunidad');
- const BX=[...BENEF,['star','Todo a la mano','Semáforos de ciudades, calculadoras de precios y todo lo necesario para vender, dentro de esta misma plataforma.',null,['calculadoras','Abrir calculadora']]];
- const card=b=>`<article class="ben"><div class="bico">${icon(b[0],22)}</div><h3>${esc(b[1])}</h3><p>${esc(b[2])}</p>${b[3]?`<ul class="blist">${b[3].map(x=>`<li>${AUTO_I}${esc(x)}</li>`).join('')}</ul>`:''}${b[4]?`<div class="bfoot"><a class="blink" href="#${b[4][0]}">${esc(b[4][1])} →</a></div>`:''}</article>`;
+ const BX=[...BENEF,['b_calc','Todo a la mano','Semáforos de ciudades, calculadoras de precios y todo lo necesario para vender, dentro de esta misma plataforma.',null,['calculadoras','Abrir calculadora']]];
+ const card=b=>`<article class="ben"><div class="bico">${icon(b[0],24)}</div><h3>${esc(b[1])}</h3><p>${esc(b[2])}</p>${b[3]?`<ul class="blist">${b[3].map(x=>`<li>${AUTO_I}${esc(x)}</li>`).join('')}</ul>`:''}${b[4]?`<div class="bfoot"><a class="blink" href="#${b[4][0]}">${esc(b[4][1])} →</a></div>`:''}</article>`;
  const G=[['1','Ahorra y vende más','Lo que te deja más plata en cada venta.',[0,3,8]],['2','Aprende y conéctate','Clases, comunidad y un equipo que te responde.',[2,1,4]],['3','Crece y escala','Para cuando quieras llevar tu negocio más lejos.',[5,6,7]]];
  $('#view').innerHTML=head+`<div class="benhero"><div class="eyebrow">Bienvenido a Leyendas Ecom</div><h2>Todo lo que ganas por ser parte de la familia</h2><p>Estos beneficios son solo para miembros activos. Úsalos desde hoy: cada uno te acerca a tu próxima venta.</p>
- <div class="benidx">${G.map(g=>`<a href="#beneficios" data-bgo="bg${g[0]}"><span>${g[0]}</span>${esc(g[1])}</a>`).join('')}<a href="#beneficios" data-bgo="bg4"><span>4</span>Pareto de Dropi</a></div></div>
- ${G.map(g=>`<section class="bgroup" id="bg${g[0]}"><header><span class="gnum">${g[0]}</span><div><h2>${esc(g[1])}</h2><p>${esc(g[2])}</p></div></header><div class="benlist">${g[3].map(i=>card(BX[i])).join('')}</div></section>`).join('')}
- <section class="bgroup" id="bg4"><header><span class="gnum">4</span><div><h2>Sé parte del Pareto de Dropi</h2><p>Para vendedores que llevan su operación al siguiente nivel.</p></div></header>
- <div class="psteps"><div><span>1</span><b>Supera las 1.000 órdenes al mes</b><small>Ese es el requisito para entrar al Pareto.</small></div><div><span>2</span><b>Tendrás una agente especializada</b><small>Dedicada a resolver todas tus solicitudes.</small></div><div><span>3</span><b>Línea directa</b><small>Contactas a tu agente y obtienes atención prioritaria en toda tu operación.</small></div></div></section>
+ <div class="benstats"><div><b>0%</b><small>de comisión en Dropi</small></div><div><b>2</b><small>clases en vivo cada semana</small></div><div><b>8</b><small>beneficios + un bonus</small></div></div>
+ <div class="benidx">${G.map(g=>`<a href="#beneficios" data-bgo="bg${g[0]}"><span>0${g[0]}</span>${esc(g[1])}</a>`).join('')}<a href="#beneficios" data-bgo="bg4"><span>04</span>Pareto de Dropi</a></div></div>
+ ${G.map(g=>`<section class="bgroup" id="bg${g[0]}"><header><span class="gnum">0${g[0]}</span><div><h2>${esc(g[1])}</h2><p>${esc(g[2])}</p></div></header><div class="benlist">${g[3].map(i=>card(BX[i])).join('')}</div></section>`).join('')}
+ <section class="bgroup pareto2" id="bg4"><header><span class="gnum">04</span><div><h2>Sé parte del Pareto de Dropi</h2><p>Para vendedores que llevan su operación al siguiente nivel.</p></div></header>
+ <div class="ptrophy">${icon('b_trophy',26)}</div><div class="psteps"><div><span>1</span><b>Supera las 1.000 órdenes al mes</b><small>Ese es el requisito para entrar al Pareto.</small></div><div><span>2</span><b>Tendrás una agente especializada</b><small>Dedicada a resolver todas tus solicitudes.</small></div><div><span>3</span><b>Línea directa</b><small>Contactas a tu agente y obtienes atención prioritaria en toda tu operación.</small></div></div></section>
  <p class="benfoot">Conocimiento real · Resultados tangibles · <b>Juntos vamos más lejos</b></p>${leaveNote()}`;
  document.querySelectorAll('[data-bgo]').forEach(x=>x.onclick=e=>{e.preventDefault();document.getElementById(x.dataset.bgo).scrollIntoView({behavior:'smooth',block:'start'})})};
 R.herramientas=async()=>{const all=await q(sb.from('tools').select('*').order('position'));const cat=local.get('tc','Todas'),cats=['Todas',...new Set(all.map(t=>t.category).filter(Boolean))],list=all.filter(t=>cat==='Todas'||t.category===cat),n=c=>c==='Todas'?all.length:all.filter(t=>t.category===c).length;

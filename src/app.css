@@ -820,3 +820,25 @@ html[data-theme=light] .chips button.on{background:#141416;border-color:#141416;
 .benbanner .bico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#D92D20;color:#fff;flex:none}
 .benbanner b{display:block}.benbanner small{color:var(--muted)}.benbanner .go{margin-left:auto;font-weight:700;white-space:nowrap}
 html[data-theme=light] .leavenote{background:#F4F4F5;border-color:#E4E4E7;border-left:3px solid #D92D20}
+
+/* v16 beneficios: íconos de línea, sin bloques rojos */
+.ben{transition:border-color .15s}.ben:hover{border-color:#3A3A40}
+.ben .bico{width:52px;height:52px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:#D92D20}
+.ben .bico svg,.ptrophy svg{stroke-width:1.6}
+.benhero{padding:32px}
+.benhero h2{font-size:30px;letter-spacing:-.01em}
+.benstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.benstats>div{padding:16px 18px;display:grid;gap:2px}.benstats>div+div{border-left:1px solid var(--line)}
+.benstats b{font-size:30px;font-weight:700;line-height:1.1;color:var(--fg)}.benstats>div:first-child b{color:#D92D20}
+.benstats small{color:var(--muted);font-size:13.5px}
+.benidx a span,.bgroup .gnum{background:none!important;color:#D92D20!important;width:auto!important;height:auto!important;border-radius:0!important;font-weight:700;letter-spacing:.02em}
+.benidx a{padding:8px 14px}
+.bgroup>header{align-items:baseline}.bgroup>header .gnum{font-size:15px;margin-top:0}
+.pareto2{border:1px solid var(--line);border-left:3px solid #D92D20;border-radius:var(--r);padding:24px;background:var(--panel);position:relative}
+.pareto2>header{border-bottom:none;margin-bottom:6px;padding-bottom:0}
+.ptrophy{position:absolute;top:22px;right:24px;color:#D92D20}
+.pareto2 .psteps{counter-reset:p;position:relative}
+.pareto2 .psteps>div{background:var(--panel2);border-color:var(--line)}
+.pareto2 .psteps span{background:none;border:1.5px solid #D92D20;color:#D92D20}
+@media(max-width:760px){.benhero{padding:22px}.benhero h2{font-size:24px}.benstats{grid-template-columns:1fr}.benstats>div+div{border-left:none;border-top:1px solid var(--line)}.benstats>div{padding:12px 4px}.benstats b{font-size:24px}.pareto2{padding:18px}.ptrophy{display:none}}
+html[data-theme=light] .ben:hover{border-color:#CFCFD4}
