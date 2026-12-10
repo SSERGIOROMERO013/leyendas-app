@@ -854,6 +854,29 @@ html[data-theme=light] .leavenote{background:#F4F4F5;border-color:#E4E4E7;border
 .pareto2 .psteps span{background:none;border:1.5px solid #D92D20;color:#D92D20}
 @media(max-width:760px){.benhero{padding:22px}.benhero h2{font-size:24px}.benstats{grid-template-columns:1fr}.benstats>div+div{border-left:none;border-top:1px solid var(--line)}.benstats>div{padding:12px 4px}.benstats b{font-size:24px}.pareto2{padding:18px}.ptrophy{display:none}}
 html[data-theme=light] .ben:hover{border-color:#CFCFD4}
+/* v17 fase 1: miembros, diagnóstico, biblioteca */
+.mrow{grid-template-columns:22px minmax(0,1fr) auto auto auto!important;cursor:pointer}
+.mrow input[type=checkbox]{width:18px;height:18px;accent-color:#D92D20;margin:0}
+.mrow input:disabled{opacity:.35}
+.msel{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;z-index:2}
+.msel input{flex:1 1 180px;min-width:0;background:var(--ink);border:1px solid var(--line2,var(--line));border-radius:10px;padding:9px 12px;color:var(--fg)}
+.msel input:focus{outline:none;border-color:#55555c}
+#mF{margin-top:8px}
+.dq{display:grid;gap:8px}
+.dq>b{font-size:15px}
+.choice.row2{display:flex;flex-wrap:wrap;gap:8px}
+.choice.row2 button{flex:1 1 auto;min-width:120px;text-align:center;padding:10px 12px}
+.res .rkind{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:#D92D20}
+.res h4{margin:0 0 4px}
+.res .meta{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:640px){
+ .mrow{grid-template-columns:22px minmax(0,1fr) auto!important}
+ .mrow>span.meta,.mrow>.num{display:none}
+ .choice.row2 button{min-width:calc(50% - 4px)}
+}
+@media (max-width:860px){.msel{bottom:96px}}
+.field input[type=radio],.field input[type=checkbox]{width:18px;height:18px;min-width:18px;padding:0;margin:0 6px 0 0;background:none;border:0;flex:none;vertical-align:middle;accent-color:#D92D20}
+.covopt span{min-width:0}
 </style>
 <script>(function(){var t;try{t=localStorage.getItem('le_theme')}catch(e){}if(t!=='light')t='dark';document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
@@ -866,12 +889,12 @@ html[data-theme=light] .ben:hover{border-color:#CFCFD4}
     <img class="crest crest-h" src="logos/leyendas-h.png" alt="Leyendas Ecom" width="260">
     <div><div class="eyebrow">Leyendas Ecom</div><h1>Bienvenido, <span>Leyenda</span></h1></div>
     <p style="margin:0;color:var(--muted)">Clases en vivo y grabadas, retos, ranking, beneficios y tu grupo por país. Todo Leyendas Ecom en un solo lugar.</p>
-    <div class="tabs" id="loginMode" style="justify-self:start"><button type="button" class="on" data-m="in">Entrar</button><button type="button" data-m="new">Primera vez</button></div>
+    <div class="tabs" id="loginMode" style="justify-self:start"><button type="button" class="on" data-m="in">Entrar</button><button type="button" data-m="new">Crear contraseña (primera vez)</button></div>
     <div class="field"><label for="email">Tu correo</label><input id="email" type="email" required placeholder="tucorreo@gmail.com" autocomplete="email"></div>
     <div class="field"><label for="pass" id="passLbl">Tu contraseña</label><input id="pass" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="current-password"></div>
     <button class="btn" type="submit" id="loginBtn">Entrar</button>
     <div class="login-msg" id="loginMsg" hidden></div>
-    <p class="demo-note" id="loginNote">¿Primera vez? Toca <b>Primera vez</b>, escribe el correo que diste a la comunidad y crea tu contraseña. <a href="#" id="forgot">Olvidé mi contraseña</a></p>
+    <p class="demo-note" id="loginNote">¿Es tu primera vez? Toca <b>Crear contraseña</b> y usa el correo que diste a la comunidad. <a href="#" id="forgot">Olvidé mi contraseña</a></p>
   </form>
 </section>
 <div id="app" hidden>
@@ -884,737 +907,7 @@ html[data-theme=light] .ben:hover{border-color:#CFCFD4}
 </div>
 <div id="modal" class="modal" hidden></div>
 <div id="toast" class="toast" hidden></div>
-<script>window.DEMO_SEED={
- "settings": [
-  {
-   "key": "whatsapp_url",
-   "value": "https://chat.whatsapp.com/DvoW9NrCu8SIxk2DXYEMq8"
-  },
-  {
-   "key": "cambio_url",
-   "value": "https://cambio.micomunidaddropi.com/"
-  },
-  {
-   "key": "drive_url",
-   "value": "https://drive.google.com/drive/folders/11BTQCxoypzVuMc1TMBKr5FuisT-r4Ej0?usp=sharing"
-  },
-  {
-   "key": "welcome_video_url",
-   "value": ""
-  },
-  {
-   "key": "tutorial_video_url",
-   "value": ""
-  }
- ],
- "countries": [
-  {
-   "name": "Colombia",
-   "flag": "🇨🇴",
-   "dropi_url": "https://app.dropi.co/diwer",
-   "position": 1
-  },
-  {
-   "name": "México",
-   "flag": "🇲🇽",
-   "dropi_url": "https://app.dropi.mx/leyendasecom",
-   "position": 2
-  },
-  {
-   "name": "Panamá",
-   "flag": "🇵🇦",
-   "dropi_url": "https://app.dropi.pa/leyendasecom",
-   "position": 3
-  },
-  {
-   "name": "Ecuador",
-   "flag": "🇪🇨",
-   "dropi_url": "https://app.dropi.ec/leyendasecom",
-   "position": 4
-  },
-  {
-   "name": "Perú",
-   "flag": "🇵🇪",
-   "dropi_url": "https://app.dropi.pe/leyendasecom",
-   "position": 5
-  },
-  {
-   "name": "Chile",
-   "flag": "🇨🇱",
-   "dropi_url": "https://app.dropi.cl/leyendasecom",
-   "position": 6
-  },
-  {
-   "name": "Paraguay",
-   "flag": "🇵🇾",
-   "dropi_url": "https://app.dropi.com.py/leyendasecom",
-   "position": 7
-  },
-  {
-   "name": "Venezuela",
-   "flag": "🇻🇪",
-   "dropi_url": "https://app.dropi.com.ve/leyendasecom",
-   "position": 8
-  },
-  {
-   "name": "Argentina",
-   "flag": "🇦🇷",
-   "dropi_url": "https://app.dropi.ar/leyendasecom",
-   "position": 9
-  },
-  {
-   "name": "Guatemala",
-   "flag": "🇬🇹",
-   "dropi_url": "https://app.dropi.gt/leyendasecom",
-   "position": 10
-  },
-  {
-   "name": "Costa Rica",
-   "flag": "🇨🇷",
-   "dropi_url": "https://app.dropi.cr/leyendasecom",
-   "position": 11
-  }
- ],
- "social_networks": [
-  {
-   "key": "ig_leyendas",
-   "name": "Instagram @leyendas_ecom",
-   "description": "Novedades y anuncios de las clases en vivo",
-   "link": "https://www.instagram.com/leyendas_ecom",
-   "xp": 30,
-   "position": 1
-  },
-  {
-   "key": "ig_diwer",
-   "name": "Instagram @diwerecom",
-   "description": "Contenido diario de ecommerce",
-   "link": "https://www.instagram.com/diwerecom",
-   "xp": 30,
-   "position": 2
-  },
-  {
-   "key": "yt_diwer",
-   "name": "YouTube @diwerecom",
-   "description": "Cursos gratis desde cero",
-   "link": "https://youtube.com/@diwerecom",
-   "xp": 30,
-   "position": 3
-  }
- ],
- "tools": [
-  {
-   "id": 1,
-   "name": "Releasit",
-   "category": "Tienda",
-   "description": "Formulario de pago contra entrega para Shopify. 120 pedidos gratis.",
-   "code": null,
-   "link": "https://releas.it/codform/LeyendasEcom",
-   "logo_url": "https://ssergioromero013.github.io/leyendas-app/logos/releasit.png",
-   "color": "#265ED6",
-   "position": 1,
-   "website": null
-  },
-  {
-   "id": 2,
-   "name": "Shopify",
-   "category": "Tienda",
-   "description": "Crea tu tienda online. 3 meses gratis con el link de la comunidad.",
-   "code": null,
-   "link": "http://shopify.pxf.io/VxLb6A",
-   "logo_url": "https://ssergioromero013.github.io/leyendas-app/logos/shopify.png",
-   "color": "#4EA028",
-   "position": 2,
-   "website": null
-  },
-  {
-   "id": 3,
-   "name": "Chatea Pro",
-   "category": "Bots",
-   "description": "Bot de WhatsApp para confirmar pedidos. Paga 1 mes y lleva 2.",
-   "code": null,
-   "link": "https://chateapro.app/register/?ref=LEYENDASECOM-F5A4JRVY",
-   "logo_url": "https://ssergioromero013.github.io/leyendas-app/logos/chatea.png",
-   "color": "#1B9DD9",
-   "position": 3,
-   "website": null
-  },
-  {
-   "id": 4,
-   "name": "Lilibot",
-   "category": "Bots",
-   "description": "Bot de atención y ventas. Pide tu descuento por WhatsApp.",
-   "code": null,
-   "link": "https://wa.me/573148016637",
-   "logo_url": null,
-   "color": "#26262B",
-   "position": 4,
-   "website": null
-  },
-  {
-   "id": 5,
-   "name": "Radar",
-   "category": "Productos",
-   "description": "Radar de productos ganadores.",
-   "code": "LEYENDASECOM",
-   "link": "https://radar.kera.solutions/",
-   "logo_url": null,
-   "color": "#26262B",
-   "position": 5,
-   "website": null
-  },
-  {
-   "id": 6,
-   "name": "Ecom Magic AI",
-   "category": "IA",
-   "description": "Inteligencia artificial para ecommerce.",
-   "code": "LEYENDASECOM",
-   "link": "https://ecom-magic.ai/leyendas-ecom",
-   "logo_url": "https://ssergioromero013.github.io/leyendas-app/logos/ecommagic.png",
-   "color": "#FFFFFF",
-   "position": 6,
-   "website": null
-  },
-  {
-   "id": 7,
-   "name": "Optimux",
-   "category": "IA",
-   "description": "Descuento para miembros.",
-   "code": "LEYENDASECOM",
-   "link": "https://buy.stripe.com/00w3cwepLgaf3OZ4G96kg08",
-   "logo_url": "https://ssergioromero013.github.io/leyendas-app/logos/optimux.png",
-   "color": "#198CA0",
-   "position": 7,
-   "website": null
-  },
-  {
-   "id": 8,
-   "name": "Scalboost",
-   "category": "Productos",
-   "description": "Club para escalar productos y campañas.",
-   "code": "leyendasecom",
-   "link": "https://scalboostclub.com/LEYENDASECOM",
-   "logo_url": "https://ssergioromero013.github.io/leyendas-app/logos/scalboost.png",
-   "color": "#111113",
-   "position": 8,
-   "website": null
-  }
- ],
- "recognition_tiers": [
-  {
-   "id": 1,
-   "amount": 50000,
-   "name": "Leyenda Oficial",
-   "kind": "merch",
-   "caption": "Camiseta, termo y gorra",
-   "story": "Llegar a los primeros $50.000 facturados es la prueba de que el negocio ya camina. Este kit es tu bienvenida oficial: desde aquí haces parte de las Leyendas y puedes lucir con orgullo las prendas de la comunidad.",
-   "image_url": null
-  },
-  {
-   "id": 2,
-   "amount": 100000,
-   "name": "Placa 100K",
-   "kind": "plaque",
-   "caption": "Placa de reconocimiento",
-   "story": "Los $100.000 separan a quien probó de quien construyó. La placa reconoce la constancia: meses de pruebas, campañas, pedidos confirmados y despachos.",
-   "image_url": null
-  },
-  {
-   "id": 3,
-   "amount": 500000,
-   "name": "Placa 500K",
-   "kind": "plaque",
-   "caption": "Placa de reconocimiento",
-   "story": "Medio millón facturado es un negocio en serio. Esta placa reconoce a quienes ya son ejemplo para el resto de la comunidad.",
-   "image_url": null
-  },
-  {
-   "id": 4,
-   "amount": 1000000,
-   "name": "Club del Millón",
-   "kind": "soon",
-   "caption": "Premio por anunciar",
-   "story": "Estamos preparando algo especial para quienes lleguen al primer millón facturado.",
-   "image_url": null
-  },
-  {
-   "id": 5,
-   "amount": 3000000,
-   "name": "Leyenda Mayor",
-   "kind": "soon",
-   "caption": "Premio por anunciar",
-   "story": "El reconocimiento más alto de Leyendas Ecom. Lo revelamos pronto.",
-   "image_url": null
-  }
- ],
- "route_modules": [
-  {
-   "id": 1,
-   "position": 1,
-   "title": "Empieza aquí",
-   "description": "Conoce la herramienta y sácale todo el provecho",
-   "level": 1
-  },
-  {
-   "id": 2,
-   "position": 2,
-   "title": "Encuentra tu producto",
-   "description": "Investiga y valida antes de invertir",
-   "level": 1
-  },
-  {
-   "id": 3,
-   "position": 3,
-   "title": "Arma tu tienda",
-   "description": "Shopify lista para vender contra entrega",
-   "level": 1
-  },
-  {
-   "id": 4,
-   "position": 4,
-   "title": "Lanza tus anuncios",
-   "description": "Tus primeras campañas con poco presupuesto",
-   "level": 2
-  },
-  {
-   "id": 5,
-   "position": 5,
-   "title": "Tu primera venta",
-   "description": "Confirma, despacha y celébralo en el muro",
-   "level": 2
-  },
-  {
-   "id": 6,
-   "position": 6,
-   "title": "Escala tus campañas",
-   "description": "Vende más con lo que ya funciona",
-   "level": 3
-  },
-  {
-   "id": 7,
-   "position": 7,
-   "title": "Domina tus números",
-   "description": "Que cada venta deje ganancia",
-   "level": 3
-  },
-  {
-   "id": 8,
-   "position": 8,
-   "title": "Construye tu operación",
-   "description": "Delega y crece sin desorden",
-   "level": 3
-  }
- ],
- "route_steps": [
-  {
-   "id": 14,
-   "module_id": 5,
-   "position": 1,
-   "title": "Confirma pedidos por WhatsApp",
-   "description": "Confirmar reduce las devoluciones. Un bot te ayuda.",
-   "action_label": "Ver bots",
-   "action_url": "#herramientas",
-   "auto": null
-  },
-  {
-   "id": 1,
-   "module_id": 1,
-   "position": 1,
-   "title": "Mira el video de bienvenida",
-   "description": "Sergio te cuenta cómo nació Leyendas Ecom, cuál es el objetivo y hacia dónde vamos.",
-   "action_label": "Ver el video",
-   "action_url": "video",
-   "auto": "video"
-  },
-  {
-   "id": 8,
-   "module_id": 3,
-   "position": 1,
-   "title": "Abre Shopify con 3 meses gratis",
-   "description": "Usa el link de la comunidad para no pagar los primeros meses.",
-   "action_label": "Ver herramienta",
-   "action_url": "#herramientas",
-   "auto": null
-  },
-  {
-   "id": 11,
-   "module_id": 4,
-   "position": 1,
-   "title": "Meta Ads desde cero",
-   "description": "Crea tu primera campaña paso a paso.",
-   "action_label": "Ver clases",
-   "action_url": "#clases",
-   "class_id": 4,
-   "auto": null
-  },
-  {
-   "id": 5,
-   "module_id": 2,
-   "position": 1,
-   "title": "Qué hace ganador a un producto",
-   "description": "Aprende a reconocer un producto que se vende solo.",
-   "action_label": "Ver clases",
-   "action_url": "#clases",
-   "class_id": 2,
-   "auto": null
-  },
-  {
-   "id": 9,
-   "module_id": 3,
-   "position": 2,
-   "title": "Arma una tienda que convierte",
-   "description": "Diseño, textos y fotos que generan confianza.",
-   "action_label": "Ver clases",
-   "action_url": "#clases",
-   "auto": null
-  },
-  {
-   "id": 2,
-   "module_id": 1,
-   "position": 3,
-   "title": "Arma tu perfil con nombre y foto",
-   "description": "Así te reconocen en el ranking y en los logros.",
-   "action_label": "Abrir mi perfil",
-   "action_url": "profile",
-   "auto": "avatar"
-  },
-  {
-   "id": 6,
-   "module_id": 2,
-   "position": 2,
-   "title": "Revisa los Productos de la semana",
-   "description": "Productos que el equipo ya verificó.",
-   "action_label": "Ver productos",
-   "action_url": "#productos",
-   "auto": null
-  },
-  {
-   "id": 12,
-   "module_id": 4,
-   "position": 2,
-   "title": "Creativos que venden en TikTok",
-   "description": "Videos cortos que hacen que la gente compre.",
-   "action_label": "Ver clases",
-   "action_url": "#clases",
-   "class_id": 5,
-   "auto": null
-  },
-  {
-   "id": 15,
-   "module_id": 5,
-   "position": 2,
-   "title": "Despacha con Dropi",
-   "description": "Envía tus pedidos y elige una bodega aliada.",
-   "action_label": "Ver bodegas",
-   "action_url": "#bodegas",
-   "auto": null
-  },
-  {
-   "id": 16,
-   "module_id": 5,
-   "position": 3,
-   "title": "Publica tu primera venta en Logros",
-   "description": "¡Celébralo con la comunidad y gana +150 pts!",
-   "action_label": "Ir a Logros",
-   "action_url": "#logros",
-   "auto": null
-  },
-  {
-   "id": 13,
-   "module_id": 4,
-   "position": 3,
-   "title": "Lee tus métricas el día 3",
-   "description": "Decide si sigues, cambias o apagas la campaña.",
-   "action_label": "Ver clases",
-   "action_url": "#clases",
-   "auto": null
-  },
-  {
-   "id": 3,
-   "module_id": 1,
-   "position": 4,
-   "title": "Mira tu primera clase",
-   "description": "Elige la que más te sirva hoy. Cada clase vista suma puntos.",
-   "action_label": "Ver clases",
-   "action_url": "#clases",
-   "auto": "class"
-  },
-  {
-   "id": 7,
-   "module_id": 2,
-   "position": 3,
-   "title": "Calcula tu margen en Calculadoras",
-   "description": "Mira si ganas o pierdes dinero antes de invertir.",
-   "action_label": "Abrir calculadora",
-   "action_url": "#calculadoras",
-   "auto": null
-  },
-  {
-   "id": 10,
-   "module_id": 3,
-   "position": 3,
-   "title": "Instala el formulario contra entrega de Releasit",
-   "description": "Para que tus clientes paguen al recibir.",
-   "action_label": "Ver herramienta",
-   "action_url": "#herramientas",
-   "auto": null
-  },
-  {
-   "id": 4,
-   "module_id": 1,
-   "position": 5,
-   "title": "Hazle tu primera pregunta al equipo",
-   "description": "Cuéntanos en qué vas y qué necesitas. Te respondemos aquí mismo.",
-   "action_label": "Escribir al equipo",
-   "action_url": "#mensajes",
-   "auto": "question"
-  },
-  {
-   "id": 101,
-   "module_id": 6,
-   "position": 1,
-   "title": "Duplica lo que funciona",
-   "description": "Sube el presupuesto poco a poco en los anuncios que ya venden.",
-   "action_label": "Ver clases",
-   "action_url": "#clases",
-   "auto": null
-  },
-  {
-   "id": 102,
-   "module_id": 6,
-   "position": 2,
-   "title": "Prueba 3 creativos nuevos por semana",
-   "description": "Los creativos se cansan: renueva siempre.",
-   "action_label": "Ver clases",
-   "action_url": "#clases",
-   "auto": null
-  },
-  {
-   "id": 103,
-   "module_id": 6,
-   "position": 3,
-   "title": "Encuentra tu segundo producto ganador",
-   "description": "No dependas de un solo producto.",
-   "action_label": "Ver productos",
-   "action_url": "#productos",
-   "auto": null
-  },
-  {
-   "id": 104,
-   "module_id": 7,
-   "position": 1,
-   "title": "Calcula tu ganancia real cada semana",
-   "description": "Revisa fletes, devoluciones y publicidad.",
-   "action_label": "Abrir calculadora",
-   "action_url": "#calculadoras",
-   "auto": null
-  },
-  {
-   "id": 105,
-   "module_id": 7,
-   "position": 2,
-   "title": "Sube tu efectividad de entrega",
-   "description": "Confirma pedidos con un bot y baja las devoluciones.",
-   "action_label": "Ver bots",
-   "action_url": "#herramientas",
-   "auto": null
-  },
-  {
-   "id": 106,
-   "module_id": 7,
-   "position": 3,
-   "title": "Reporta tu facturación",
-   "description": "Gana tu kit y tus placas por facturación.",
-   "action_label": "Reportar",
-   "action_url": "#reconocimientos",
-   "auto": null
-  },
-  {
-   "id": 107,
-   "module_id": 8,
-   "position": 1,
-   "title": "Elige una bodega aliada",
-   "description": "Despacha más rápido y con beneficios.",
-   "action_label": "Ver bodegas",
-   "action_url": "#bodegas",
-   "auto": null
-  },
-  {
-   "id": 108,
-   "module_id": 8,
-   "position": 2,
-   "title": "Automatiza la atención",
-   "description": "Usa bots e IA para responder y vender.",
-   "action_label": "Ver herramientas",
-   "action_url": "#herramientas",
-   "auto": null
-  },
-  {
-   "id": 109,
-   "module_id": 8,
-   "position": 3,
-   "title": "Comparte tu récord en el muro",
-   "description": "Inspira a la comunidad y gana +150 pts.",
-   "action_label": "Ir a Logros",
-   "action_url": "#logros",
-   "auto": null
-  },
-  {
-   "id": 110,
-   "module_id": 1,
-   "position": 2,
-   "title": "Aprende a usar la herramienta",
-   "description": "Un recorrido corto: dónde está cada cosa y cómo ganar puntos.",
-   "action_label": "Ver el tutorial",
-   "action_url": "tutorial",
-   "auto": "tutorial",
-   "class_id": null
-  }
- ],
- "challenges": [
-  {
-   "id": 1,
-   "icon": "🎬",
-   "title": "Mira 3 clases",
-   "xp": 150,
-   "goal": 3,
-   "kind": "watched",
-   "active": true,
-   "position": 1
-  },
-  {
-   "id": 2,
-   "icon": "📅",
-   "title": "Asiste a 2 clases en vivo",
-   "xp": 200,
-   "goal": 2,
-   "kind": "attend",
-   "active": true,
-   "position": 2
-  },
-  {
-   "id": 3,
-   "icon": "🙋",
-   "title": "Haz 3 preguntas en las clases",
-   "xp": 90,
-   "goal": 3,
-   "kind": "questions",
-   "active": true,
-   "position": 3
-  },
-  {
-   "id": 4,
-   "icon": "🧭",
-   "title": "Completa 4 pasos de la ruta",
-   "xp": 200,
-   "goal": 4,
-   "kind": "route",
-   "active": true,
-   "position": 4
-  },
-  {
-   "id": 5,
-   "icon": "📲",
-   "title": "Sigue 2 redes de Leyendas Ecom",
-   "xp": 60,
-   "goal": 2,
-   "kind": "follows",
-   "active": true,
-   "position": 5
-  },
-  {
-   "id": 6,
-   "icon": "💬",
-   "title": "Escríbele al equipo tu meta del mes",
-   "xp": 80,
-   "goal": 1,
-   "kind": "messages",
-   "active": true,
-   "position": 6
-  },
-  {
-   "id": 7,
-   "icon": "🛒",
-   "title": "Publica tu tienda",
-   "xp": 300,
-   "goal": 1,
-   "kind": "manual",
-   "active": false,
-   "position": 7
-  },
-  {
-   "id": 8,
-   "icon": "💰",
-   "title": "Haz tu primera venta",
-   "xp": 400,
-   "goal": 1,
-   "kind": "manual",
-   "active": false,
-   "position": 8
-  }
- ],
- "calc_defaults": [
-  {
-   "country": "Colombia",
-   "flag": "🇨🇴",
-   "currency": "COP",
-   "locale": "es-CO",
-   "decimals": 0,
-   "price": 89900,
-   "cost": 25000,
-   "shipping": 14000,
-   "return_shipping": 14000,
-   "effectiveness": 75,
-   "cpa": 18000,
-   "collection_fee": 2,
-   "extra": 0
-  },
-  {
-   "country": "Guatemala",
-   "flag": "🇬🇹",
-   "currency": "GTQ",
-   "locale": "es-GT",
-   "decimals": 0,
-   "price": 299,
-   "cost": 70,
-   "shipping": 35,
-   "return_shipping": 35,
-   "effectiveness": 70,
-   "cpa": 45,
-   "collection_fee": 3,
-   "extra": 0
-  },
-  {
-   "country": "México",
-   "flag": "🇲🇽",
-   "currency": "MXN",
-   "locale": "es-MX",
-   "decimals": 0,
-   "price": 599,
-   "cost": 150,
-   "shipping": 120,
-   "return_shipping": 120,
-   "effectiveness": 70,
-   "cpa": 110,
-   "collection_fee": 3,
-   "extra": 0
-  },
-  {
-   "country": "Panamá",
-   "flag": "🇵🇦",
-   "currency": "USD",
-   "locale": "es-PA",
-   "decimals": 2,
-   "price": 39.9,
-   "cost": 10,
-   "shipping": 6,
-   "return_shipping": 6,
-   "effectiveness": 72,
-   "cpa": 7,
-   "collection_fee": 3,
-   "extra": 0
-  }
- ]
-};</script>
+<script>window.DEMO_SEED={"settings": [{"key": "whatsapp_url", "value": "https://chat.whatsapp.com/DvoW9NrCu8SIxk2DXYEMq8"}, {"key": "cambio_url", "value": "https://cambio.micomunidaddropi.com/"}, {"key": "drive_url", "value": "https://drive.google.com/drive/folders/11BTQCxoypzVuMc1TMBKr5FuisT-r4Ej0?usp=sharing"}, {"key": "welcome_video_url", "value": ""}, {"key": "tutorial_video_url", "value": ""}, {"key": "prize_week", "value": "Ejemplo: asesoría 1 a 1 de 30 minutos"}, {"key": "prize_month", "value": "Ejemplo: un mes de herramienta paga y reconocimiento en la comunidad"}], "countries": [{"name": "Colombia", "flag": "🇨🇴", "dropi_url": "https://app.dropi.co/diwer", "position": 1}, {"name": "México", "flag": "🇲🇽", "dropi_url": "https://app.dropi.mx/leyendasecom", "position": 2}, {"name": "Panamá", "flag": "🇵🇦", "dropi_url": "https://app.dropi.pa/leyendasecom", "position": 3}, {"name": "Ecuador", "flag": "🇪🇨", "dropi_url": "https://app.dropi.ec/leyendasecom", "position": 4}, {"name": "Perú", "flag": "🇵🇪", "dropi_url": "https://app.dropi.pe/leyendasecom", "position": 5}, {"name": "Chile", "flag": "🇨🇱", "dropi_url": "https://app.dropi.cl/leyendasecom", "position": 6}, {"name": "Paraguay", "flag": "🇵🇾", "dropi_url": "https://app.dropi.com.py/leyendasecom", "position": 7}, {"name": "Venezuela", "flag": "🇻🇪", "dropi_url": "https://app.dropi.com.ve/leyendasecom", "position": 8}, {"name": "Argentina", "flag": "🇦🇷", "dropi_url": "https://app.dropi.ar/leyendasecom", "position": 9}, {"name": "Guatemala", "flag": "🇬🇹", "dropi_url": "https://app.dropi.gt/leyendasecom", "position": 10}, {"name": "Costa Rica", "flag": "🇨🇷", "dropi_url": "https://app.dropi.cr/leyendasecom", "position": 11}], "social_networks": [{"key": "ig_leyendas", "name": "Instagram @leyendas_ecom", "description": "Novedades y anuncios de las clases en vivo", "link": "https://www.instagram.com/leyendas_ecom", "xp": 30, "position": 1}, {"key": "ig_diwer", "name": "Instagram @diwerecom", "description": "Contenido diario de ecommerce", "link": "https://www.instagram.com/diwerecom", "xp": 30, "position": 2}, {"key": "yt_diwer", "name": "YouTube @diwerecom", "description": "Cursos gratis desde cero", "link": "https://youtube.com/@diwerecom", "xp": 30, "position": 3}], "tools": [{"id": 1, "name": "Releasit", "category": "Tienda", "description": "Formulario de pago contra entrega para Shopify. 120 pedidos gratis.", "code": null, "link": "https://releas.it/codform/LeyendasEcom", "logo_url": "https://ssergioromero013.github.io/leyendas-app/logos/releasit.png", "color": "#265ED6", "position": 1, "website": null}, {"id": 2, "name": "Shopify", "category": "Tienda", "description": "Crea tu tienda online. 3 meses gratis con el link de la comunidad.", "code": null, "link": "http://shopify.pxf.io/VxLb6A", "logo_url": "https://ssergioromero013.github.io/leyendas-app/logos/shopify.png", "color": "#4EA028", "position": 2, "website": null}, {"id": 3, "name": "Chatea Pro", "category": "Bots", "description": "Bot de WhatsApp para confirmar pedidos. Paga 1 mes y lleva 2.", "code": null, "link": "https://chateapro.app/register/?ref=LEYENDASECOM-F5A4JRVY", "logo_url": "https://ssergioromero013.github.io/leyendas-app/logos/chatea.png", "color": "#1B9DD9", "position": 3, "website": null}, {"id": 4, "name": "Lilibot", "category": "Bots", "description": "Bot de atención y ventas. Pide tu descuento por WhatsApp.", "code": null, "link": "https://wa.me/573148016637", "logo_url": null, "color": "#26262B", "position": 4, "website": null}, {"id": 5, "name": "Radar", "category": "Productos", "description": "Radar de productos ganadores.", "code": "LEYENDASECOM", "link": "https://radar.kera.solutions/", "logo_url": null, "color": "#26262B", "position": 5, "website": null}, {"id": 6, "name": "Ecom Magic AI", "category": "IA", "description": "Inteligencia artificial para ecommerce.", "code": "LEYENDASECOM", "link": "https://ecom-magic.ai/leyendas-ecom", "logo_url": "https://ssergioromero013.github.io/leyendas-app/logos/ecommagic.png", "color": "#FFFFFF", "position": 6, "website": null}, {"id": 7, "name": "Optimux", "category": "IA", "description": "Descuento para miembros.", "code": "LEYENDASECOM", "link": "https://buy.stripe.com/00w3cwepLgaf3OZ4G96kg08", "logo_url": "https://ssergioromero013.github.io/leyendas-app/logos/optimux.png", "color": "#198CA0", "position": 7, "website": null}, {"id": 8, "name": "Scalboost", "category": "Productos", "description": "Club para escalar productos y campañas.", "code": "leyendasecom", "link": "https://scalboostclub.com/LEYENDASECOM", "logo_url": "https://ssergioromero013.github.io/leyendas-app/logos/scalboost.png", "color": "#111113", "position": 8, "website": null}], "recognition_tiers": [{"id": 1, "amount": 50000, "name": "Leyenda Oficial", "kind": "merch", "caption": "Camiseta, termo y gorra", "story": "Llegar a los primeros $50.000 facturados es la prueba de que el negocio ya camina. Este kit es tu bienvenida oficial: desde aquí haces parte de las Leyendas y puedes lucir con orgullo las prendas de la comunidad.", "image_url": null}, {"id": 2, "amount": 100000, "name": "Placa 100K", "kind": "plaque", "caption": "Placa de reconocimiento", "story": "Los $100.000 separan a quien probó de quien construyó. La placa reconoce la constancia: meses de pruebas, campañas, pedidos confirmados y despachos.", "image_url": null}, {"id": 3, "amount": 500000, "name": "Placa 500K", "kind": "plaque", "caption": "Placa de reconocimiento", "story": "Medio millón facturado es un negocio en serio. Esta placa reconoce a quienes ya son ejemplo para el resto de la comunidad.", "image_url": null}, {"id": 4, "amount": 1000000, "name": "Club del Millón", "kind": "soon", "caption": "Premio por anunciar", "story": "Estamos preparando algo especial para quienes lleguen al primer millón facturado.", "image_url": null}, {"id": 5, "amount": 3000000, "name": "Leyenda Mayor", "kind": "soon", "caption": "Premio por anunciar", "story": "El reconocimiento más alto de Leyendas Ecom. Lo revelamos pronto.", "image_url": null}], "route_modules": [{"id": 1, "position": 1, "title": "Empieza aquí", "description": "Conoce la herramienta y sácale todo el provecho", "level": 1}, {"id": 2, "position": 2, "title": "Encuentra tu producto", "description": "Investiga y valida antes de invertir", "level": 1}, {"id": 3, "position": 3, "title": "Arma tu tienda", "description": "Shopify lista para vender contra entrega", "level": 1}, {"id": 4, "position": 4, "title": "Lanza tus anuncios", "description": "Tus primeras campañas con poco presupuesto", "level": 2}, {"id": 5, "position": 5, "title": "Tu primera venta", "description": "Confirma, despacha y celébralo en el muro", "level": 2}, {"id": 6, "position": 6, "title": "Escala tus campañas", "description": "Vende más con lo que ya funciona", "level": 3}, {"id": 7, "position": 7, "title": "Domina tus números", "description": "Que cada venta deje ganancia", "level": 3}, {"id": 8, "position": 8, "title": "Construye tu operación", "description": "Delega y crece sin desorden", "level": 3}], "route_steps": [{"id": 14, "module_id": 5, "position": 1, "title": "Confirma pedidos por WhatsApp", "description": "Confirmar reduce las devoluciones. Un bot te ayuda.", "action_label": "Ver bots", "action_url": "#herramientas", "auto": null}, {"id": 1, "module_id": 1, "position": 1, "title": "Mira el video de bienvenida", "description": "Sergio te cuenta cómo nació Leyendas Ecom, cuál es el objetivo y hacia dónde vamos.", "action_label": "Ver el video", "action_url": "video", "auto": "video"}, {"id": 8, "module_id": 3, "position": 1, "title": "Abre Shopify con 3 meses gratis", "description": "Usa el link de la comunidad para no pagar los primeros meses.", "action_label": "Ver herramienta", "action_url": "#herramientas", "auto": null}, {"id": 11, "module_id": 4, "position": 1, "title": "Meta Ads desde cero", "description": "Crea tu primera campaña paso a paso.", "action_label": "Ver clases", "action_url": "#clases", "class_id": 4, "auto": null}, {"id": 5, "module_id": 2, "position": 1, "title": "Qué hace ganador a un producto", "description": "Aprende a reconocer un producto que se vende solo.", "action_label": "Ver clases", "action_url": "#clases", "class_id": 2, "auto": null}, {"id": 9, "module_id": 3, "position": 2, "title": "Arma una tienda que convierte", "description": "Diseño, textos y fotos que generan confianza.", "action_label": "Ver clases", "action_url": "#clases", "auto": null}, {"id": 2, "module_id": 1, "position": 3, "title": "Arma tu perfil con nombre y foto", "description": "Así te reconocen en el ranking y en los logros.", "action_label": "Abrir mi perfil", "action_url": "profile", "auto": "avatar"}, {"id": 6, "module_id": 2, "position": 2, "title": "Revisa los Productos de la semana", "description": "Productos que el equipo ya verificó.", "action_label": "Ver productos", "action_url": "#productos", "auto": null}, {"id": 12, "module_id": 4, "position": 2, "title": "Creativos que venden en TikTok", "description": "Videos cortos que hacen que la gente compre.", "action_label": "Ver clases", "action_url": "#clases", "class_id": 5, "auto": null}, {"id": 15, "module_id": 5, "position": 2, "title": "Despacha con Dropi", "description": "Envía tus pedidos y elige una bodega aliada.", "action_label": "Ver bodegas", "action_url": "#bodegas", "auto": null}, {"id": 16, "module_id": 5, "position": 3, "title": "Publica tu primera venta en Logros", "description": "¡Celébralo con la comunidad y gana +150 pts!", "action_label": "Ir a Logros", "action_url": "#logros", "auto": null}, {"id": 13, "module_id": 4, "position": 3, "title": "Lee tus métricas el día 3", "description": "Decide si sigues, cambias o apagas la campaña.", "action_label": "Ver clases", "action_url": "#clases", "auto": null}, {"id": 3, "module_id": 1, "position": 4, "title": "Mira tu primera clase", "description": "Elige la que más te sirva hoy. Cada clase vista suma puntos.", "action_label": "Ver clases", "action_url": "#clases", "auto": "class"}, {"id": 7, "module_id": 2, "position": 3, "title": "Calcula tu margen en Calculadoras", "description": "Mira si ganas o pierdes dinero antes de invertir.", "action_label": "Abrir calculadora", "action_url": "#calculadoras", "auto": null}, {"id": 10, "module_id": 3, "position": 3, "title": "Instala el formulario contra entrega de Releasit", "description": "Para que tus clientes paguen al recibir.", "action_label": "Ver herramienta", "action_url": "#herramientas", "auto": null}, {"id": 4, "module_id": 1, "position": 5, "title": "Hazle tu primera pregunta al equipo", "description": "Cuéntanos en qué vas y qué necesitas. Te respondemos aquí mismo.", "action_label": "Escribir al equipo", "action_url": "#mensajes", "auto": "question"}, {"id": 101, "module_id": 6, "position": 1, "title": "Duplica lo que funciona", "description": "Sube el presupuesto poco a poco en los anuncios que ya venden.", "action_label": "Ver clases", "action_url": "#clases", "auto": null}, {"id": 102, "module_id": 6, "position": 2, "title": "Prueba 3 creativos nuevos por semana", "description": "Los creativos se cansan: renueva siempre.", "action_label": "Ver clases", "action_url": "#clases", "auto": null}, {"id": 103, "module_id": 6, "position": 3, "title": "Encuentra tu segundo producto ganador", "description": "No dependas de un solo producto.", "action_label": "Ver productos", "action_url": "#productos", "auto": null}, {"id": 104, "module_id": 7, "position": 1, "title": "Calcula tu ganancia real cada semana", "description": "Revisa fletes, devoluciones y publicidad.", "action_label": "Abrir calculadora", "action_url": "#calculadoras", "auto": null}, {"id": 105, "module_id": 7, "position": 2, "title": "Sube tu efectividad de entrega", "description": "Confirma pedidos con un bot y baja las devoluciones.", "action_label": "Ver bots", "action_url": "#herramientas", "auto": null}, {"id": 106, "module_id": 7, "position": 3, "title": "Reporta tu facturación", "description": "Gana tu kit y tus placas por facturación.", "action_label": "Reportar", "action_url": "#reconocimientos", "auto": null}, {"id": 107, "module_id": 8, "position": 1, "title": "Elige una bodega aliada", "description": "Despacha más rápido y con beneficios.", "action_label": "Ver bodegas", "action_url": "#bodegas", "auto": null}, {"id": 108, "module_id": 8, "position": 2, "title": "Automatiza la atención", "description": "Usa bots e IA para responder y vender.", "action_label": "Ver herramientas", "action_url": "#herramientas", "auto": null}, {"id": 109, "module_id": 8, "position": 3, "title": "Comparte tu récord en el muro", "description": "Inspira a la comunidad y gana +150 pts.", "action_label": "Ir a Logros", "action_url": "#logros", "auto": null}, {"id": 110, "module_id": 1, "position": 2, "title": "Aprende a usar la herramienta", "description": "Un recorrido corto: dónde está cada cosa y cómo ganar puntos.", "action_label": "Ver el tutorial", "action_url": "tutorial", "auto": "tutorial", "class_id": null}], "challenges": [{"id": 1, "icon": "🎬", "title": "Mira 3 clases", "xp": 150, "goal": 3, "kind": "watched", "active": false, "position": 1}, {"id": 2, "icon": "📅", "title": "Asiste a 2 clases en vivo", "xp": 200, "goal": 2, "kind": "attend", "active": false, "position": 2}, {"id": 3, "icon": "🙋", "title": "Haz 3 preguntas en las clases", "xp": 90, "goal": 3, "kind": "questions", "active": false, "position": 3}, {"id": 4, "icon": "🧭", "title": "Completa 4 pasos de la ruta", "xp": 200, "goal": 4, "kind": "route", "active": false, "position": 4}, {"id": 5, "icon": "📲", "title": "Sigue 2 redes de Leyendas Ecom", "xp": 60, "goal": 2, "kind": "follows", "active": false, "position": 5}, {"id": 6, "icon": "💬", "title": "Escríbele al equipo tu meta del mes", "xp": 80, "goal": 1, "kind": "messages", "active": false, "position": 6}, {"id": 7, "icon": "🛒", "title": "Publica tu tienda", "xp": 300, "goal": 1, "kind": "manual", "active": false, "position": 7}, {"id": 8, "icon": "💰", "title": "Haz tu primera venta", "xp": 400, "goal": 1, "kind": "manual", "active": false, "position": 8}, {"id": 11, "icon": "📦", "title": "Encuentra 3 productos candidatos: escribe el nombre y el link de cada uno", "xp": 150, "goal": 1, "kind": "proof", "active": true, "position": 10}, {"id": 12, "icon": "💵", "title": "Calcula tu precio con fletes y devoluciones reales de tu país y sube la captura", "xp": 100, "goal": 1, "kind": "proof", "active": true, "position": 11}, {"id": 13, "icon": "💬", "title": "Escribe tu guion para confirmar pedidos por WhatsApp", "xp": 100, "goal": 1, "kind": "proof", "active": true, "position": 12}, {"id": 14, "icon": "🛒", "title": "Arma tu tienda y envía el link", "xp": 150, "goal": 1, "kind": "proof", "active": true, "position": 13}, {"id": 15, "icon": "📹", "title": "Graba 3 videos de tu producto con el celular y envía los links", "xp": 150, "goal": 1, "kind": "proof", "active": true, "position": 14}], "calc_defaults": [{"country": "Colombia", "flag": "🇨🇴", "currency": "COP", "locale": "es-CO", "decimals": 0, "price": 89900, "cost": 25000, "shipping": 14000, "return_shipping": 14000, "effectiveness": 75, "cpa": 18000, "collection_fee": 2, "extra": 0}, {"country": "Guatemala", "flag": "🇬🇹", "currency": "GTQ", "locale": "es-GT", "decimals": 0, "price": 299, "cost": 70, "shipping": 35, "return_shipping": 35, "effectiveness": 70, "cpa": 45, "collection_fee": 3, "extra": 0}, {"country": "México", "flag": "🇲🇽", "currency": "MXN", "locale": "es-MX", "decimals": 0, "price": 599, "cost": 150, "shipping": 120, "return_shipping": 120, "effectiveness": 70, "cpa": 110, "collection_fee": 3, "extra": 0}, {"country": "Panamá", "flag": "🇵🇦", "currency": "USD", "locale": "es-PA", "decimals": 2, "price": 39.9, "cost": 10, "shipping": 6, "return_shipping": 6, "effectiveness": 72, "cpa": 7, "collection_fee": 3, "extra": 0}]};</script>
 <script>
 (function(){
 'use strict';
@@ -1624,7 +917,7 @@ const SEED=window.DEMO_SEED;
 function nextSessions(){const out=[];let d=new Date();d.setUTCHours(1,0,0,0);for(let i=-1;out.length<4&&i<20;i++){const t=new Date(d.getTime()+i*day);const bog=new Date(t.getTime()-5*3600e3);const wd=bog.getUTCDay();if((wd===2||wd===4)&&t.getTime()>now-3*3600e3)out.push(t)}return out}
 const names=['Laura Gómez','Andrés Pérez','Camila Ruiz','Juan Torres','Valentina Díaz','Mateo López','Sofía Herrera','Daniel Castro'];
 const DB={
- profiles:[{id:UID,email:ls.get('email','tu.correo@ejemplo.com'),name:ls.get('name',null)||'',country:ls.get('country',null)||'Colombia',goal:ls.get('goal',null),onboarded:ls.get('onb',false),whatsapp:ls.get('wa',null),role:ROLE,welcome_video_seen:false,last_chest:null,revenue:12000,last_seen:iso(now)},...names.map((n,i)=>({id:'u'+i,email:'miembro'+i+'@ejemplo.com',name:n,country:['Colombia','México','Guatemala','Panamá'][i%4],role:'member',onboarded:true}))],
+ profiles:[{id:UID,email:ls.get('email','tu.correo@ejemplo.com'),name:ls.get('name',null)||'',country:ls.get('country',null)||'Colombia',goal:ls.get('goal',null),stage:ls.get('stage',null),sells:ls.get('sells',null),orders:ls.get('orders',null),blocker:ls.get('blocker',null),hours:ls.get('hours',null),created_at:iso(now-3*day),onboarded:ls.get('onb',false),whatsapp:ls.get('wa',null),role:ROLE,welcome_video_seen:false,last_chest:null,revenue:12000,last_seen:iso(now)},...names.map((n,i)=>({id:'u'+i,email:'miembro'+i+'@ejemplo.com',name:n,country:['Colombia','México','Guatemala','Panamá'][i%4],role:'member',onboarded:true,created_at:iso(now-(i<3?20:120)*day)}))],
  settings:SEED.settings,countries:SEED.countries,social_networks:SEED.social_networks,tools:SEED.tools,recognition_tiers:SEED.recognition_tiers,route_modules:SEED.route_modules,route_steps:SEED.route_steps,calc_defaults:SEED.calc_defaults,challenges:SEED.challenges,
  classes:[
   ['Bienvenida: cómo usar la plataforma','Empieza aquí','12 min','Un recorrido por cada sección para que sepas dónde está todo.'],
@@ -1642,7 +935,9 @@ const DB={
  warehouses:[{id:1,name:'Bodega Ejemplo Bogotá',country:'Colombia',city:'Bogotá',whatsapp:'+57 300 000 0000',email:'alianzas@ejemplo.com',benefits:['Primer mes de almacenamiento gratis','Despacho el mismo día si pides antes de las 2 p. m.','Tarifa especial de alistamiento'],how_to:null,logo_url:null,color:'#2f7bff'},{id:2,name:'Fulfillment Ejemplo Medellín',country:'Colombia',city:'Medellín',whatsapp:'+57 300 000 0001',email:null,benefits:['10% de descuento en fletes','Asesoría para tu primer despacho'],how_to:'Escríbeles por WhatsApp\nEnvía tu correo de Dropi\nTe activan la tarifa en 24 horas',logo_url:null,color:'#3DD68C'},{id:3,name:'Bodega Ejemplo CDMX',country:'México',city:'Ciudad de México',whatsapp:'+52 55 0000 0000',email:'hola@ejemplo.com',benefits:['Almacenamiento gratis 15 días','Etiquetado incluido'],how_to:null,logo_url:null,color:'#FF7A45'},{id:4,name:'Bodega Ejemplo Guatemala',country:'Guatemala',city:'Ciudad de Guatemala',whatsapp:'+502 0000 0000',email:null,benefits:['Primer despacho sin costo de alistamiento'],how_to:null,logo_url:null,color:'#8C7CFF'}],
  products:[{id:1,name:'Corrector de postura (ejemplo)',country:'Colombia',price:89900,cost:24000,category:'Salud',week_label:'Semana 49',why:'Se entiende en 3 segundos de video, tiene mucho contenido orgánico y margen alto.',dropi_url:null,creatives_url:null,image_url:null,published_at:iso(now-day)},{id:2,name:'Organizador de cocina (ejemplo)',country:'México',price:549,cost:140,category:'Hogar',week_label:'Semana 49',why:'Resuelve un problema diario y funciona muy bien en TikTok.',dropi_url:null,creatives_url:null,image_url:null,published_at:iso(now-2*day)},{id:3,name:'Lámpara LED recargable (ejemplo)',country:'Guatemala',price:279,cost:65,category:'Hogar',week_label:'Semana 48',why:'Precio impulsivo y pocas devoluciones.',dropi_url:null,creatives_url:null,image_url:null,published_at:iso(now-8*day)}],
  events:[{id:1,title:'Encuentro presencial Leyendas en Bogotá',kind:'Presencial',place:'Bogotá, Colombia',description:'Charlas, networking y premiación de los mejores del mes.',starts_at:iso(now+12*day)}],
- event_seen:[],social_follows:[],allowed_emails:[],
+ event_seen:[],social_follows:[],allowed_emails:[],challenge_submissions:[{id:900,user_id:'u1',challenge_id:13,body:'Hola {nombre}, te escribo de la tienda para confirmar tu pedido de {producto} por {valor}. ¿Lo recibes en {dirección} mañana entre 8 a. m. y 6 p. m.? Responde SÍ para despacharlo hoy.',proof_url:null,status:'pending',created_at:iso(now-5*3600e3)}],
+ resources:[['Plantilla de costos y precio de venta','Plantilla','Finanzas',null,'Calcula tu precio con fletes, devoluciones y publicidad antes de lanzar.'],['Guion de confirmación por WhatsApp','Guía','Logística',null,'El mensaje que usamos para confirmar pedidos contra entrega y bajar devoluciones.'],['Checklist de tienda lista para vender','Guía','Tienda',null,'Los 15 puntos que revisamos antes de prender anuncios.'],['Proveedores recomendados en Colombia','Link','Proveedores','Colombia','Lista viva de proveedores que la comunidad ya probó.'],['Cómo leer tus métricas de Meta Ads','Video','Publicidad',null,'CPA, CTR y ROAS explicados con ejemplos reales.'],['Mentalidad: tus primeros 90 días','Documento','Mentalidad',null,'Qué esperar mes a mes y cómo no rendirte antes de tiempo.']].map((r,i)=>({id:i+1,title:r[0],kind:r[1],category:r[2],country:r[3],description:r[4],url:'https://drive.google.com/',position:i,created_at:iso(now-i*day),updated_at:iso(now-i*day)})),
+ member_log:[{email:'pedro@ejemplo.com',action:'suspended',note:'Pidió pausar su membresía',by_email:'equipo@leyendas.com',created_at:iso(now-2*day)},{email:'nuevo1@ejemplo.com',action:'added',note:null,by_email:'equipo@leyendas.com',created_at:iso(now-4*day)}],
  messages:[{id:1,member_id:UID,sender_id:'admin1',body:'¡Bienvenido a Leyendas Ecom! Cuéntanos cuál es tu meta de este mes y te ayudamos.',read_by_member:false,created_at:iso(now-5*3600e3)},{id:2,member_id:'u1',sender_id:'u1',body:'Hola equipo, ¿me revisan mi tienda?',read_by_member:true,created_at:iso(now-2*3600e3)}]};
 let seq=1000;
 const cmp=(a,b)=>a==null?(b==null?0:1):b==null?-1:(a<b?-1:a>b?1:0);
@@ -1655,7 +950,7 @@ Q.prototype={select(c,o){if(this.mode==='select'){this.head=o&&o.head;this.count
  run(){const T=DB[this.t]||(DB[this.t]=[]);const m=r=>this.f.every(f=>f(r));
   if(this.mode==='insert'){const out=this.rows.map(r=>{const x={id:++seq,created_at:iso(Date.now()),status:'pending',...r};if(this.t==='products')x.published_at=x.created_at;if(this.t==='classes')x.published=true;T.push(x);return x});return{data:out,error:null}}
   if(this.mode==='upsert'){this.rows.forEach(r=>{const k=r.key!=null?'key':'id';const e=T.find(x=>x[k]===r[k]);e?Object.assign(e,r):T.push(r)});return{data:null,error:null}}
-  if(this.mode==='update'){T.filter(m).forEach(r=>{Object.assign(r,this.patch);if(this.t==='profiles'&&r.id===UID)['name','country','goal'].forEach(k=>k in this.patch&&ls.set(k,this.patch[k]));if(this.t==='profiles'&&this.patch.onboarded)ls.set('onb',true)});return{data:null,error:null}}
+  if(this.mode==='update'){T.filter(m).forEach(r=>{Object.assign(r,this.patch);if(this.t==='profiles'&&r.id===UID)['name','country','goal','stage','sells','orders','blocker','hours'].forEach(k=>k in this.patch&&ls.set(k,this.patch[k]));if(this.t==='profiles'&&this.patch.onboarded)ls.set('onb',true)});return{data:null,error:null}}
   if(this.mode==='delete'){DB[this.t]=T.filter(r=>!m(r));return{data:null,error:null}}
   let r=T.filter(m);this.o.slice().reverse().forEach(([k,a])=>{r=r.slice().sort((x,y)=>a?cmp(x[k],y[k]):cmp(y[k],x[k]))});if(this.n)r=r.slice(0,this.n);
   if(this.head)return{data:null,count:r.length,error:null};if(this.one)return r[0]?{data:JSON.parse(JSON.stringify(r[0])),error:null}:{data:null,error:{message:'No encontrado'}};
@@ -1668,34 +963,45 @@ const pname=u=>{const p=DB.profiles.find(x=>x.id===u);return p?(p.name||p.email.
 function board(){return DB.profiles.filter(p=>p.role!=='admin'||p.id===UID).map(p=>({user_id:p.id,name:p.name||p.email.split('@')[0],points:pts(p.id),avatar_url:p.avatar_url})).filter(r=>r.points>0).sort((a,b)=>b.points-a.points).map((r,i)=>({...r,rank:i+1}))}
 const cnt=(t,u)=>DB[t].filter(x=>x.user_id===u).length;
 const RPC={
- my_stats:()=>{const t=pts(UID),b=board(),me=b.find(r=>r.user_id===UID);return{total:t,week:t,month:t,week_rank:me?me.rank:null,streak:3,racha:(DB.racha||[]).length,racha_days:(DB.racha||[]).slice()}},
- checkin:()=>{DB.racha=DB.racha||(()=>{const o=[];for(let i=3;i>=1;i--)o.push(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota'}).format(new Date(Date.now()-i*864e5)));return o})();const d=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota'}).format(new Date());if(DB.racha.includes(d))return{racha:DB.racha.length,pts:0};DB.racha.push(d);const n=award(UID,'racha',d,10);return{racha:DB.racha.length,pts:n}},
- open_chest:()=>{const n=award(UID,'chest',today(),25);DB.profiles[0].last_chest=today();return n},
- mark_class_viewed:a=>{if(!DB.class_views.some(x=>x.class_id===a.p_class))DB.class_views.push({user_id:UID,class_id:a.p_class});return award(UID,'class',a.p_class,50)>0},
- mark_attendance:a=>{if(!DB.attendance.some(x=>x.session_id===a.p_session))DB.attendance.push({user_id:UID,session_id:a.p_session});return award(UID,'live',a.p_session,100)},
- ask_question:a=>{const id=++seq;DB.questions.push({id,user_id:UID,class_id:a.p_class,body:a.p_body});return award(UID,'question',id,20)>0},
- complete_route_step:a=>{const st=(DB.route_steps||[]).find(x=>x.id===a.p_step);if(st&&(st.auto||st.class_id))throw new Error('Este paso se marca solo cuando lo completes');if(DB.route_progress.some(x=>x.step_id===a.p_step))return false;DB.route_progress.push({user_id:UID,step_id:a.p_step});return award(UID,'route',a.p_step,30)>0},
- sync_route:()=>{const pr=DB.profiles[0];let n=0;(DB.route_steps||[]).filter(s=>s.auto||s.class_id).forEach(s=>{const ok=s.auto==='video'?pr.welcome_video_seen:s.auto==='tutorial'?pr.tutorial_video_seen:s.auto==='avatar'?!!pr.avatar_url:s.auto==='class'?DB.class_views.some(v=>v.user_id===UID):s.auto==='question'?DB.messages.some(m=>m.sender_id===UID)||DB.questions.some(q=>q.user_id===UID):s.class_id?DB.class_views.some(v=>v.user_id===UID&&v.class_id===s.class_id):false;if(ok&&!DB.route_progress.some(x=>x.step_id===s.id)){DB.route_progress.push({user_id:UID,step_id:s.id});if(award(UID,'route',s.id,30)>0)n+=30}});return n},
+ my_access:()=>ls.get('access','active'),
+ my_stats:()=>{const t=pts(UID),b=board(),me=b.find(r=>r.user_id===UID);return{total:t,week:t,month:t,week_rank:me?me.rank:null,streak:0,racha:DB.semanas||2,semana_activa:!!DB.semana_ok,primera:DB.xp_ledger.some(x=>x.user_id===UID&&x.reason==='logro'&&x.ref==='primera'),racha_days:[]}},
+ checkin:()=>{const learn=DB.xp_ledger.some(x=>x.user_id===UID&&['class','live','challenge','logro','question','modulo'].includes(x.reason));if(!learn||DB.semana_ok)return{racha:DB.semanas||2,pts:0,activa:!!DB.semana_ok};DB.semana_ok=true;DB.semanas=(DB.semanas||2)+1;const n=award(UID,'semana','w',30);return{racha:DB.semanas,pts:n,activa:true}},
+ open_chest:()=>0,
+ mark_class_viewed:a=>{if(!DB.class_views.some(x=>x.class_id===a.p_class))DB.class_views.push({user_id:UID,class_id:a.p_class});return award(UID,'class',a.p_class,20)>0},
+ mark_attendance:a=>{if(!a.p_code)throw new Error('Escribe el código que dicen en la clase');if(String(a.p_code).trim().toUpperCase()!=='LEYENDA')throw new Error('Ese código no es. Lo dicen durante la clase en vivo.');if(!DB.attendance.some(x=>x.session_id===a.p_session))DB.attendance.push({user_id:UID,session_id:a.p_session});return award(UID,'live',a.p_session,40)>0},
+ ask_question:a=>{const id=++seq;DB.questions.push({id,user_id:UID,class_id:a.p_class,body:a.p_body});return award(UID,'question',id,10)>0},
+ complete_route_step:a=>{const st=(DB.route_steps||[]).find(x=>x.id===a.p_step);if(st&&(st.auto||st.class_id))throw new Error('Este paso se marca solo cuando lo completes');if(DB.route_progress.some(x=>x.step_id===a.p_step))return false;DB.route_progress.push({user_id:UID,step_id:a.p_step});return modBonus()>0},
+ sync_route:()=>{const pr=DB.profiles[0];let n=0;(DB.route_steps||[]).filter(s=>s.auto||s.class_id).forEach(s=>{const ok=s.auto==='video'?pr.welcome_video_seen:s.auto==='tutorial'?pr.tutorial_video_seen:s.auto==='avatar'?!!pr.avatar_url:s.auto==='class'?DB.class_views.some(v=>v.user_id===UID):s.auto==='question'?DB.messages.some(m=>m.sender_id===UID)||DB.questions.some(q=>q.user_id===UID):s.class_id?DB.class_views.some(v=>v.user_id===UID&&v.class_id===s.class_id):false;if(ok&&!DB.route_progress.some(x=>x.step_id===s.id))DB.route_progress.push({user_id:UID,step_id:s.id})});return modBonus()},
  report_dropi:a=>{DB.dropi_signups=DB.dropi_signups||[];DB.dropi_signups=DB.dropi_signups.filter(x=>x.country!==a.p_country);DB.dropi_signups.push({id:Date.now(),user_id:UID,country:a.p_country,email:a.p_email,status:'pending'});return null},
  admin_pending_dropi:()=>(DB.dropi_signups||[]).filter(x=>x.status==='pending').map(x=>({...x,name:DB.profiles[0].name,member_email:DB.profiles[0].email})),
  admin_review_dropi:a=>{const x=(DB.dropi_signups||[]).find(y=>y.id===a.p_id);if(x){x.status=a.p_ok?'approved':'rejected';if(a.p_ok)award(x.user_id,'dropi',x.country,20)}return null},
  admin_set_revenue:a=>{let n=0;const miss=[];(a.p_rows||[]).forEach(r=>{const pr=DB.profiles.find(x=>(x.email||'').toLowerCase()===r.email);if(pr){pr.revenue=r.amount;n++}else miss.push(r.email)});return{updated:n,missing:miss}},
  admin_remove_members:a=>{let n=0;const miss=[],skip=[];(a.p_emails||[]).forEach(e=>{const i=DB.profiles.findIndex(x=>(x.email||'').toLowerCase()===e);if(i<0){miss.push(e);return}if(DB.profiles[i].role!=='member'||i===0){skip.push(e);return}DB.profiles.splice(i,1);n++});return{removed:n,missing:miss,skipped:skip}},
- mark_welcome_video:()=>{DB.profiles[0].welcome_video_seen=true;return award(UID,'welcome','1',50)},
- mark_tutorial_video:()=>{DB.profiles[0].tutorial_video_seen=true;return award(UID,'tutorial','1',30)},
- my_challenges:()=>DB.challenges.filter(c=>c.active!==false).map(c=>{const p={watched:cnt('class_views',UID),attend:cnt('attendance',UID),questions:cnt('questions',UID),route:cnt('route_progress',UID),follows:DB.social_follows.filter(x=>x.user_id===UID&&x.status==='approved').length,messages:DB.messages.filter(m=>m.sender_id===UID).length,manual:DB.manual_done.includes(c.id)?1:0}[c.kind]||0;return{...c,progress:Math.min(p,c.goal),claimed:DB.challenge_claims.includes(c.id)}}),
+ mark_welcome_video:()=>{DB.profiles[0].welcome_video_seen=true;return award(UID,'welcome','1',20)>0},
+ mark_tutorial_video:()=>{DB.profiles[0].tutorial_video_seen=true;return award(UID,'tutorial','1',20)>0},
+ my_challenges:()=>DB.challenges.filter(c=>c.active!==false).map(c=>{const p={watched:cnt('class_views',UID),attend:cnt('attendance',UID),questions:cnt('questions',UID),route:cnt('route_progress',UID),follows:DB.social_follows.filter(x=>x.user_id===UID&&x.status==='approved').length,messages:DB.messages.filter(m=>m.sender_id===UID).length,manual:DB.manual_done.includes(c.id)?1:0}[c.kind]||0;return{...c,progress:Math.min(p,c.goal),claimed:DB.challenge_claims.includes(c.id)||DB.challenge_submissions.some(x=>x.challenge_id===c.id&&x.user_id===UID&&x.status==='approved')}}),
  mark_challenge_done:a=>{DB.manual_done.push(a.p_id);return true},
  claim_challenge:a=>{const c=DB.challenges.find(x=>x.id===a.p_id);DB.challenge_claims.push(a.p_id);return award(UID,'challenge',a.p_id,c.xp)},
  leaderboard:()=>board(),
+ leaderboard_nuevos:()=>{const nw=new Set(DB.profiles.filter(p=>p.created_at&&Date.now()-new Date(p.created_at)<60*day).map(p=>p.id));return board().filter(r=>nw.has(r.user_id)).map((r,i)=>({...r,rank:i+1}))},
+ submit_challenge:a=>{const c=DB.challenges.find(x=>x.id===a.p_id&&x.kind==='proof'&&x.active!==false);if(!c)throw new Error('Reto no disponible');if(DB.challenge_submissions.some(x=>x.user_id===UID&&x.challenge_id===a.p_id&&x.status!=='rejected'))throw new Error('Ya enviaste este reto');if(String(a.p_body||'').trim().length<5&&!a.p_proof)throw new Error('Cuéntanos qué hiciste o sube una captura');DB.challenge_submissions.push({id:++seq,user_id:UID,challenge_id:a.p_id,body:a.p_body,proof_url:a.p_proof||null,status:'pending',created_at:iso(Date.now())});return null},
+ admin_pending_challenges:()=>DB.challenge_submissions.filter(x=>x.status==='pending').map(x=>{const c=DB.challenges.find(y=>y.id===x.challenge_id)||{};const p=DB.profiles.find(y=>y.id===x.user_id)||{};return{id:x.id,body:x.body,proof_url:x.proof_url,created_at:x.created_at,title:c.title,xp:c.xp,name:p.name,email:p.email}}),
+ admin_review_challenge:a=>{const x=DB.challenge_submissions.find(y=>y.id===a.p_id);if(x&&x.status==='pending'){x.status=a.p_ok?'approved':'rejected';if(a.p_ok){const c=DB.challenges.find(y=>y.id===x.challenge_id);DB.challenge_claims.push(c.id);award(x.user_id,'challenge',c.id,c.xp)}}return null},
+ admin_live_codes:()=>DB.live_codes||(DB.live_codes={1:'LEYENDA'}),
+ admin_set_code:a=>{DB.live_codes=DB.live_codes||{};const v=String(a.p_code||'').trim().toUpperCase();if(v)DB.live_codes[a.p_session]=v;else delete DB.live_codes[a.p_session];return null},
+ admin_members:()=>{const base=[...DB.profiles.map((p,i)=>({email:p.email,status:'active',status_note:null,added_at:iso(now-(30+i)*day),status_at:null,is_admin:p.role==='admin',is_support:false,name:p.name,country:p.country,whatsapp:p.whatsapp,joined_at:iso(now-(20+i)*day),last_seen:p.last_seen||iso(now-(i%5)*4*day),points:pts(p.id)})),{email:'nuevo1@ejemplo.com',status:'active',added_at:iso(now-4*day),points:0},{email:'nuevo2@ejemplo.com',status:'active',added_at:iso(now-4*day),points:0},{email:'pedro@ejemplo.com',status:'suspended',status_note:'Pidió pausar su membresía',added_at:iso(now-60*day),name:'Pedro Ramírez',country:'Perú',joined_at:iso(now-58*day),last_seen:iso(now-20*day),points:340}];DB.mstatus=DB.mstatus||{};return base.map(m=>DB.mstatus[m.email]?{...m,...DB.mstatus[m.email]}:m)},
+ admin_member_log:()=>DB.member_log.slice().sort((a,b)=>b.created_at.localeCompare(a.created_at)),
+ admin_set_status:a=>{DB.mstatus=DB.mstatus||{};let n=0;(a.p_emails||[]).forEach(e=>{DB.mstatus[e]={status:a.p_status,status_note:a.p_note||null};DB.member_log.push({email:e,action:a.p_status,note:a.p_note||null,by_email:DB.profiles[0].email,created_at:iso(Date.now())});n++});return n},
  approved_achievements:()=>DB.achievements.filter(a=>a.status==='approved'||a.user_id===UID).sort((a,b)=>b.created_at.localeCompare(a.created_at)).map(a=>{const p=DB.profiles.find(x=>x.id===a.user_id);return{...a,avatar_url:p&&p.avatar_url,author:pname(a.user_id),country:p&&p.country,mine:a.user_id===UID,fires:DB.achievement_fires.filter(f=>f.achievement_id===a.id).length,fired:DB.achievement_fires.some(f=>f.achievement_id===a.id&&f.user_id===UID)}}),
  message_authors:a=>DB.messages.filter(m=>m.member_id===a.p_member).sort((x,y)=>x.created_at.localeCompare(y.created_at)).map(m=>({...m,avatar_url:(DB.profiles.find(x=>x.id===m.sender_id)||{}).avatar_url,mine:m.sender_id===UID,author:m.sender_id===m.member_id?pname(m.sender_id):'Equipo Leyendas'})),
  admin_dashboard:()=>({allowed:512,members:347,active7:214,inactive14:41,sessions:[38,52,47,61,55,70].map((n,i)=>({starts_at:iso(now-(6-i)*3.5*day),attendees:n})),inactive:[{name:'Pedro Ramírez',email:'pedro@ejemplo.com',country:'Perú',last_seen:iso(now-20*day)},{name:'Ana Morales',email:'ana@ejemplo.com',country:'Chile',last_seen:iso(now-17*day)}]}),
  admin_pending:()=>({achievements:DB.achievements.filter(a=>a.status==='pending').map(a=>({...a,name:pname(a.user_id)})),follows:DB.social_follows.filter(f=>f.status==='pending').map(f=>({...f,name:pname(f.user_id)})),revenue:DB.revenue_reports.filter(r=>r.status==='pending').map(r=>({...r,name:pname(r.user_id)}))}),
  admin_inbox:()=>{const by={};DB.messages.forEach(m=>{const c=by[m.member_id];if(!c||c.created_at<m.created_at)by[m.member_id]=m});return Object.values(by).map(m=>{const p=DB.profiles.find(x=>x.id===m.member_id);return{member_id:m.member_id,name:p&&p.name,email:p&&p.email,last_body:m.body,last_at:m.created_at,last_from_member:m.sender_id===m.member_id}})},
- admin_review_achievement:a=>{const x=DB.achievements.find(r=>r.id===a.p_id);x.status=a.p_ok?'approved':'rejected';return true},
+ admin_review_achievement:a=>{const x=DB.achievements.find(r=>r.id===a.p_id);x.status=a.p_ok?'approved':'rejected';if(a.p_ok)award(x.user_id,'logro',x.type==='Primera venta'?'primera':x.id,x.type==='Primera venta'?300:100);return true},
  admin_review_follow:a=>{const x=DB.social_follows.find(r=>r.id===a.p_id);x.status=a.p_ok?'approved':'rejected';return true},
  admin_review_revenue:a=>{const x=DB.revenue_reports.find(r=>r.id===a.p_id);x.status=a.p_ok?'approved':'rejected';return true},
- admin_add_emails:a=>a.p_emails.length};
+ admin_add_emails:a=>{(a.p_emails||[]).forEach(e=>DB.member_log.push({email:e,action:'added',note:null,by_email:DB.profiles[0].email,created_at:iso(Date.now())}));return a.p_emails.length}};
+function modBonus(){let n=0;(DB.route_modules||[]).forEach(m=>{const st=(DB.route_steps||[]).filter(s=>s.module_id===m.id);if(st.length&&st.every(s=>s.auto||s.class_id)&&st.every(s=>DB.route_progress.some(x=>x.step_id===s.id))&&award(UID,'modulo',m.id,100)>0)n+=100});return n}
 const FILES={};
 window.DEMO_SB={
  from:t=>new Q(t),
@@ -1703,7 +1009,7 @@ window.DEMO_SB={
  auth:{getSession:async()=>({data:{session:ls.get('session',null)?{user:{id:UID}}:null}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signInWithPassword:async({email})=>{ls.set('session',true);ls.set('email',email);setTimeout(()=>location.reload(),300);return{data:{session:true},error:null}},signUp:async({email})=>{ls.set('session',true);ls.set('email',email);setTimeout(()=>location.reload(),300);return{data:{session:true,user:{identities:[1]}},error:null}},resetPasswordForEmail:async()=>({error:null}),updateUser:async()=>({error:null}),signOut:async()=>{['session','onb','name','goal','role'].forEach(k=>ls.set(k,null));return{error:null}}},
  storage:{from:()=>({upload:async(p,f)=>{FILES[p]=URL.createObjectURL(f);return{error:null}},getPublicUrl:p=>({data:{publicUrl:FILES[p]}})})},
  channel:()=>{const c={on(){return c},subscribe(){return c}};return c},removeChannel(){}};
-document.addEventListener('DOMContentLoaded',()=>{const n=document.querySelector('#login .demo-note');if(n)n.innerHTML='<b>Versión de muestra:</b> escribe cualquier correo y entras en 2 segundos. En la app real te llega un enlace a tu correo para entrar, sin contraseña.';if(!ls.get('session',null))return;const b=document.createElement('div');b.className='demo-bar';b.innerHTML=`<span>Muestra · ver como</span><button data-r="member" class="${ROLE==='member'?'on':''}">Miembro</button><button data-r="admin" class="${ROLE==='admin'?'on':''}">Admin</button>`;document.body.appendChild(b);b.onclick=e=>{const r=e.target.dataset&&e.target.dataset.r;if(r&&r!==ROLE){ls.set('role',r);ls.set('onb',true);location.hash='';location.reload()}}});
+document.addEventListener('DOMContentLoaded',()=>{const n=document.querySelector('#login .demo-note');if(n)n.innerHTML='<b>Versión de muestra:</b> escribe cualquier correo y cualquier contraseña. Los datos son de ejemplo y nada se guarda en la comunidad real.';if(!ls.get('session',null))return;const b=document.createElement('div');b.className='demo-bar';b.innerHTML=`<span>Muestra · ver como</span><button data-r="member" class="${ROLE==='member'?'on':''}">Miembro</button><button data-r="admin" class="${ROLE==='admin'?'on':''}">Admin</button>`;document.body.appendChild(b);b.onclick=e=>{const r=e.target.dataset&&e.target.dataset.r;if(r&&r!==ROLE){ls.set('role',r);ls.set('onb',true);location.hash='';location.reload()}}});
 })();
 </script>
 <script>
@@ -1731,6 +1037,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const safeUrl=u=>{u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:''};
 const local={get(k,d){try{const v=localStorage.getItem('le_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('le_'+k,JSON.stringify(v))}catch(e){}}};
 const TZ='America/Bogota';
+const LIVE='id,title,host,platform,meet_url,starts_at';
 const todayKey=()=>new Date().toLocaleDateString('en-CA',{timeZone:TZ});
 
 const STAFF=()=>ME&&(ME.role==='admin'||ME.role==='support'),OWNER=()=>ME&&ME.role==='admin';
@@ -1766,7 +1073,7 @@ function deEmoji(root){if(!root)return;const w=document.createTreeWalker(root,No
   par.replaceChild(span,t)})}
 new MutationObserver(ms=>{for(const m of ms){m.addedNodes.forEach(x=>{if(x.nodeType===1)deEmoji(x);else if(x.nodeType===3&&x.parentNode)deEmoji(x.parentNode)})}}).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener('DOMContentLoaded',()=>deEmoji(document.body));
-const LEAVE_NOTE='Tu acceso, tus puntos y todo tu progreso son parte de tu membresía. Si te sales de la comunidad pierdes el acceso a la herramienta y se borra todo tu progreso.';
+const LEAVE_NOTE='Tu acceso, tus puntos y tu progreso son parte de tu membresía. Si dejas la comunidad, tu acceso se pausa; si vuelves, recuperas tu progreso.';
 const leaveNote=()=>`<div class="leavenote">${icon('alert',16)}<span>${LEAVE_NOTE}</span></div>`;
 let ME=null,STATS={total:0,week:0,month:0,week_rank:null,streak:0,racha:0,racha_days:[]},SET={},CUR='inicio';
 
@@ -1785,8 +1092,8 @@ const short=n=>n>=1e6?(n/1e6)+'M':(n/1e3)+'K';
 function nick(){return ME.name||ME.email.split('@')[0]}
 function initials(s){const p=String(s).replace(/[^a-zA-ZÀ-ÿ ]/g,' ').trim().split(/\s+/);return((p[0]||'L')[0]+(p[1]?p[1][0]:(p[0]||'L')[1]||'')).toUpperCase()}
 function av(name,url,cls){const u=safeUrl(url)||(/^blob:/.test(url||"")?url:"");return `<span class="avatar ${cls||''}">${esc(initials(name))}${u?`<img src="${esc(u)}" alt="" data-fb>`:''}</span>`}
-const NIVELES=[['Aprendiz',0],['Explorador',300],['Vendedor',800],['Escalador',1600],['Maestro',3000],['Leyenda',5000]];
-function level(xp){let i=0;NIVELES.forEach((n,k)=>{if(xp>=n[1])i=k});const nx=NIVELES[i+1];return{i,name:NIVELES[i][0],pct:nx?Math.round((xp-NIVELES[i][1])/(nx[1]-NIVELES[i][1])*100):100,next:nx?nx[1]:NIVELES[i][1],nextName:nx?nx[0]:'Máximo'}}
+const NIVELES=[['Aprendiz',0],['Emprendedor',500],['Constructor',1500],['Estratega',3500],['Referente',7000],['Leyenda',12000]];
+function level(xp){let i=0;NIVELES.forEach((n,k)=>{if(xp>=n[1])i=k});if(i===5&&!STATS.primera)i=4;const nx=NIVELES[i+1];return{i,name:NIVELES[i][0],pct:nx?Math.round((xp-NIVELES[i][1])/(nx[1]-NIVELES[i][1])*100):100,next:nx?nx[1]:NIVELES[i][1],nextName:nx?nx[0]:'Máximo'}}
 function ytId(u){u=String(u||'').trim();const m=u.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:'')}
 function ytEmbed(u,auto){u=String(u||'').trim();const id=ytId(u);if(id)return'https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(auto?'&autoplay=1':'');u=safeUrl(u);const m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(m)return'https://player.vimeo.com/video/'+m[1]+(auto?'?autoplay=1':'');return''}
 const ytThumb=(u,hq)=>{const id=ytId(u);return id?'https://i.ytimg.com/vi/'+id+'/'+(hq?'maxresdefault':'hqdefault')+'.jpg':''};
@@ -1805,9 +1112,10 @@ function ytWatch(fr,onDone,onProg){if(!fr)return;const id='yt'+(++WID);fr.id=id;
  const hello=()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id,channel:'widget'}),'*')}catch(e){}};
  fr.addEventListener('load',()=>{hello();let k=0;const iv=setInterval(()=>{if(fired||!document.body.contains(fr)||++k>15){clearInterval(iv);return}hello()},1000)})}
 window.addEventListener('message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(_){return}if(!/(^|\.)youtube(-nocookie)?\.com$/.test(h))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}if(d&&d.id&&WATCH[d.id]&&d.info)WATCH[d.id](d.info)});
-async function afterAuto(msg){let p=0;try{p=await rpc('sync_route')||0}catch(e){}await refreshStats();const t=[msg,p?'+'+p+' pts de tu ruta':''].filter(Boolean).join(' · ');if(t)toast(t)}
+async function afterAuto(msg){let p=0;try{p=await rpc('sync_route')||0}catch(e){}try{const r=await rpc('checkin');if(r&&r.pts)p+=r.pts}catch(e){}await refreshStats();const t=[msg,p?'+'+p+' pts extra (módulo o semana activa)':''].filter(Boolean).join(' · ');if(t)toast(t)}
 const isAuto=s=>!!(s.auto||s.class_id);
-const stepPts=s=>30+(s.auto==='video'?50:s.auto==='tutorial'?30:0);
+const stepPts=s=>s.auto==='video'||s.auto==='tutorial'?20:s.auto==='avatar'?0:s.class_id||s.auto==='class'?20:s.auto==='attend'?40:s.auto==='question'?10:0;
+const stepPtsTxt=s=>stepPts(s)?' · +'+stepPts(s)+' pts':'';
 const AUTO_I='<svg class="autoi" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>';
 const autoHint=s=>s.auto==='video'||s.auto==='tutorial'?'Se marca solo cuando llegas al final del video':s.auto==='avatar'?'Se marca solo cuando subes tu foto':s.auto==='class'?'Se marca solo cuando terminas una clase':s.auto==='question'?'Se marca solo cuando le escribes al equipo':s.auto==='attend'?'Se marca solo cuando asistes a una clase en vivo':'Se marca solo cuando terminas la clase';
 const TZL=Intl.DateTimeFormat().resolvedOptions().timeZone||TZ;
@@ -1819,7 +1127,7 @@ let LMODE='in';
 const lmsg=(h)=>{$('#loginMsg').innerHTML=h;$('#loginMsg').hidden=!h};
 function setLMode(m){LMODE=m;document.querySelectorAll('#loginMode button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));$('#loginBtn').textContent=m==='new'?'Crear mi contraseña y entrar':'Entrar';$('#passLbl').textContent=m==='new'?'Crea tu contraseña':'Tu contraseña';$('#pass').autocomplete=m==='new'?'new-password':'current-password';lmsg('')}
 document.querySelectorAll('#loginMode button').forEach(x=>x.addEventListener('click',()=>setLMode(x.dataset.m)));
-const NOAUTH='⚠️ Este correo no está autorizado. Pídele al equipo de Leyendas Ecom que lo agregue.';
+const NOAUTH='Este correo todavía no tiene acceso. Si eres miembro de Leyendas Ecom, escríbenos por el grupo de WhatsApp de tu país y lo activamos.';
 $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const em=$('#email').value.trim().toLowerCase(),pw=$('#pass').value;if(!em||!pw)return;
  if(pw.length<6){lmsg('⚠️ La contraseña debe tener mínimo 6 caracteres.');return}
  const b=$('#loginBtn'),t=b.textContent;b.disabled=true;b.textContent='Un momento...';lmsg('');
@@ -1850,10 +1158,12 @@ sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){RECOV=true
 
 async function boot(session){
  try{ME=(await q(sb.from('profiles').select('*').eq('id',session.user.id).single()))}catch(e){toast('No pudimos cargar tu perfil');return}
+ let acc='active';try{acc=await rpc('my_access')}catch(e){}
+ if(acc!=='active'){$('#login').hidden=true;$('#app').hidden=false;modal(`<div class="box" role="dialog" aria-label="Acceso pausado"><div class="body" style="display:grid;gap:14px;padding:26px"><img src="${LOGO}" alt="" width="64" height="64" style="border-radius:14px"><h3 style="margin:0;font-size:22px">Tu acceso está pausado</h3><p class="meta" style="margin:0">Tu cuenta y tu progreso siguen guardados. Si crees que es un error o quieres volver a la comunidad, escríbele al equipo de Leyendas Ecom por el grupo de WhatsApp de tu país.</p><div><button class="btn ghost" data-act="logout">Cerrar sesión</button></div></div></div>`,false);return}
  $('#login').hidden=true;$('#app').hidden=false;
  sb.from('profiles').update({last_seen:new Date().toISOString()}).eq('id',ME.id).then(()=>{});
  await Promise.all([q(sb.from('settings').select('*')).then(rs=>rs.forEach(r=>SET[r.key]=r.value),()=>{}),refreshStats()]);
- (async()=>{try{const ck='ci_'+todayKey();if(!local.get(ck,false)){const r=await rpc('checkin');local.set(ck,true);if(r&&r.pts){await refreshStats();setTimeout(()=>toast(`Racha de ${r.racha} ${r.racha===1?'día':'días'} · +${r.pts} pts`),1200)}}}catch(e){}})();
+ (async()=>{try{const ck='ci_'+todayKey();if(!local.get(ck,false)){const r=await rpc('checkin');local.set(ck,true);if(r&&r.pts){await refreshStats();setTimeout(()=>toast(`Semana activa · +${r.pts} pts`),1200)}}}catch(e){}})();
  window.addEventListener('hashchange',route);
  await route();
  if(RECOV){askNewPassword();return}
@@ -1862,15 +1172,15 @@ async function boot(session){
 async function refreshStats(){try{STATS=await rpc('my_stats')}catch(e){}}
 
 /* ---------- navegación ---------- */
-const VIEWS=[['inicio','Inicio'],['ruta','Mi ruta'],['clases','Clases'],['productos','Productos ganadores'],['calculadoras','Calculadora'],['beneficios','Beneficios'],['herramientas','Herramientas'],['bodegas','Bodegas aliadas'],['retos','Retos'],['ranking','Ranking'],['logros','Logros'],['reconocimientos','Reconocimientos'],['mensajes','Mensajes'],['comunidad','Grupo y redes'],['admin','Panel de admins']];
+const VIEWS=[['inicio','Inicio'],['ruta','Mi ruta'],['clases','Clases'],['productos','Productos ganadores'],['calculadoras','Calculadora'],['beneficios','Beneficios'],['herramientas','Herramientas'],['bodegas','Bodegas aliadas'],['retos','Retos'],['ranking','Ranking'],['logros','Logros'],['reconocimientos','Reconocimientos'],['mensajes','Mensajes'],['comunidad','Comunidad'],['biblioteca','Biblioteca'],['admin','Panel del equipo']];
 const L=Object.fromEntries(VIEWS);
 const GROUPS=[
  {n:'Empieza aquí',e:'🧭',d:'Tu camino paso a paso dentro de la herramienta, hasta escalar.',v:['ruta']},
  {n:'Aprende',e:'📚',d:'Clases grabadas y en vivo, y productos que ya se venden.',v:['clases','productos']},
- {n:'Para vender',e:'🧰',d:'Calcula tu ganancia, usa herramientas con descuento y bodegas aliadas.',v:['calculadoras','herramientas','bodegas']},
+ {n:'Para vender',e:'🧰',d:'Calcula tu ganancia, usa herramientas con descuento y bodegas aliadas.',v:['calculadoras','herramientas','bodegas','biblioteca']},
  {n:'Compite',e:'🏆',d:'Gana puntos, cumple retos, sube en el ranking y recibe premios.',v:['retos','ranking','logros','reconocimientos']},
  {n:'Comunidad',e:'🤝',d:'Habla con el equipo, únete al grupo de tu país y sigue las redes.',v:['mensajes','comunidad']}];
-const KEYS={beneficios:'beneficios ventajas comision dropi networking catalogo privado soporte pareto importaciones marca propia expansion',ruta:'empezar pasos ruta guia principiante cero primera venta',clases:'clases videos vivo meet zoom martes jueves grabadas aprender',productos:'productos ganadores semana vender dropi',calculadoras:'calculadora ganancia rentabilidad margen flete precio costo cuanto gano contra entrega',herramientas:'herramientas descuentos codigos bots ia shopify releasit chatea',bodegas:'bodegas aliadas envios despacho logistica pais',retos:'retos puntos premios',ranking:'ranking tabla puntos semanal mensual',logros:'logros ventas muro compartir instagram whatsapp',reconocimientos:'reconocimientos premios placa camiseta termo gorra facturacion',mensajes:'mensajes preguntas equipo ayuda soporte sergio',comunidad:'grupo whatsapp redes instagram youtube dropi pais registro'};
+const KEYS={biblioteca:'biblioteca recursos plantillas guias documentos links drive descargar archivos',beneficios:'beneficios ventajas comision dropi networking catalogo privado soporte pareto importaciones marca propia expansion',ruta:'empezar pasos ruta guia principiante cero primera venta',clases:'clases videos vivo meet zoom martes jueves grabadas aprender',productos:'productos ganadores semana vender dropi',calculadoras:'calculadora ganancia rentabilidad margen flete precio costo cuanto gano contra entrega',herramientas:'herramientas descuentos codigos bots ia shopify releasit chatea',bodegas:'bodegas aliadas envios despacho logistica pais',retos:'retos puntos premios',ranking:'ranking tabla puntos semanal mensual',logros:'logros ventas muro compartir instagram whatsapp',reconocimientos:'reconocimientos premios placa camiseta termo gorra facturacion',mensajes:'mensajes preguntas equipo ayuda soporte sergio',comunidad:'grupo whatsapp redes instagram youtube dropi pais registro'};
 const ICON={
  inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',
  ruta:'<path d="M5 20c0-6 14-4 14-10a4 4 0 00-8 0"/><circle cx="5" cy="20" r="1.5"/><circle cx="15" cy="5" r="1.5"/>',
@@ -1885,6 +1195,7 @@ const ICON={
  herramientas:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1z"/>',
  bodegas:'<path d="M3 10l9-6 9 6v10H3z"/><path d="M7 20v-6h10v6M7 17h10"/>',
  mensajes:'<path d="M4 5h16v11H9l-5 4z"/>',
+ biblioteca:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
  comunidad:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
  admin:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
@@ -1893,13 +1204,13 @@ const ICON={
  bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</svg>`;
 let UNREAD=0;
-const NAV=[['inicio'],['ruta'],['clases'],['productos'],['calculadoras'],['beneficios','Beneficios',['beneficios','herramientas','bodegas']],['ranking','Ranking y premios',['ranking','retos','logros','reconocimientos']],['mensajes'],['comunidad','Comunidad']];
-const SUBL={beneficios:'Tus beneficios',herramientas:'Herramientas',bodegas:'Bodegas aliadas',ranking:'Ranking',retos:'Retos',logros:'Muro de logros',reconocimientos:'Reconocimientos'};
+const NAV=[['inicio'],['ruta'],['clases'],['productos'],['calculadoras'],['beneficios','Beneficios',['beneficios','biblioteca','herramientas','bodegas']],['ranking','Ranking y premios',['ranking','retos','logros','reconocimientos']],['mensajes'],['comunidad','Comunidad']];
+const SUBL={beneficios:'Tus beneficios',biblioteca:'Biblioteca',herramientas:'Herramientas',bodegas:'Bodegas aliadas',ranking:'Ranking',retos:'Retos',logros:'Muro de logros',reconocimientos:'Reconocimientos'};
 const PARENT={};NAV.forEach(n=>(n[2]||[n[0]]).forEach(k=>PARENT[k]=n));
-function renderNav(){const MOB=['inicio','ruta','clases','mensajes'],items=[...NAV];if(STAFF())items.push(['admin','Panel de admins']);
+function renderNav(){const MOB=['inicio','ruta','clases','mensajes'],items=[...NAV];if(STAFF())items.push(['admin','Panel del equipo']);
  const link=n=>{const k=n[0],on=(n[2]||[k]).includes(CUR);return `<a class="navlink ${on?'on':''} ${MOB.includes(k)?'mob':''} ${k==='admin'?'sep':''}" href="#${k}">${svg(k)}<span>${esc(n[1]||L[k])}</span>${k==='mensajes'&&UNREAD?`<span class="dot">${UNREAD}</span>`:''}</a>`};
- $('#navLinks').innerHTML=items.map(link).join('')+`<a class="navlink menu" href="#" id="menuBtn">${svg('menu')}<span>Más</span></a><div class="spacer"></div><button class="navlink logout navprof" data-act="profile">${av(nick(),ME.avatar_url,'xs')}<span>Mi perfil y foto</span></button><button class="navlink logout" data-act="logout">${svg('logout')}<span>Cerrar sesión</span></button>`;
- $('#menuBtn').onclick=e=>{e.preventDefault();modal(`<div class="box" role="dialog" aria-label="Menú"><div class="body sheet"><div class="items">${items.map(n=>`<a href="#${n[0]}" data-close>${svg(n[0])}${esc(n[1]||L[n[0]])}</a>`).join('')}</div><div class="row"><button class="btn ghost" data-close>Cerrar</button><button class="btn ghost" data-act="profile">Mi perfil y foto</button><button class="btn ghost" data-act="logout" style="margin-left:auto">Cerrar sesión</button></div></div></div>`);document.querySelectorAll('[data-close]').forEach(a=>a.addEventListener('click',closeModal))}}
+ $('#navLinks').innerHTML=items.map(link).join('')+`<a class="navlink menu" href="#" id="menuBtn">${svg('menu')}<span>Más</span></a><div class="spacer"></div><button class="navlink logout navprof" data-act="profile">${av(nick(),ME.avatar_url,'xs')}<span>Mi perfil</span></button><button class="navlink logout" data-act="logout">${svg('logout')}<span>Cerrar sesión</span></button>`;
+ $('#menuBtn').onclick=e=>{e.preventDefault();modal(`<div class="box" role="dialog" aria-label="Menú"><div class="body sheet"><div class="items">${items.map(n=>`<a href="#${n[0]}" data-close>${svg(n[0])}${esc(n[1]||L[n[0]])}</a>`).join('')}</div><div class="row"><button class="btn ghost" data-close>Cerrar</button><button class="btn ghost" data-act="profile">Mi perfil</button><button class="btn ghost" data-act="logout" style="margin-left:auto">Cerrar sesión</button></div></div></div>`);document.querySelectorAll('[data-close]').forEach(a=>a.addEventListener('click',closeModal))}}
 async function route(){let v=(location.hash||'#inicio').slice(1);if(!L[v]||(v==='admin'&&!STAFF()))v='inicio';CUR=v;
  try{const r=await sb.from('messages').select('id',{count:'exact',head:true}).eq('member_id',ME.id).eq('read_by_member',false).neq('sender_id',ME.id);UNREAD=r.count||0}catch(e){}
  renderNav();$('#view').innerHTML='<div class="meta" style="padding:40px 0">Cargando…</div>';
@@ -1910,22 +1221,23 @@ async function route(){let v=(location.hash||'#inicio').slice(1);if(!L[v]||(v===
 const HOW={
  inicio:['Mira cuál es tu siguiente paso','Toca lo que quieras hacer hoy','Entra cada día y sube tu racha'],
  ruta:['Abre el módulo que está en rojo','Toca el botón de cada paso para hacerlo','Los puntos se suman solos cuando haces cada paso'],
- clases:['Toca una clase y mírala aquí mismo','Martes y jueves entra a la clase en vivo','Cada clase vista te da +50 pts'],
+ clases:['Toca una clase y mírala aquí mismo','Martes y jueves entra a la clase en vivo y confirma con el código que dicen','Cada clase completa te da +20 pts y cada asistencia +40'],
+ biblioteca:['Busca por tema o escribe lo que necesitas','Toca Abrir para ver o descargar el recurso','Todo lo oficial de la comunidad está aquí, actualizado'],
  productos:['El equipo sube productos que ya funcionan','Mira por qué es ganador y cuánto deja','Toca "Calcular" para ver cuánto ganarías'],
  calculadoras:['Elige tu país','Escribe a cuánto vendes y cuánto te cuesta','Mira abajo si ganas o pierdes dinero'],
- retos:['Elige un reto','Cúmplelo','Toca "Cobrar" y recibe tus puntos'],
+ retos:['Elige un reto práctico','Hazlo en tu negocio y envía lo que hiciste','El equipo lo revisa y te da los puntos'],
  logros:['Cuenta tu venta o tu logro','El equipo lo revisa y lo aprueba','Compártelo en WhatsApp o Instagram'],
- ranking:['Ganas puntos cuando participas','Los que más puntos tienen suben en la tabla','Cada semana y cada mes hay premios'],
+ ranking:['Ganas puntos cuando aprendes y haces cosas por tu negocio','Los que más puntos tienen en la semana o el mes suben en la tabla','Los nuevos compiten entre ellos sus primeros 60 días'],
  reconocimientos:['Reporta cuánto has vendido','El equipo lo revisa','Al llegar a cada meta recibes tu premio'],
  herramientas:['Busca la herramienta que necesitas','Copia el código de descuento','Toca el botón y regístrate con el descuento'],
  bodegas:['Elige tu país','Mira las bodegas aliadas y lo que te regalan','Escríbeles y di que eres de Leyendas'],
  mensajes:['Escribe tu pregunta','Alguien del equipo te responde','Verás quién te respondió'],
- comunidad:['Únete al grupo de WhatsApp','Regístrate en Dropi de tu país','Sigue las redes y gana puntos'],
+ comunidad:['Únete al grupo de WhatsApp','Regístrate en Dropi de tu país','Sigue las redes de la comunidad'],
  admin:['Publica clases, productos, eventos y más','Aprueba logros, redes y facturación','Revisa quién está activo y responde mensajes']};
 const zoneOf=k=>{const g=GROUPS.find(g=>g.v.includes(k));return g?g.e+' '+g.n:(k==='admin'?'🛡️ Equipo':'')};
 let NEXT_LIVE=null,EVENTS_UNSEEN=0;
 async function top(title,sub){
- try{NEXT_LIVE=(await q(sb.from('live_sessions').select('*').gte('starts_at',new Date(Date.now()-3*3600e3).toISOString()).order('starts_at').limit(1)))[0]||null}catch(e){}
+ try{NEXT_LIVE=(await q(sb.from('live_sessions').select(LIVE).gte('starts_at',new Date(Date.now()-3*3600e3).toISOString()).order('starts_at').limit(1)))[0]||null}catch(e){}
  try{const ev=await q(sb.from('events').select('id'));const seen=await q(sb.from('event_seen').select('event_id').eq('user_id',ME.id));const s=new Set(seen.map(x=>x.event_id));EVENTS_UNSEEN=ev.filter(e=>!s.has(e.id)).length}catch(e){}
  const how=HOW[CUR],P=PARENT[CUR],grouped=P&&P[2]&&P[2].length>1,T=grouped?P[1]:title;
  const today=NEXT_LIVE&&new Date(NEXT_LIVE.starts_at).toLocaleDateString('en-CA',{timeZone:TZL})===new Date().toLocaleDateString('en-CA',{timeZone:TZL});
@@ -1946,15 +1258,16 @@ function stepAction(s,cls){const a=String(s.action_url||''),lb=esc(s.action_labe
 function modStep(rd,nx){const ms=rd.steps.filter(x=>x.module_id===nx.module_id);return `paso ${ms.indexOf(nx)+1} de ${ms.length} del módulo`}
 async function routeData(){const syncP=rpc('sync_route').catch(()=>0);
  let [mods,steps,prog,nc,sp]=await Promise.all([q(sb.from('route_modules').select('*').order('position')),q(sb.from('route_steps').select('*').order('position')),q(sb.from('route_progress').select('step_id').eq('user_id',ME.id)),sb.from('classes').select('id',{count:'exact',head:true}).then(r=>r.count??1,()=>1),syncP]);
- if(sp){prog=await q(sb.from('route_progress').select('step_id').eq('user_id',ME.id));await refreshStats();toast('+'+sp+' pts · Pasos de tu ruta completados')}
+ if(sp){await refreshStats();toast('+'+sp+' pts · Módulo completo')}prog=await q(sb.from('route_progress').select('step_id').eq('user_id',ME.id));
  const noVid=!safeUrl(SET.welcome_video_url),noTut=!safeUrl(SET.tutorial_video_url),done=new Set(prog.map(p=>p.step_id)),ordered=[];mods.forEach(m=>steps.filter(s=>s.module_id===m.id&&!(noVid&&s.auto==='video')&&!(noTut&&s.auto==='tutorial')&&!(nc===0&&s.auto==='class')).sort((a,b)=>a.position-b.position).forEach(s=>ordered.push(s)));
- const next=ordered.find(s=>!done.has(s.id))||null,pct=ordered.length?Math.round(done.size/ordered.length*100):0;return{mods,steps:ordered,done,next,pct}}
+ const stg=+ME.stage||1,lv=m=>+m.level||(m.position<=3?1:m.position<=5?2:3),modOf=s=>mods.find(m=>m.id===s.module_id)||{},mine=ordered.filter(s=>lv(modOf(s))>=stg);
+ const next=mine.find(s=>!done.has(s.id))||ordered.find(s=>!done.has(s.id))||null,pct=mine.length?Math.round(mine.filter(s=>done.has(s.id)).length/mine.length*100):0;return{mods,steps:ordered,done,next,pct,stg}}
 function liveOpen(L){return Date.now()>new Date(L.starts_at).getTime()-15*60e3}
 function classNotice(L){const d=new Date(L.starts_at),today=d.toLocaleDateString('en-CA',{timeZone:TZL})===todayKey(),open=liveOpen(L)&&safeUrl(L.meet_url);
  return `<div class="live" style="padding:12px 16px"><span class="pill hot">● ${today?'HOY HAY CLASE':'PRÓXIMA CLASE'}</span><div class="info"><b>${esc(L.title)}</b><div class="meta">${today?'Hoy':d.toLocaleDateString('es',{weekday:'long',timeZone:TZL})} a las ${d.toLocaleTimeString('es',{hour:'numeric',minute:'2-digit',timeZone:TZL})} · ${esc(L.platform||'')}</div></div>${open?`<a class="btn" style="text-decoration:none" href="${esc(L.meet_url)}" target="_blank" rel="noopener">Entrar a la clase</a>`:'<a class="btn ghost" style="text-decoration:none" href="#clases">Ver detalles</a>'}</div>`}
 function liveBanner(L,attended){const d=new Date(L.starts_at),open=liveOpen(L),url=safeUrl(L.meet_url);
  return `<div class="live"><span class="pill hot">● ${d.toLocaleDateString('es',{weekday:'long',timeZone:TZL}).toUpperCase()} EN VIVO</span><div class="info"><b style="font-size:17px">${esc(L.title)}</b><div class="meta">${esc(L.host||'')} · ${esc(L.platform||'')} · ${d.toLocaleString('es',{weekday:'long',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:TZL})}</div></div>
- <div class="countdown" data-when="${d.getTime()}"></div><div style="display:flex;gap:8px;flex-wrap:wrap">${open&&url?`<a class="btn" style="text-decoration:none" href="${esc(url)}" target="_blank" rel="noopener">Entrar a la clase</a>`:`<span class="btn ghost" style="cursor:default">🔒 El link se abre 15 min antes</span>`}${attended?'<span class="watched">✓ Asistencia marcada</span>':open?`<button class="btn teal" data-act="attend" data-id="${L.id}">Marcar asistencia · +100</button>`:''}</div></div>`}
+ <div class="countdown" data-when="${d.getTime()}"></div><div style="display:flex;gap:8px;flex-wrap:wrap">${open&&url?`<a class="btn" style="text-decoration:none" href="${esc(url)}" target="_blank" rel="noopener">Entrar a la clase</a>`:`<span class="btn ghost" style="cursor:default">🔒 El link se abre 15 min antes</span>`}${attended?'<span class="watched">✓ Asistencia marcada</span>':open?`<button class="btn teal" data-act="attend" data-id="${L.id}">Confirmar asistencia · +40</button>`:''}</div></div>`}
 let timer;function tick(){clearInterval(timer);const f=()=>document.querySelectorAll('.countdown').forEach(el=>{let s=Math.max(0,(+el.dataset.when-Date.now())/1000|0);const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;s%=60;el.innerHTML=[[d,'d'],[h,'h'],[m,'min'],[s,'s']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><small>${l}</small></div>`).join('')});f();timer=setInterval(f,1000)}
 const empty=(t,d,btn)=>`<div class="social"><div class="info"><b>${t}</b><div class="meta">${d}</div></div>${btn||''}</div>`;
 
@@ -1966,19 +1279,19 @@ async function counts(){const c=async(t,extra)=>{let x=sb.from(t).select('*',{co
 
 function liveCard(L,attended){const d=new Date(L.starts_at),open=liveOpen(L),url=safeUrl(L.meet_url);
  return `<div class="panel livecard"><div class="eyebrow"><span class="livedot"></span>Próxima clase en vivo</div><h3>${esc(L.title)}</h3><div class="meta">${esc(fdate(d,{weekday:'long',day:'numeric',month:'long'}))} · ${esc(fdate(d,{hour:'numeric',minute:'2-digit'}))} · ${esc(L.platform||'')}</div>
- <div class="countdown" data-when="${d.getTime()}"></div><div class="row">${open&&url?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Entrar a la clase</a>`:'<span class="meta">El link se abre 15 minutos antes</span>'}${attended?'<span class="watched">✓ Asistencia marcada</span>':open?`<button class="btn ghost" data-act="attend" data-id="${L.id}">Marcar asistencia · +100</button>`:''}</div></div>`}
+ <div class="countdown" data-when="${d.getTime()}"></div><div class="row">${open&&url?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Entrar a la clase</a>`:'<span class="meta">El link se abre 15 minutos antes</span>'}${attended?'<span class="watched">✓ Asistencia marcada</span>':open?`<button class="btn ghost" data-act="attend" data-id="${L.id}">Confirmar asistencia · +40</button>`:''}</div></div>`}
 R.inicio=async()=>{const lv=level(STATS.total);const [classes,ch,rd,views]=await Promise.all([q(sb.from('classes').select('*').eq('published',true).order('created_at',{ascending:false}).limit(3)),rpc('my_challenges'),routeData(),q(sb.from('class_views').select('class_id').eq('user_id',ME.id))]);
  const viewed=new Set(views.map(x=>x.class_id));classes.forEach(c=>CLASS_CACHE[c.id]=c);
  const opened=ME.last_chest===todayKey(),nx=rd.next,mi=nx?rd.mods.findIndex(m=>m.id===nx.module_id):-1,stepN=nx?rd.steps.indexOf(nx)+1:rd.steps.length;
  const head=await top(`Hola, ${nick()}`,'Esto es lo que te toca hoy');
  let attended=false;if(NEXT_LIVE)attended=!!(await q(sb.from('attendance').select('session_id').eq('user_id',ME.id).eq('session_id',NEXT_LIVE.id))).length;
  $('#view').innerHTML=head+(local.get('benvisto',false)?'':`<a class="benbanner" href="#beneficios"><span class="bico">${icon('gift',20)}</span><span><b>Conoce tus beneficios como Leyenda</b><small>0% de comisión con Dropi, catálogo privado, soporte prioritario y más.</small></span><span class="go">Ver →</span></a>`)+`
- <div class="statrow"><div><small>Tus puntos</small><b class="num">${STATS.total.toLocaleString('es')}</b></div><div><small>Nivel ${lv.i+1}</small><b>${lv.name}</b><div class="bar thin"><i style="width:${lv.pct}%"></i></div>${lv.nextName!=='Máximo'?`<small class="lvnext">Te faltan ${(lv.next-STATS.total).toLocaleString('es')} pts para ${lv.nextName}</small>`:''}</div><div><small>Puesto esta semana</small><b class="num">${STATS.week_rank?'#'+STATS.week_rank:'—'}</b></div><div><small>Racha</small><b class="num">${STATS.racha||0} ${(STATS.racha||0)===1?'día':'días'}</b>${weekDots()}</div></div>
-${ME.avatar_url||rd.steps.some(x=>x.auto==='avatar'&&!rd.done.has(x.id))?'':`<button class="panel welcome" data-act="profile"><span class="avatar" style="width:42px;height:42px">${icon('camera',20)}</span><span><b>Sube tu foto de perfil</b><small>Así la comunidad te reconoce en el ranking, los logros y los mensajes. Toma 10 segundos.</small></span></button>`}
+ <div class="statrow"><div><small>Tus puntos</small><b class="num">${STATS.total.toLocaleString('es')}</b></div><div><small>Nivel ${lv.i+1}</small><b>${lv.name}</b><div class="bar thin"><i style="width:${lv.pct}%"></i></div>${lv.nextName!=='Máximo'?`<small class="lvnext">Te faltan ${(lv.next-STATS.total).toLocaleString('es')} pts para ${lv.nextName}</small>`:''}</div><div><small>Puesto esta semana</small><b class="num">${STATS.week_rank?'#'+STATS.week_rank:'—'}</b></div><div><small>Semanas activas seguidas</small><b class="num">${STATS.racha||0}</b><small class="lvnext">${STATS.semana_activa?'Esta semana: activa ✓':'Esta semana: mira una clase o haz un reto'}</small></div></div>
+${ME.stage?'':`<button class="panel welcome" data-act="diag"><span class="avatar" style="width:42px;height:42px">${icon('compass',20)}</span><span><b>Haz tu diagnóstico (1 minuto)</b><small>4 preguntas para mostrarte por dónde empezar según tu experiencia.</small></span></button>`}${ME.avatar_url||rd.steps.some(x=>x.auto==='avatar'&&!rd.done.has(x.id))?'':`<button class="panel welcome" data-act="profile"><span class="avatar" style="width:42px;height:42px">${icon('camera',20)}</span><span><b>Sube tu foto de perfil</b><small>Así la comunidad te reconoce en el ranking, los logros y los mensajes. Toma 10 segundos.</small></span></button>`}
  <div class="two">
  <section class="panel nextstep" aria-label="Tu siguiente paso">${nx?`<div class="eyebrow">Tu siguiente paso · ${modStep(rd,nx)}</div>
   <h3>${esc(nx.title)}</h3>${nx.description?`<p>${esc(nx.description)}</p>`:''}
-  <div class="row">${stepAction(nx)}${isAuto(nx)?`<span class="meta autoh">${AUTO_I}${autoHint(nx)} · +${stepPts(nx)} pts</span>`:`<button class="btn ghost" data-act="step" data-id="${nx.id}">Marcar como hecho</button>`}</div>
+  <div class="row">${stepAction(nx)}${isAuto(nx)?`<span class="meta autoh">${AUTO_I}${autoHint(nx)}${stepPtsTxt(nx)}</span>`:`<button class="btn ghost" data-act="step" data-id="${nx.id}">Marcar como hecho</button><span class="meta">Este paso no suma puntos</span>`}</div>
   <div class="progress"><div class="bar thin"><i style="width:${rd.pct}%"></i></div><a href="#ruta">Módulo ${mi+1}: ${esc(rd.mods[mi].title)} · ver ruta →</a></div>`
   :`<div class="eyebrow">Ruta completa</div><h3>¡Terminaste la ruta!</h3><p>Ahora a escalar: busca tu próximo producto ganador y calcula tu ganancia.</p><div class="row"><a class="btn" href="#productos">Ver productos</a><a class="btn ghost" href="#calculadoras">Abrir calculadora</a></div>`}</section>
  ${NEXT_LIVE?liveCard(NEXT_LIVE,attended):`<div class="panel livecard"><div class="eyebrow">Clases en vivo</div><h3>Martes y jueves</h3><p class="meta">Pronto el equipo publica la próxima clase.</p></div>`}
@@ -1992,31 +1305,32 @@ function badgesWon(c){return [true,c.route>=4,c.views>=1,c.classes>0&&c.views>=c
 function badges(c){const B=[['🔥','Leyenda nueva','Entraste a la comunidad',true],['🧭','Primeros pasos','4 pasos de la ruta',c.route>=4],['🎬','Primera clase','Viste tu primera clase',c.views>=1],['📚','Clases completas','Viste todas las clases',c.classes>0&&c.views>=c.classes],['📅','Asistencia seguida','2 clases en vivo',c.att>=2],['🙋','Preguntón','Hiciste 3 preguntas',c.qs>=3],['📲','Seguidor','Sigues 2 redes',c.follows>=2],['💰','Primera venta','Logro aprobado',c.ach>=1]];
  return `<div class="badges">${B.map(([e,n,d,ok])=>`<div class="badge-i ${ok?'':'off'}"><div class="em">${e}</div><b>${n}</b><small>${d}</small></div>`).join('')}</div>`}
 
-function camino(mods,ss,done,cur,mdone){return `<div class="camino" role="list" aria-label="Tu camino">${mods.map((m,mi)=>{const st=ss(m),n=st.filter(s=>done.has(s.id)).length,dn=mdone(m),pc=st.length?Math.round(n/st.length*100):0,st2=dn?'done':mi===cur?'cur':mi<cur?'done':'lock';
- return `<button type="button" role="listitem" class="cnode ${st2}" data-act="gomod" data-id="${mi}" style="--pc:${pc}"><span class="cring"><span class="cdot">${dn?'✓':st2==='lock'?icon('lock',16):mi+1}</span></span><b>${esc(m.title)}</b><small class="num">${dn?'Completo':st2==='cur'?'Estás aquí · '+pc+'%':pc+'%'}</small></button>`}).join('<span class="clink" aria-hidden="true"></span>')}</div>`}
+function camino(mods,ss,done,cur,mdone){return `<div class="camino" role="list" aria-label="Tu camino">${mods.map((m,mi)=>{const st=ss(m),n=st.filter(s=>done.has(s.id)).length,dn=mdone(m),pc=st.length?Math.round(n/st.length*100):0,st2=dn?'done':mi===cur?'cur':'lock';
+ return `<button type="button" role="listitem" class="cnode ${st2}" data-act="gomod" data-id="${mi}" style="--pc:${pc}"><span class="cring"><span class="cdot">${dn?'✓':mi+1}</span></span><b>${esc(m.title)}</b><small class="num">${dn&&n<st.length?'Ya lo dominas':dn?'Completo':st2==='cur'?'Estás aquí · '+pc+'%':pc+'%'}</small></button>`}).join('<span class="clink" aria-hidden="true"></span>')}</div>`}
 const LEVELS={1:['Arranque','Prepara todo para vender: comunidad, producto y tienda'],2:['Primera venta','Lanza tus anuncios, vende y entrega'],3:['Escalar','Vende más, cuida tus números y arma tu operación']};
 const lvOf=m=>+m.level||(m.position<=3?1:m.position<=5?2:3);
-R.ruta=async()=>{const rd=await routeData(),{mods,steps,done,next}=rd;const ss=m=>steps.filter(s=>s.module_id===m.id),mdone=m=>ss(m).every(s=>done.has(s.id));
- let cur=mods.findIndex(m=>!mdone(m));if(cur<0)cur=mods.length;const curLv=cur<mods.length?lvOf(mods[cur]):4;
+R.ruta=async()=>{const rd=await routeData(),{mods,steps,done,next,stg}=rd;const ss=m=>steps.filter(s=>s.module_id===m.id),mdone=m=>ss(m).every(s=>done.has(s.id)),skip=m=>lvOf(m)<stg&&!mdone(m);
+ let cur=mods.findIndex(m=>!mdone(m)&&!skip(m));if(cur<0)cur=mods.length;const curLv=cur<mods.length?lvOf(mods[cur]):4;
  const lvls=[...new Set(mods.map(lvOf))].sort();
  $('#view').innerHTML=await top('Mi ruta','De cero a escalar tu tienda, en 3 niveles')+`
- ${camino(mods,ss,done,cur,mdone)}
+ ${ME.stage?`<div class="panel" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="meta">Según tu diagnóstico: <b style="color:var(--fg)">${esc(STAGE_TXT[stg])}</b> Los niveles anteriores quedan abiertos para repasar.</span><button class="btn ghost sm" data-act="diag">Repetir diagnóstico</button></div>`:`<button class="panel welcome" data-act="diag"><span class="avatar" style="width:42px;height:42px">${icon('compass',20)}</span><span><b>Haz tu diagnóstico (1 minuto)</b><small>Si ya vendes, empiezas más adelante y no repites lo básico.</small></span></button>`}
+ ${camino(mods,ss,done,cur,m=>mdone(m)||skip(m))}
  <div class="lvlbar">${lvls.map(l=>{const ms=mods.filter(m=>lvOf(m)===l),st=ms.flatMap(ss),n=st.filter(s=>done.has(s.id)).length,ok=st.length&&n===st.length;return `<a href="#lv${l}" class="lvl ${ok?'ok':''} ${l===curLv?'on':''}"><small>Nivel ${l}${ok?' ✓':l===curLv?' · estás aquí':''}</small><b>${esc((LEVELS[l]||['Nivel '+l])[0])}</b><div class="bar thin"><i style="width:${st.length?n/st.length*100:0}%"></i></div><small class="num">${n} de ${st.length} pasos</small></a>`}).join('')}</div>
  ${lvls.map(l=>`<section class="lvsec" id="lv${l}"><div class="section-title"><h3>Nivel ${l} · ${esc((LEVELS[l]||['',''])[0])}</h3><span class="meta">${esc((LEVELS[l]||['',''])[1])}</span></div><div class="timeline">${mods.map((m,mi)=>lvOf(m)!==l?'':modHtml(m,mi)).join('')}</div></section>`).join('')}`;
- function modHtml(m,mi){const st=ss(m),dn=mdone(m),locked=mi>cur&&!st.some(s=>done.has(s.id)),n=st.filter(s=>done.has(s.id)).length;
-  return `<details id="mod${mi}" class="tmod ${dn?'complete':''} ${locked?'locked':''} ${mi===cur?'current':''}" ${mi===cur?'open':''}><summary><div class="mnum">${dn?'✓':mi+1}</div><div class="mt"><div class="eyebrow">Módulo ${mi+1}${mi===cur?' · estás aquí':''}</div><h3>${esc(m.title)}</h3><div class="meta">${esc(m.description||'')}</div><div class="bar thin mbar"><i style="width:${st.length?n/st.length*100:0}%"></i></div></div><span class="mpct"><b class="num">${st.length?Math.round(n/st.length*100):0}%</b><small class="num">${n}/${st.length}</small></span><span class="chev" aria-hidden="true">⌄</span></summary>
-  ${locked?'<div class="meta lockmsg">'+icon('lock',14)+' Se abre al terminar el módulo anterior. Puedes mirar los pasos, pero hazlos en orden.</div>':''}
+ function modHtml(m,mi){const st=ss(m),dn=mdone(m),locked=false,sk=skip(m),n=st.filter(s=>done.has(s.id)).length;
+  return `<details id="mod${mi}" class="tmod ${dn?'complete':''} ${locked?'locked':''} ${mi===cur?'current':''}" ${mi===cur?'open':''}><summary><div class="mnum">${dn?'✓':mi+1}</div><div class="mt"><div class="eyebrow">Módulo ${mi+1}${mi===cur?' · estás aquí':sk?' · ya lo dominas':''}</div><h3>${esc(m.title)}</h3><div class="meta">${esc(m.description||'')}</div><div class="bar thin mbar"><i style="width:${st.length?n/st.length*100:0}%"></i></div></div><span class="mpct"><b class="num">${st.length?Math.round(n/st.length*100):0}%</b><small class="num">${n}/${st.length}</small></span><span class="chev" aria-hidden="true">⌄</span></summary>
+  ${sk?'<div class="meta lockmsg">'+AUTO_I+' Según tu diagnóstico ya dominas esto. Repásalo cuando quieras.</div>':''}
   <div class="tsteps">${st.map((s,i)=>{const d=done.has(s.id),isN=next&&s.id===next.id;return `<div class="tstep ${d?'done':''} ${isN?'next':''}"><button class="chk" ${d||isAuto(s)?'disabled':''} data-act="step" data-id="${s.id}" aria-label="Marcar hecho: ${esc(s.title)}">${d?'✓':i+1}</button><div class="txt"><b>${esc(s.title)}</b>${isN?' <span class="pill hot">SIGUIENTE</span>':''}${s.description?`<p>${esc(s.description)}</p>`:''}
-   <div class="row">${locked?'':stepAction(s,isN?'btn sm':'btn ghost sm')}${d?'<span class="watched">✓ Hecho</span>':locked?'':isAuto(s)?`<span class="meta autoh">${AUTO_I}${autoHint(s)} · +${stepPts(s)} pts</span>`:`<button class="btn ghost sm" data-act="step" data-id="${s.id}">Marcar como hecho</button>`}</div></div></div>`}).join('')}</div></details>`}};
+   <div class="row">${locked?'':stepAction(s,isN?'btn sm':'btn ghost sm')}${d?'<span class="watched">✓ Hecho</span>':locked?'':isAuto(s)?`<span class="meta autoh">${AUTO_I}${autoHint(s)}${stepPtsTxt(s)}</span>`:`<button class="btn ghost sm" data-act="step" data-id="${s.id}">Marcar como hecho</button>`}</div></div></div>`}).join('')}</div></details>`}};
 
 function classCard(c,w){const img=coverOf(c);return `<article class="card" data-q="${esc((c.title+' '+(c.category||'')+' '+(c.description||'')).toLowerCase())}"><button class="cover c${1+c.id%6}" data-act="openClass" data-id="${c.id}" aria-label="Ver ${esc(c.title)}">${img?`<img class="cimg" src="${esc(img)}" alt="" loading="lazy" data-fb>`:''}<span class="badge pill">${esc(c.category||'Clase')}</span>${img?'':`<img class="cph" src="${LOGO}" alt="">`}<span class="play"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l14 8-14 8z"/></svg></span></button>
- ${(()=>{const pc=w?100:getProg(c.id);return pc?`<span class="cprog" title="${pc}% visto"><i style="width:${pc}%"></i></span>`:''})()}<div class="body"><h4>${esc(c.title)}</h4><div class="meta"><span>${esc(c.duration||'')}</span>${w?'<span class="watched">✓ Vista</span>':getProg(c.id)?`<span class="meta num">${getProg(c.id)}% visto</span><span class="pill gold">+50 pts</span>`:'<span class="pill gold">+50 pts</span>'}</div></div></article>`}
+ ${(()=>{const pc=w?100:getProg(c.id);return pc?`<span class="cprog" title="${pc}% visto"><i style="width:${pc}%"></i></span>`:''})()}<div class="body"><h4>${esc(c.title)}</h4><div class="meta"><span>${esc(c.duration||'')}</span>${w?'<span class="watched">✓ Vista</span>':getProg(c.id)?`<span class="meta num">${getProg(c.id)}% visto</span><span class="pill gold">+20 pts</span>`:'<span class="pill gold">+20 pts</span>'}</div></div></article>`}
 let CLASS_CACHE={};
 R.clases=async()=>{const tab=local.get('ctab','grabadas'),cat=local.get('ccat','Todas');
- const [classes,lives,views,att]=await Promise.all([q(sb.from('classes').select('*').eq('published',true).order('created_at',{ascending:false})),q(sb.from('live_sessions').select('*').gte('starts_at',new Date(Date.now()-3*3600e3).toISOString()).order('starts_at').limit(6)),q(sb.from('class_views').select('class_id').eq('user_id',ME.id)),q(sb.from('attendance').select('session_id').eq('user_id',ME.id))]);
+ const [classes,lives,views,att]=await Promise.all([q(sb.from('classes').select('*').eq('published',true).order('created_at',{ascending:false})),q(sb.from('live_sessions').select(LIVE).gte('starts_at',new Date(Date.now()-3*3600e3).toISOString()).order('starts_at').limit(6)),q(sb.from('class_views').select('class_id').eq('user_id',ME.id)),q(sb.from('attendance').select('session_id').eq('user_id',ME.id))]);
  classes.forEach(c=>CLASS_CACHE[c.id]=c);const v=new Set(views.map(x=>x.class_id)),a=new Set(att.map(x=>x.session_id));
  const cats=['Todas',...new Set(classes.map(c=>c.category).filter(Boolean))],list=classes.filter(c=>cat==='Todas'||c.category===cat).sort((x,y)=>(x.position||0)-(y.position||0));
- $('#view').innerHTML=await top('Clases','Academia Leyendas · gratis para miembros')+`
+ $('#view').innerHTML=await top('Clases','Academia Leyendas · incluidas en tu membresía')+`
  <div class="tabs"><button class="${tab==='grabadas'?'on':''}" data-act="ctab" data-id="grabadas">Grabadas <span class="num">${classes.length}</span></button><button class="${tab==='vivo'?'on':''}" data-act="ctab" data-id="vivo">● En vivo <span class="num">${lives.length}</span></button></div>
  ${tab==='grabadas'?(classes.length?`<div class="filterbar"><input id="cSearch" type="search" placeholder="Buscar una clase…" aria-label="Buscar clase"><div class="chips">${cats.map(c=>`<button class="${c===cat?'on':''}" data-act="ccat" data-id="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>
   <div class="meta">Vistas: <b class="num">${classes.filter(c=>v.has(c.id)).length}/${classes.length}</b> · Toca una clase para verla aquí mismo.</div>
@@ -2029,10 +1343,10 @@ async function openClass(id){const c=CLASS_CACHE[id]||(await q(sb.from('classes'
  modal(`<div class="box wide" role="dialog" aria-label="${esc(c.title)}">${pl||`<div class="cover c${1+c.id%6}"><span class="ttl">${esc(c.title)}</span></div>`}
  <div class="body"><div class="meta"><span class="pill">${esc(c.category||'Clase')}</span><span>${esc(c.duration||'')}</span></div><h3 style="font-size:20px">${esc(c.title)}</h3>${c.description?`<p class="meta" style="margin:0">${esc(c.description)}</p>`:''}
  ${!pl&&url?`<a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">Abrir el video ↗</a>`:''}${!url?'<p class="meta" style="margin:0">El equipo aún no ha subido el video de esta clase.</p>':''}
- <div style="display:flex;gap:8px;flex-wrap:wrap">${w?'<span class="watched">✓ Ya viste esta clase</span>':ytId(c.video_url)?'<span class="meta" id="watchHint">▶ Mira la clase completa y ganas +50 pts automáticamente</span>':url?`<button class="btn" data-act="watch" data-id="${id}">✓ Terminé la clase · +50 pts</button>`:''}${nxt?`<button class="btn ghost" data-act="openClass" data-id="${nxt.id}">Siguiente clase →</button>`:''}<button class="btn ghost" data-act="close">Cerrar</button></div>
- <form class="composer" style="padding:0;border:0" id="askForm"><input id="askIn" placeholder="¿Te quedó una duda? Pregúntale al equipo (+20 pts)" autocomplete="off" maxlength="2000"><button class="btn ghost">Preguntar</button></form></div></div>`);
- $('#askForm').onsubmit=async e=>{e.preventDefault();const v=$('#askIn').value.trim();if(v.length<3)return;try{const ok=await rpc('ask_question',{p_class:id,p_body:v});$('#askIn').value='';$('#askIn').value='';await afterAuto(ok?'+20 pts · Pregunta enviada al equipo':'Pregunta enviada al equipo')}catch(er){toast(errMsg(er))}};
- if(!w&&ytId(c.video_url))ytWatch(document.querySelector('#modal iframe'),async()=>{setProg(id,100);try{const ok=await rpc('mark_class_viewed',{p_class:id});const h=$('#watchHint');if(h)h.outerHTML='<span class="watched">✓ Clase completa</span>';await afterAuto(ok?'+50 pts · Clase completa':'')}catch(e){}},pc=>setProg(id,pc))}
+ <div style="display:flex;gap:8px;flex-wrap:wrap">${w?'<span class="watched">✓ Ya viste esta clase</span>':ytId(c.video_url)?'<span class="meta" id="watchHint">▶ Mira la clase completa y ganas +20 pts automáticamente</span>':url?`<button class="btn" data-act="watch" data-id="${id}">✓ Terminé la clase · +20 pts</button>`:''}${nxt?`<button class="btn ghost" data-act="openClass" data-id="${nxt.id}">Siguiente clase →</button>`:''}<button class="btn ghost" data-act="close">Cerrar</button></div>
+ <form class="composer" style="padding:0;border:0" id="askForm"><input id="askIn" placeholder="¿Te quedó una duda? Pregúntale al equipo (+10 pts)" autocomplete="off" maxlength="2000"><button class="btn ghost">Preguntar</button></form></div></div>`);
+ $('#askForm').onsubmit=async e=>{e.preventDefault();const v=$('#askIn').value.trim();if(v.length<3)return;try{const ok=await rpc('ask_question',{p_class:id,p_body:v});$('#askIn').value='';$('#askIn').value='';await afterAuto(ok?'+10 pts · Pregunta enviada al equipo':'Pregunta enviada al equipo')}catch(er){toast(errMsg(er))}};
+ if(!w&&ytId(c.video_url))ytWatch(document.querySelector('#modal iframe'),async()=>{setProg(id,100);try{const ok=await rpc('mark_class_viewed',{p_class:id});const h=$('#watchHint');if(h)h.outerHTML='<span class="watched">✓ Clase completa</span>';await afterAuto(ok?'+20 pts · Clase completa':'Clase completa')}catch(e){}},pc=>setProg(id,pc))}
 const getProg=id=>+local.get('cp_'+id,0)||0;
 function setProg(id,pc){if(pc>getProg(id))local.set('cp_'+id,pc)}
 
@@ -2071,24 +1385,26 @@ R.calculadoras=async()=>{const cd=await calcDefaults();const pais=local.get('cp'
  <p class="meta" style="margin:0">La cuenta se hace sobre 100 pedidos despachados: los devueltos pagan flete de ida y de vuelta, y la publicidad se paga por todos los pedidos. Los valores iniciales de cada país los define el equipo.</p>`;
  $('#calcForm').oninput=()=>{const f=$('#calcForm');CF.forEach(([k])=>{const x=parseFloat(f.elements[k].value);v[k]=isNaN(x)?0:x});local.set('calc_'+c.country,v);$('#calcOut').innerHTML=calcOut(calcRun(v),c)}};
 
-function retoRow(r){const done=r.claimed,ready=r.progress>=r.goal;return `<div class="reto ${done?'done':''}"><div class="ico">${esc(r.icon||'⭐')}</div><div style="min-width:0"><b>${esc(r.title)}</b><div class="meta"><span class="num">${r.progress}/${r.goal}</span><span class="pill gold num">+${r.xp} pts</span></div><div class="bar"><i style="width:${r.progress/r.goal*100}%"></i></div></div>
- ${done?'<span class="watched">✓ Cobrado</span>':ready?`<button class="btn teal" data-act="claim" data-id="${r.id}">Cobrar</button>`:r.kind==='manual'?`<button class="btn ghost" data-act="markDone" data-id="${r.id}">Ya lo hice</button>`:'<span class="meta">En progreso</span>'}</div>`}
-R.retos=async()=>{const [ch,cn]=await Promise.all([rpc('my_challenges'),counts()]);$('#view').innerHTML=await top('Retos','Cumple retos y gana puntos')+`<div class="list">${ch.map(retoRow).join('')||empty('No hay retos activos','Pronto llegan nuevos.')}</div><div class="section-title"><h3>Tus insignias</h3><span class="meta">${badgesWon(cn)} de 8 ganadas</span></div>${badges(cn)}`};
-
-R.ranking=async()=>{const kind=local.get('rk','semanal');const b=await rpc('leaderboard',{p_period:kind});const [a,bb,c]=b;
+function retoRow(r,sub){const done=r.claimed,st=sub&&sub.status;return `<div class="reto ${done?'done':''}"><div class="ico">${esc(r.icon||'⭐')}</div><div style="min-width:0"><b>${esc(r.title)}</b><div class="meta"><span class="pill gold num">+${r.xp} pts</span>${st==='pending'?'<span class="pill">En revisión del equipo</span>':st==='rejected'?'<span class="pill">No aprobado: puedes enviarlo de nuevo</span>':''}</div></div>
+ ${done?'<span class="watched">✓ Aprobado</span>':st==='pending'?'':r.kind==='proof'?`<button class="btn" data-act="sendReto" data-id="${r.id}">Enviar</button>`:r.progress>=r.goal?`<button class="btn teal" data-act="claim" data-id="${r.id}">Reclamar puntos</button>`:'<span class="meta">En progreso</span>'}</div>`}
+R.retos=async()=>{const [ch,subs]=await Promise.all([rpc('my_challenges'),q(sb.from('challenge_submissions').select('*').eq('user_id',ME.id).order('created_at',{ascending:false})).catch(()=>[])]);const last={};subs.forEach(x=>{if(!last[x.challenge_id])last[x.challenge_id]=x});window.__RETOS=Object.fromEntries(ch.map(c=>[c.id,c]));
+ $('#view').innerHTML=await top('Retos','Retos prácticos para avanzar en tu negocio')+`<div class="panel" style="display:grid;gap:6px"><b>Cómo funcionan</b><span class="meta">Cada reto es algo real que haces en tu negocio. Envías lo que hiciste (un texto, un link o una captura) y el equipo lo revisa. Ninguno te pide gastar en publicidad.</span></div>
+ <div class="list">${ch.map(r=>retoRow(r,last[r.id])).join('')||empty('No hay retos activos','Pronto llegan nuevos.')}</div>`};
+R.ranking=async()=>{const kind=local.get('rk','semanal'),cat=local.get('rcat','general');const b=await rpc(cat==='nuevos'?'leaderboard_nuevos':'leaderboard',{p_period:kind}).catch(()=>[]);const prize=(SET[kind==='semanal'?'prize_week':'prize_month']||'').trim();const [a,bb,c]=b;
  const pod=(r,p)=>r?`<div class="pod p${p}"><div class="pos">${p}</div>${av(r.name,r.avatar_url)}<div class="name">${esc(r.name)}</div><div class="num" style="color:var(--gold)">${Number(r.points).toLocaleString('es')} pts</div></div>`:`<div class="pod p${p}"><div class="pos">${p}</div><div class="meta">Libre</div></div>`;
  $('#view').innerHTML=await top('Ranking','Los que más participan en la comunidad')+`
- <div class="section-title"><div class="tabs"><button class="${kind==='semanal'?'on':''}" data-act="rk" data-id="semanal">Semanal</button><button class="${kind==='mensual'?'on':''}" data-act="rk" data-id="mensual">Mensual</button></div><span class="meta">${kind==='semanal'?'Se reinicia cada lunes':'Se reinicia el día 1 de cada mes'} · Premios: los define el equipo</span></div>
- ${b.length?`<div class="podium">${pod(bb,2)}${pod(a,1)}${pod(c,3)}</div><div class="rank-table">${b.slice(3).map(r=>`<div class="rrow ${r.user_id===ME.id?'you':''}"><span class="num">#${r.rank}</span><div class="who">${av(r.name,r.avatar_url,'sm')}<span>${esc(r.name)}${r.user_id===ME.id?' (tú)':''}</span></div><span class="num">${Number(r.points).toLocaleString('es')} pts</span><span></span></div>`).join('')}</div>`:empty('Todavía nadie tiene puntos en este periodo','Mira una clase o abre el cofre y serás el primero.')}
- <p class="meta">Cómo se ganan puntos (todos se dan solos o los valida el equipo): ver una clase completa +50 · asistir a la clase en vivo +100 · cada pregunta +20 · pasos de la ruta +30 · retos +60 a +200 · logro aprobado +150 · Dropi por país +20 · racha diaria +10 por día que entras y +50 cada 7 días seguidos.</p>`};
+ <div class="section-title"><div class="tabs"><button class="${kind==='semanal'?'on':''}" data-act="rk" data-id="semanal">Semanal</button><button class="${kind==='mensual'?'on':''}" data-act="rk" data-id="mensual">Mensual</button></div><div class="tabs"><button class="${cat==='general'?'on':''}" data-act="rcat" data-id="general">Todos</button><button class="${cat==='nuevos'?'on':''}" data-act="rcat" data-id="nuevos">Nuevos (primeros 60 días)</button></div></div>
+ <div class="panel" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>${prize?'Premio '+(kind==='semanal'?'de esta semana':'de este mes')+': '+esc(prize):'Pronto anunciamos los premios de '+(kind==='semanal'?'la semana':'el mes')}</b><span class="meta">${kind==='semanal'?'Se reinicia cada lunes a las 12 a. m. (hora Colombia)':'Se reinicia el día 1 de cada mes'} · Quien gana no repite premio en el mismo mes</span></div>
+ ${b.length?`<div class="podium">${pod(bb,2)}${pod(a,1)}${pod(c,3)}</div><div class="rank-table">${b.slice(3).map(r=>`<div class="rrow ${r.user_id===ME.id?'you':''}"><span class="num">#${r.rank}</span><div class="who">${av(r.name,r.avatar_url,'sm')}<span>${esc(r.name)}${r.user_id===ME.id?' (tú)':''}</span></div><span class="num">${Number(r.points).toLocaleString('es')} pts</span><span></span></div>`).join('')}</div>`:empty('Todavía nadie tiene puntos en este periodo','Mira una clase o asiste a la clase en vivo y serás el primero.')}
+ <p class="meta">Cómo se ganan puntos (todos se comprueban solos o los valida el equipo): clase completa +20 (hasta 5 al día) · asistencia en vivo con código +40 · pregunta +10 (hasta 3 por semana) · módulo de la ruta completo +100 · retos prácticos +100 a +150 · primera venta comprobada +300 · otros logros +100 · semana activa +30 y +100 cada 4 semanas seguidas.</p>`};
 
 R.logros=async()=>{const list=await rpc('approved_achievements');
  $('#view').innerHTML=await top('Muro de logros','Celebra cada venta con la comunidad')+`
- <form class="post" id="postForm"><b>Comparte tu logro</b><div class="form-grid"><div class="field"><label for="lgT">Tipo</label><select id="lgT"><option>Primera venta</option><option>Récord del mes</option><option>Tienda publicada</option><option>Primera campaña</option></select></div><div class="field" style="grid-column:1/-1"><label for="lgX">Cuéntanos</label><textarea id="lgX" rows="2" maxlength="1000" placeholder="Ej: ¡Hoy hice mi primera venta contra entrega!"></textarea></div></div><div><button class="btn">Publicar logro · +150 pts</button> <span class="meta">El equipo lo aprueba antes de que sume puntos.</span></div></form>
+ <form class="post" id="postForm"><b>Comparte tu logro</b><div class="form-grid"><div class="field"><label for="lgT">Tipo</label><select id="lgT"><option>Primera venta</option><option>Récord del mes</option><option>Tienda publicada</option><option>Primera campaña</option></select></div><div class="field" style="grid-column:1/-1"><label for="lgX">Cuéntanos</label><textarea id="lgX" rows="2" maxlength="1000" placeholder="Ej: ¡Hoy hice mi primera venta contra entrega!"></textarea></div></div><div class="field" style="grid-column:1/-1"><label for="lgF">Captura de Dropi (obligatoria para Primera venta)</label><input id="lgF" type="file" accept="image/*"></div><div><button class="btn">Enviar logro</button> <span class="meta">Primera venta comprobada +300 pts · otros logros +100. El equipo lo revisa antes de sumar.</span></div></form>
  <div class="list">${list.map(p=>{const txt=(p.mine?'Logré: ':p.author+' logró: ')+p.type+' 🔥 '+p.body+' — Comunidad Leyendas Ecom';return `<div class="post"><div class="who">${av(p.author,p.avatar_url)}<div style="flex:1;min-width:0"><b>${esc(p.author)}${p.mine?' (tú)':''}</b> <span class="meta">${esc(p.country||'')}</span><div class="meta">${new Date(p.created_at).toLocaleDateString('es',{day:'numeric',month:'short'})} · <span class="pill gold">${esc(p.type)}</span>${p.status==='pending'?' <span class="pill">Pendiente de aprobación</span>':p.status==='rejected'?' <span class="pill">No aprobado</span>':''}</div></div></div><p style="margin:0">${esc(p.body)}</p>
  ${p.status==='approved'?`<div class="actions"><button data-act="fire" data-id="${p.id}" ${p.fired?'disabled style="border-color:var(--gold)"':''}>🔥 <span class="num">${p.fires}</span></button><a href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Compartir en WhatsApp</a><button data-act="story" data-id="${p.id}">Historia de Instagram</button></div>`:''}</div>`}).join('')||empty('Aún no hay logros publicados','Sé el primero en contar tu venta.')}</div>`;
  window.__ACH=Object.fromEntries(list.map(p=>[p.id,p]));
- $('#postForm').onsubmit=async e=>{e.preventDefault();const x=$('#lgX').value.trim();if(x.length<3){toast('Cuéntanos tu logro');return}try{await q(sb.from('achievements').insert({user_id:ME.id,type:$('#lgT').value,body:x}));toast('Enviado al equipo para aprobar');route()}catch(er){toast(errMsg(er))}}};
+ $('#postForm').onsubmit=async e=>{e.preventDefault();const x=$('#lgX').value.trim(),ty=$('#lgT').value,f=$('#lgF').files[0];if(x.length<3){toast('Cuéntanos tu logro');return}if(ty==='Primera venta'&&!f){toast('Sube la captura de Dropi de tu primera venta');return}try{const pu=f?await upload(f,'logros/'+ME.id):null;await q(sb.from('achievements').insert({user_id:ME.id,type:ty,body:x,proof_url:pu}));toast('Enviado al equipo para aprobar');route()}catch(er){toast(errMsg(er))}}};
 function story(p){const txt=(p.mine?'Logré: ':p.author+' logró: ')+p.type+' 🔥 Comunidad Leyendas Ecom @leyendas_ecom';
  modal(`<div class="box" role="dialog" aria-label="Historia"><div class="body"><div class="story" id="storyCard"><img src="${LOGO}" alt="" width="90" height="90" style="border-radius:16px"><span class="pill hot">${esc(p.type.toUpperCase())}</span><div class="big">${esc(p.body.slice(0,90))}</div><div class="meta">${esc(p.author)} · @leyendas_ecom</div></div>
  <p class="meta" style="margin:0">Toca "Compartir" en tu celular para enviarlo a Instagram, o toma captura de la tarjeta y súbela a tu historia mencionando a @leyendas_ecom.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="shareBtn">Compartir</button><button class="btn ghost" id="copyBtn">Copiar texto</button><button class="btn ghost" data-act="close">Cerrar</button></div></div></div>`);
@@ -2139,6 +1455,16 @@ R.beneficios=async()=>{local.set('benvisto',true);const head=await top('Benefici
  <div class="ptrophy">${icon('b_trophy',26)}</div><div class="psteps"><div><span>1</span><b>Supera las 1.000 órdenes al mes</b><small>Ese es el requisito para entrar al Pareto.</small></div><div><span>2</span><b>Tendrás una agente especializada</b><small>Dedicada a resolver todas tus solicitudes.</small></div><div><span>3</span><b>Línea directa</b><small>Contactas a tu agente y obtienes atención prioritaria en toda tu operación.</small></div></div></section>
  <p class="benfoot">Conocimiento real · Resultados tangibles · <b>Juntos vamos más lejos</b></p>${leaveNote()}`;
  document.querySelectorAll('[data-bgo]').forEach(x=>x.onclick=e=>{e.preventDefault();document.getElementById(x.dataset.bgo).scrollIntoView({behavior:'smooth',block:'start'})})};
+
+const RCATS=['Producto','Tienda','Publicidad','Logística','Finanzas','Mentalidad','Proveedores'],RKINDS=['Guía','Plantilla','Link','Documento','Video'];
+R.biblioteca=async()=>{const all=await q(sb.from('resources').select('*').order('position').order('updated_at',{ascending:false})).catch(()=>[]);const cat=local.get('rbc','Todas'),mc=ME.country||'';
+ const list=all.filter(r=>(cat==='Todas'||r.category===cat)&&(!r.country||r.country===mc||r.country==='Todos'));const cats=['Todas',...RCATS.filter(c=>all.some(r=>r.category===c))];
+ $('#view').innerHTML=await top('Biblioteca','Plantillas, guías y links oficiales de la comunidad')+`
+ <div class="filterbar"><input id="rbS" type="search" placeholder="Buscar un recurso…" aria-label="Buscar recurso"><div class="chips">${cats.map(c=>`<button class="${c===cat?'on':''}" data-act="rbc" data-id="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>
+ ${list.length?`<div class="grid" id="rbG">${list.map(r=>{const u=safeUrl(r.url);return `<article class="tool res" data-q="${esc(norm(r.title+' '+(r.description||'')+' '+(r.category||'')+' '+r.kind))}"><header><span class="rkind">${icon(r.kind==='Plantilla'?'folder':r.kind==='Video'?'video':r.kind==='Link'?'pin':'book',20)}</span><div style="min-width:0"><h4>${esc(r.title)}</h4><div class="meta"><span class="pill">${esc(r.kind)}</span>${r.category?`<span class="pill">${esc(r.category)}</span>`:''}${r.country&&r.country!=='Todos'?`<span class="pill">${esc(r.country)}</span>`:''}</div></div></header>${r.description?`<p>${esc(r.description)}</p>`:''}<div class="row" style="justify-content:space-between"><span class="meta">Actualizado ${esc(fdate(r.updated_at,{day:'numeric',month:'short',year:'numeric'}))}</span>${u?`<a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">Abrir ↗</a>`:''}</div></article>`}).join('')}</div><div id="rbN" hidden>${empty('No encontramos ese recurso','Prueba con otra palabra o pídeselo al equipo en Mensajes.')}</div>`
+ :empty('Pronto subimos los recursos','Aquí van a estar las plantillas, guías y links oficiales de la comunidad.')}
+ ${safeUrl(SET.drive_url)?`<div class="social" style="margin-top:12px"><div class="info"><b>Carpeta de Drive de la comunidad</b><div class="meta">Material completo. Se pide acceso con el correo registrado en Dropi.</div></div><a class="btn ghost" href="${esc(SET.drive_url)}" target="_blank" rel="noopener">Abrir carpeta ↗</a></div>`:''}`;
+ const sI=$('#rbS');if(sI)sI.oninput=()=>{const t=norm(sI.value.trim());let n=0;document.querySelectorAll('#rbG .res').forEach(c=>{const ok=!t||c.dataset.q.includes(t);c.hidden=!ok;if(ok)n++});const nn=$('#rbN');if(nn)nn.hidden=n>0}};
 R.herramientas=async()=>{const all=await q(sb.from('tools').select('*').order('position'));const cat=local.get('tc','Todas'),cats=['Todas',...new Set(all.map(t=>t.category).filter(Boolean))],list=all.filter(t=>cat==='Todas'||t.category===cat),n=c=>c==='Todas'?all.length:all.filter(t=>t.category===c).length;
  $('#view').innerHTML=await top('Herramientas','Bots, IA y apps con precio especial para miembros')+`
  <div class="chips">${cats.map(c=>`<button class="${c===cat?'on':''}" data-act="tc" data-id="${esc(c)}">${esc(c)} <span class="num">${n(c)}</span></button>`).join('')}</div>
@@ -2146,7 +1472,7 @@ R.herramientas=async()=>{const all=await q(sb.from('tools').select('*').order('p
  <div><div class="eyebrow">Para qué sirve</div><p>${esc(t.description||'')}</p></div>
  ${t.code?`<div class="code"><div><small>Tu código</small><code>${esc(t.code)}</code></div><button class="btn ghost sm" data-act="copy" data-id="${esc(t.code)}">Copiar</button></div>`:'<div class="code"><div><small>Descuento</small><b style="color:var(--teal)">Se aplica solo con el botón</b></div></div>'}
  ${u?`<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Ir a ${esc(t.name)} ↗</a>`:''}</article>`}).join('')||empty('No hay herramientas en esta categoría','Prueba con otra.')}</div>
- ${safeUrl(SET.drive_url)?`<div class="section-title"><h3>Material de la comunidad</h3></div><div class="social"><div class="info"><b>📁 Clases, logística y proveedores</b><div class="meta">Se pide acceso con el correo registrado en Dropi.</div></div><a class="btn ghost" href="${esc(SET.drive_url)}" target="_blank" rel="noopener">Abrir carpeta ↗</a></div>`:''}`};
+ `};
 const HOWTO_WH=['Escríbele a la bodega por WhatsApp con el botón de abajo','Diles que eres miembro de Leyendas Ecom','Pide los beneficios de la alianza y empieza a despachar'];
 R.bodegas=async()=>{const [countries,all]=await Promise.all([loadCountries(),q(sb.from('warehouses').select('*').order('name'))]);const cur=local.get('bp',ME.country||'Colombia'),list=all.filter(b=>b.country===cur),cnt=p=>all.filter(b=>b.country===p).length;const cf=countries.find(c=>c.name===cur);
  $('#view').innerHTML=await top('Bodegas aliadas','Bodegas con beneficios para miembros en cada país')+`
@@ -2176,31 +1502,32 @@ R.comunidad=async()=>{const [countries,nets,mine,dro]=await Promise.all([loadCou
  $('#view').innerHTML=await top('Comunidad','Grupo, Dropi por país y redes')+`
  <div class="live" style="background:rgba(61,214,140,.08);border-color:rgba(61,214,140,.4)"><div class="info"><b style="font-size:17px">Grupo de WhatsApp de Leyendas Ecom</b><div class="meta">Te ayudamos gratis${ME.country?' · Tu país: '+flagImg(ME.country)+esc(ME.country):''}</div></div>${safeUrl(SET.whatsapp_url)?`<a class="btn teal" style="text-decoration:none" href="${esc(SET.whatsapp_url)}" target="_blank" rel="noopener">Unirme al grupo</a>`:''}</div>
  <div class="section-title"><h3>Dropi en tu país</h3><span class="meta">Regístrate y vende gratis</span></div>
- <div class="panel dropinfo"><b>Gana +20 pts por cada país donde abras tu Dropi con la comunidad</b><ol><li>Toca <b>Registrarme</b> en el país donde aún no tienes cuenta.</li><li>Crea tu cuenta desde ese link.</li><li>Vuelve aquí, toca <b>Ya me registré</b> y escribe el correo que usaste. El equipo lo valida y te da los puntos.</li></ol></div>
- <div class="grid">${countries.map(p=>{const st=dst[p.name];return `<div class="country dropi"><span class="flag">${flagImg(p.name,'lg')||esc(p.flag)}</span><div class="info"><b>${esc(p.name)}</b><span class="meta">${st==='approved'?'<span class="watched">✓ Validado · +20 pts</span>':st==='pending'?'En revisión del equipo':st==='rejected'?'No lo encontramos, revisa el correo':'Dropi '+esc(p.name)}</span></div><div class="dbtns">${st==='approved'||st==='pending'?'':`${safeUrl(p.dropi_url)?`<a class="btn sm" style="text-decoration:none" href="${esc(p.dropi_url)}" target="_blank" rel="noopener">Registrarme</a>`:''}<button class="btn ghost sm" data-act="dropiClaim" data-id="${esc(p.name)}">Ya me registré · +20</button>`}</div></div>`}).join('')}</div>
- <div class="section-title"><h3>Síguenos y gana puntos</h3></div>
- <div class="list">${nets.map(r=>{const s=st[r.key];return `<div class="social"><div class="info"><b>${esc(r.name)}</b><div class="meta">${esc(r.description||'')}</div></div>${s==='approved'?`<span class="watched">✓ Validado · +${r.xp} pts</span>`:s==='pending'?'<span class="pill">En revisión del equipo</span>':`${safeUrl(r.link)?`<a class="btn ghost" style="text-decoration:none" href="${esc(r.link)}" target="_blank" rel="noopener">Seguir</a>`:''}<input id="u_${esc(r.key)}" placeholder="Tu usuario" style="background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:150px"><button class="btn" data-act="follow" data-id="${esc(r.key)}">Ya lo sigo · +${r.xp}</button>`}</div>`}).join('')}</div>
- <p class="meta" style="margin:0">Instagram y YouTube no dejan comprobar seguidores automáticamente. Escribes tu usuario y un admin lo revisa antes de dar los puntos.</p>`};
+ <div class="panel dropinfo"><b>Abre tu Dropi en cada país con el link de la comunidad</b><ol><li>Toca <b>Registrarme</b> en el país donde aún no tienes cuenta.</li><li>Crea tu cuenta desde ese link.</li><li>Vuelve aquí, toca <b>Ya me registré</b> y escribe el correo que usaste. El equipo lo valida.</li></ol></div>
+ <div class="grid">${countries.map(p=>{const st=dst[p.name];return `<div class="country dropi"><span class="flag">${flagImg(p.name,'lg')||esc(p.flag)}</span><div class="info"><b>${esc(p.name)}</b><span class="meta">${st==='approved'?'<span class="watched">✓ Validado</span>':st==='pending'?'En revisión del equipo':st==='rejected'?'No lo encontramos, revisa el correo':'Dropi '+esc(p.name)}</span></div><div class="dbtns">${st==='approved'||st==='pending'?'':`${safeUrl(p.dropi_url)?`<a class="btn sm" style="text-decoration:none" href="${esc(p.dropi_url)}" target="_blank" rel="noopener">Registrarme</a>`:''}<button class="btn ghost sm" data-act="dropiClaim" data-id="${esc(p.name)}">Ya me registré</button>`}</div></div>`}).join('')}</div>
+ <div class="section-title"><h3>Síguenos</h3></div>
+ <div class="list">${nets.map(r=>{const s=st[r.key];return `<div class="social"><div class="info"><b>${esc(r.name)}</b><div class="meta">${esc(r.description||'')}</div></div>${s==='approved'?'<span class="watched">✓ Validado</span>':s==='pending'?'<span class="pill">En revisión del equipo</span>':`${safeUrl(r.link)?`<a class="btn ghost" style="text-decoration:none" href="${esc(r.link)}" target="_blank" rel="noopener">Seguir</a>`:''}<input id="u_${esc(r.key)}" placeholder="Tu usuario" style="background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:150px"><button class="btn" data-act="follow" data-id="${esc(r.key)}">Ya lo sigo</button>`}</div>`}).join('')}</div>
+ <p class="meta" style="margin:0">Instagram y YouTube no dejan comprobar seguidores automáticamente. Escribes tu usuario y el equipo lo revisa.</p>`};
 
 /* ---------- admin ---------- */
 const field=(id,label,attrs='',full)=>`<div class="field" ${full?'style="grid-column:1/-1"':''}><label for="${id}">${label}</label><input id="${id}" ${attrs}></div>`;
 const val=id=>($('#'+id)?.value||'').trim();
 R.admin=async()=>{if(!STAFF()){location.hash='inicio';return}
- const [d,p,inbox,cd,countries,pdro]=await Promise.all([rpc('admin_dashboard'),rpc('admin_pending'),rpc('admin_inbox'),calcDefaults(),loadCountries(),rpc('admin_pending_dropi').catch(()=>[])]);const tab=local.get('atab','resumen');
- const T=[['resumen','📊 Resumen'],['aprobar','✅ Por aprobar'],['mensajes','💬 Mensajes'],['contenido','➕ Publicar'],['miembros','👥 Correos'],['ajustes','⚙️ Ajustes']];
- const pc=p.achievements.length+p.follows.length+p.revenue.length+(pdro||[]).length;
+ const [d,p,inbox,cd,countries,pdro,pret]=await Promise.all([rpc('admin_dashboard'),rpc('admin_pending'),rpc('admin_inbox'),calcDefaults(),loadCountries(),rpc('admin_pending_dropi').catch(()=>[]),rpc('admin_pending_challenges').catch(()=>[])]);const tab=local.get('atab','resumen');
+ const T=[['resumen','📊 Resumen'],['aprobar','✅ Por aprobar'],['mensajes','💬 Mensajes'],['contenido','➕ Publicar'],['miembros','👥 Miembros'],['ajustes','⚙️ Ajustes']];
+ const pc=p.achievements.length+p.follows.length+p.revenue.length+(pdro||[]).length+(pret||[]).length;
  let body='';
  if(tab==='resumen'){const mx=Math.max(1,...d.sessions.map(s=>s.attendees));body=`<div class="kpis"><div class="kpi"><span class="eyebrow">Correos autorizados</span><b>${d.allowed}</b></div><div class="kpi"><span class="eyebrow">Miembros que ya entraron</span><b>${d.members}</b></div><div class="kpi"><span class="eyebrow">Activos 7 días</span><b style="color:var(--teal)">${d.active7}</b></div><div class="kpi"><span class="eyebrow">Inactivos +14 días</span><b style="color:var(--coral)">${d.inactive14}</b></div></div>
   <div class="leader"><div class="section-title"><h3>Asistencia a las clases en vivo</h3></div>${d.sessions.length?`<div class="bars">${d.sessions.slice().reverse().map(s=>`<div><span class="num">${s.attendees}</span><i style="height:${s.attendees/mx*100}%"></i>${new Date(s.starts_at).toLocaleDateString('es',{day:'numeric',month:'short'})}</div>`).join('')}</div>`:'<p class="meta">Aún no hay clases pasadas.</p>'}</div>
   <div class="leader"><div class="section-title"><h3>Inactivos hace más de 14 días</h3></div>${d.inactive.length?`<div class="rank-table">${d.inactive.map(r=>`<div class="rrow" style="grid-template-columns:1fr auto"><div style="min-width:0"><b>${esc(r.name||r.email)}</b><div class="meta">${esc(r.email)} ${esc(r.country||'')}</div></div><span class="meta">${new Date(r.last_seen).toLocaleDateString('es')}</span></div>`).join('')}</div>`:'<p class="meta">Nadie está inactivo. 🎉</p>'}</div>`}
  if(tab==='aprobar'){const row=(t,s,kind,id)=>`<div class="rrow" style="grid-template-columns:1fr auto auto"><div style="min-width:0"><b>${esc(t)}</b><div class="meta">${s}</div></div><button class="btn teal" style="padding:6px 12px" data-act="review" data-kind="${kind}" data-id="${id}" data-ok="1">Aprobar</button><button class="btn ghost" style="padding:6px 12px" data-act="review" data-kind="${kind}" data-id="${id}" data-ok="0">Rechazar</button></div>`;
-  body=`<div class="leader"><div class="section-title"><h3>Logros</h3><span class="meta">+150 pts al aprobar</span></div><div class="rank-table">${p.achievements.map(a=>row(a.name||a.email,esc(a.type+': '+a.body),'achievement',a.id)).join('')||'<p class="meta" style="padding:10px">Nada pendiente.</p>'}</div></div>
-  <div class="leader"><div class="section-title"><h3>Cuentas de Dropi por país</h3><span class="meta">Busca el correo en Dropi de ese país · +20 pts al aprobar</span></div><div class="rank-table">${(pdro||[]).map(x=>row(x.name||x.member_email,flagImg(x.country)+esc(x.country+' · correo en Dropi: '+x.email),'dropi',x.id)).join('')||'<p class="meta" style="padding:10px">Nada pendiente.</p>'}</div></div>
+  body=`<div class="leader"><div class="section-title"><h3>Retos prácticos</h3><span class="meta">Revisa que lo enviado cumpla el reto</span></div><div class="rank-table">${(pret||[]).map(x=>row(x.name||x.email,esc(x.title+' · +'+x.xp+' pts')+'<br>'+esc(x.body||'')+(safeUrl(x.proof_url)?` · <a href="${esc(x.proof_url)}" target="_blank" rel="noopener">ver captura</a>`:''),'challenge',x.id)).join('')||'<p class="meta" style="padding:10px">Nada pendiente.</p>'}</div></div>
+  <div class="leader"><div class="section-title"><h3>Logros</h3><span class="meta">Primera venta con captura +300 · otros +100</span></div><div class="rank-table">${p.achievements.map(a=>row(a.name||a.email,esc(a.type+': '+a.body)+(safeUrl(a.proof_url)?` · <a href="${esc(a.proof_url)}" target="_blank" rel="noopener">ver captura</a>`:''),'achievement',a.id)).join('')||'<p class="meta" style="padding:10px">Nada pendiente.</p>'}</div></div>
+  <div class="leader"><div class="section-title"><h3>Cuentas de Dropi por país</h3><span class="meta">Busca el correo en Dropi de ese país</span></div><div class="rank-table">${(pdro||[]).map(x=>row(x.name||x.member_email,flagImg(x.country)+esc(x.country+' · correo en Dropi: '+x.email),'dropi',x.id)).join('')||'<p class="meta" style="padding:10px">Nada pendiente.</p>'}</div></div>
   <div class="leader"><div class="section-title"><h3>Seguidores en redes</h3><span class="meta">Revisa que el usuario siga la cuenta</span></div><div class="rank-table">${p.follows.map(f=>row(f.name||f.email,esc(f.network+' · usuario: '+f.username),'follow',f.id)).join('')||'<p class="meta" style="padding:10px">Nada pendiente.</p>'}</div></div>
   <div class="leader"><div class="section-title"><h3>Facturación reportada</h3><span class="meta">Al aprobar se actualizan sus reconocimientos</span></div><div class="rank-table">${p.revenue.map(r=>row(r.name||r.email,usd(r.amount)+(safeUrl(r.proof_url)?` · <a href="${esc(r.proof_url)}" target="_blank" rel="noopener">ver captura</a>`:''),'revenue',r.id)).join('')||'<p class="meta" style="padding:10px">Nada pendiente.</p>'}</div></div>`}
  if(tab==='mensajes'){body=`<div class="leader"><div class="section-title"><h3>Bandeja compartida</h3><span class="meta">Todos los admins la ven</span></div><div class="rank-table">${inbox.sort((a,b)=>new Date(b.last_at)-new Date(a.last_at)).map(m=>`<div class="rrow" style="grid-template-columns:1fr auto;cursor:pointer" data-act="openConv" data-id="${m.member_id}" data-name="${esc(m.name||m.email)}"><div style="min-width:0"><b>${esc(m.name||m.email)}</b><div class="meta" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.last_body)}</div></div><span class="pill ${m.last_from_member?'hot':'teal'}">${m.last_from_member?'Por responder':'Respondido'}</span></div>`).join('')||'<p class="meta" style="padding:10px">Aún no hay mensajes.</p>'}</div></div><div id="convBox"></div>`}
- if(tab==='contenido'){var mods=await q(sb.from('route_modules').select('*').order('position')),CLO=await classOpts();const sessions=await q(sb.from('live_sessions').select('*').gte('starts_at',new Date(Date.now()-3*3600e3).toISOString()).order('starts_at').limit(8));
-  body=`<div class="leader"><div class="section-title"><h3>📅 Clases en vivo (martes y jueves)</h3><span class="meta">Pon el link de Meet o Zoom de cada clase</span></div><div class="list">${sessions.map(s=>`<div class="social"><div class="info"><b>${esc(s.title)}</b><div class="meta">${new Date(s.starts_at).toLocaleString('es',{weekday:'long',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:TZ})}</div></div><input id="meet_${s.id}" value="${esc(s.meet_url||'')}" placeholder="https://meet.google.com/..." style="background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;flex:1;min-width:200px"><button class="btn" data-act="saveMeet" data-id="${s.id}">Guardar</button></div>`).join('')}</div>
+ if(tab==='contenido'){var mods=await q(sb.from('route_modules').select('*').order('position')),CLO=await classOpts(),CODES=await rpc('admin_live_codes').catch(()=>({}));const sessions=await q(sb.from('live_sessions').select(LIVE).gte('starts_at',new Date(Date.now()-3*3600e3).toISOString()).order('starts_at').limit(8));
+  body=`<div class="leader"><div class="section-title"><h3>📅 Clases en vivo (martes y jueves)</h3><span class="meta">Pon el link de Meet o Zoom y un código corto. Dices el código en voz alta durante la clase; así se confirma la asistencia.</span></div><div class="list">${sessions.map(s=>`<div class="social"><div class="info"><b>${esc(s.title)}</b><div class="meta">${new Date(s.starts_at).toLocaleString('es',{weekday:'long',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:TZ})}</div></div><input id="meet_${s.id}" value="${esc(s.meet_url||'')}" placeholder="https://meet.google.com/..." style="background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;flex:1;min-width:200px"><input id="code_${s.id}" value="${esc((CODES||{})[s.id]||'')}" placeholder="Código" title="Código que dices en la clase para confirmar asistencia" maxlength="12" style="background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:110px;text-transform:uppercase"><button class="btn" data-act="saveMeet" data-id="${s.id}">Guardar</button></div>`).join('')}</div>
    <div class="form-grid">${field('lsT','Nueva clase en vivo','placeholder="Título"')}${field('lsD','Fecha y hora (Colombia)','type="datetime-local"')}${field('lsU','Link','placeholder="https://"')}</div><div><button class="btn ghost" data-act="addLive">Programar clase</button></div></div>
   <div class="leader"><div class="section-title"><h3>🎬 Publicar clase grabada</h3><span class="meta">Se reproduce dentro de la herramienta, sin descargar nada</span></div>
    <div class="drop" id="ytDrop"><div class="em">▶️</div><b>Arrastra aquí el video de YouTube o pega el link</b><small>En YouTube toca Compartir → Copiar y pégalo aquí. También puedes arrastrar la miniatura del video desde otra pestaña. Súbelo a YouTube como <b>No listado</b> para que solo lo vean los miembros.</small><input id="clV" placeholder="https://youtu.be/..." aria-label="Link del video"></div>
@@ -2211,6 +1538,7 @@ R.admin=async()=>{if(!STAFF()){location.hash='inicio';return}
    <div><button class="btn" data-act="addClass">Publicar clase</button></div>
    <details class="calcdet" style="border-top:1px solid var(--line);padding-top:12px"><summary>¿Tienes varios videos? Súbelos todos de una vez</summary><div class="form-grid"><div class="field" style="grid-column:1/-1"><label for="clM">Pega los links de YouTube, uno por línea</label><textarea id="clM" rows="5" placeholder="https://youtu.be/...&#10;https://youtu.be/..."></textarea></div>${field('clMC','Categoría para todos','placeholder="Publicidad" list="catList"')}</div><p class="meta" style="margin:0">El título se toma de YouTube y la portada es la miniatura del video. Después puedes cambiar cualquier cosa en “Editar”.</p><div><button class="btn ghost" data-act="addMany">Publicar todos</button></div></details></div>
   <div class="leader"><div class="section-title"><h3>📦 Producto de la semana</h3></div><div class="form-grid">${field('pN','Producto')}<div class="field"><label for="pP">País</label><select id="pP">${countries.map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></div>${field('pV','Precio de venta','type="number" step="any"')}${field('pC','Costo proveedor','type="number" step="any"')}${field('pK','Categoría')}${field('pW','Semana','placeholder="Semana 49"')}${field('pL','Link en Dropi','placeholder="https://"')}${field('pR','Link de creativos','placeholder="https://"')}${imgPicker('pI','','Foto del producto','Cuadrada o 4:3, JPG o PNG.')}${field('pY','Por qué es ganador','',true)}</div><div><button class="btn" data-act="addProd">Publicar producto</button></div></div>
+  <div class="leader"><div class="section-title"><h3>📚 Recurso de la Biblioteca</h3><span class="meta">Plantillas, guías, documentos o links (pueden estar en Drive)</span></div><div class="form-grid">${field('rsTt','Título')}<div class="field"><label for="rsK">Tipo</label><select id="rsK">${RKINDS.map(k=>`<option>${k}</option>`).join('')}</select></div><div class="field"><label for="rsCt">Categoría</label><select id="rsCt">${RCATS.map(k=>`<option>${k}</option>`).join('')}</select></div><div class="field"><label for="rsPa">País</label><select id="rsPa"><option value="">Todos los países</option>${countries.map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></div>${field('rsUr','Link','placeholder="https://"',true)}${field('rsDs','Para qué sirve','',true)}</div><div><button class="btn" data-act="addRes">Publicar recurso</button></div></div>
   <div class="leader"><div class="section-title"><h3>🔔 Evento</h3><span class="meta">Le aparece a todos como notificación al entrar</span></div><div class="form-grid">${field('evT','Evento','placeholder="Encuentro presencial en Cali"')}<div class="field"><label for="evK">Tipo</label><select id="evK"><option>Presencial</option><option>Reto</option><option>Virtual</option><option>Anuncio</option></select></div>${field('evL','Lugar')}${field('evF','Fecha','type="date"')}${field('evD','Descripción','',true)}</div><div><button class="btn" data-act="addEvent">Publicar evento</button></div></div>
   <div class="leader"><div class="section-title"><h3>🏭 Bodega aliada</h3></div><div class="form-grid">${field('bN','Nombre')}<div class="field"><label for="bP">País</label><select id="bP">${countries.map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></div>${field('bC','Ciudad')}${field('bW','WhatsApp','placeholder="+57 ..."')}${field('bM','Correo')}${imgPicker('bL','','Logo de la bodega','Cuadrado, 512 × 512 px, PNG o JPG.')}<div class="field" style="grid-column:1/-1"><label for="bB">Beneficios (uno por línea)</label><textarea id="bB" rows="3" placeholder="Primer mes de almacenamiento gratis&#10;Despacho el mismo día"></textarea></div><div class="field" style="grid-column:1/-1"><label for="bH">Cómo pedir el beneficio (opcional, un paso por línea)</label><textarea id="bH" rows="2" placeholder="Si lo dejas vacío, mostramos 3 pasos generales"></textarea></div></div><div><button class="btn" data-act="addWh">Agregar bodega</button></div></div>
   <div class="leader"><div class="section-title"><h3>🧰 Herramienta</h3></div><div class="form-grid">${field('tN','Nombre')}<div class="field"><label for="tC">Categoría</label><select id="tC"><option>Bots</option><option>IA</option><option>Productos</option><option>Tienda</option></select></div>${field('tK','Código de descuento')}${field('tL','Link','placeholder="https://"')}${field('tW','Página web (opcional)','placeholder="https://"')}${field('tD','Para qué sirve','',true)}${imgPicker('tI','','Logo de la herramienta','Cuadrado, 512 × 512 px. Si no subes logo, usamos el ícono de su página web.')}</div><div><button class="btn" data-act="addTool">Agregar herramienta</button></div></div>
@@ -2222,14 +1550,30 @@ R.admin=async()=>{if(!STAFF()){location.hash='inicio';return}
    <div class="form-grid">${field('rmT','Nuevo módulo')}<div class="field"><label for="rmL">Nivel</label><select id="rmL"><option value="1">1 · Arranque</option><option value="2">2 · Primera venta</option><option value="3">3 · Escalar</option></select></div>${field('rmD','Descripción corta','',true)}</div><div><button class="btn ghost" data-act="addMod">Agregar módulo</button></div>
    <div class="form-grid" style="border-top:1px solid var(--line);padding-top:12px"><div class="field"><label for="rsM">Módulo</label><select id="rsM">${mods.map(m=>`<option value="${m.id}">${lvOf(m)} · ${esc(m.title)}</option>`).join('')}</select></div>${field('rsT','Título del paso')}<div class="field"><label for="rsC">Video de la clase (opcional)</label><select id="rsC">${CLO}</select></div>${field('rsD','Qué debe hacer el miembro','',true)}${field('rsB','Texto del botón (si no hay video)','placeholder="Ver herramientas"')}${field('rsU','A dónde lleva el botón','placeholder="#herramientas o https://..."')}</div><div><button class="btn ghost" data-act="addStep">Agregar paso</button></div></div>
   <div class="leader"><div class="section-title"><h3>🗂️ Editar o borrar contenido</h3><span class="meta">Cambia logos, portadas, links y textos</span></div><div id="manage" class="list"><button class="btn ghost" data-act="loadManage">Ver contenido publicado</button></div></div>`}
- if(tab==='miembros')body=`<div class="leader"><div class="section-title"><h3>Autorizar correos</h3><span class="meta">${d.allowed} autorizados</span></div><p class="meta" style="margin:0">Pega los correos (uno por línea o separados por coma) o sube un archivo CSV. Solo esos correos podrán entrar.</p><div class="field"><label for="bulk">Correos</label><textarea id="bulk" rows="6" placeholder="ana@gmail.com&#10;pedro@hotmail.com"></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" data-act="bulk">Autorizar correos</button><label class="btn ghost" for="csv" style="cursor:pointer">Subir CSV</label><input id="csv" type="file" accept=".csv,.txt" hidden></div></div>
- <div class="leader"><div class="section-title"><h3>Registro de miembros</h3></div><p class="meta" style="margin:0">Descarga nombre, correo, país y WhatsApp de todos los que ya entraron. Se abre en Excel o Google Sheets.</p><div><button class="btn ghost" data-act="csvMembers">Descargar registro (CSV)</button></div></div>
+ if(tab==='miembros'){var MEM=await rpc('admin_members').catch(()=>[]),MLOG=await rpc('admin_member_log').catch(()=>[]);window.__MEM=MEM;}
+ if(tab==='miembros')body=`<div class="kpis"><div class="kpi"><span class="eyebrow">Autorizados</span><b>${MEM.length}</b></div><div class="kpi"><span class="eyebrow">Ya entraron</span><b>${MEM.filter(m=>m.joined_at).length}</b></div><div class="kpi"><span class="eyebrow">Activos 7 días</span><b style="color:var(--teal)">${MEM.filter(m=>m.last_seen&&Date.now()-new Date(m.last_seen)<7*864e5).length}</b></div><div class="kpi"><span class="eyebrow">Nunca entraron</span><b style="color:var(--coral)">${MEM.filter(m=>!m.joined_at&&m.status==='active').length}</b></div></div>
+ <div class="leader"><div class="section-title"><h3>Miembros</h3><span class="meta">Suspender o revocar quita el acceso, pero guarda su progreso</span></div>
+  <div class="filterbar"><input id="mS" type="search" placeholder="Buscar por nombre o correo…" aria-label="Buscar miembro"><div class="chips" id="mF">${[['all','Todos'],['active','Con acceso'],['never','Nunca entraron'],['inactive','Inactivos +14 días'],['suspended','Suspendidos'],['revoked','Revocados']].map(([k,l],i)=>`<button type="button" class="${i===0?'on':''}" data-mf="${k}">${l}</button>`).join('')}</div></div>
+  <div id="mList" class="rank-table"></div>
+  ${OWNER()?`<div class="msel"><span class="meta" id="mSel">0 seleccionados</span><input id="mNote" placeholder="Motivo (opcional)" maxlength="200"><button class="btn ghost sm" data-act="mstatus" data-id="suspended">Suspender</button><button class="btn ghost sm" data-act="mstatus" data-id="revoked">Revocar</button><button class="btn sm" data-act="mstatus" data-id="active">Reactivar</button></div>`:''}
+  <details class="calcdet"><summary>Historial de cambios de acceso</summary><div class="rank-table">${MLOG.map(l=>`<div class="rrow" style="grid-template-columns:1fr auto"><div style="min-width:0"><b>${esc(l.email)}</b><div class="meta">${esc({added:'Autorizado',active:'Reactivado',suspended:'Suspendido',revoked:'Revocado'}[l.action]||l.action)}${l.note?' · '+esc(l.note):''} · por ${esc(l.by_email||'equipo')}</div></div><span class="meta">${new Date(l.created_at).toLocaleString('es',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</span></div>`).join('')||'<p class="meta" style="padding:10px">Aún no hay cambios.</p>'}</div></details></div>
+ <div class="leader"><div class="section-title"><h3>Autorizar correos</h3><span class="meta">${MEM.length} autorizados</span></div><p class="meta" style="margin:0">Pega los correos (uno por línea o separados por coma) o sube un archivo CSV. Solo esos correos podrán entrar.</p><div class="field"><label for="bulk">Correos</label><textarea id="bulk" rows="6" placeholder="ana@gmail.com&#10;pedro@hotmail.com"></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="meta" id="bulkPrev"></span><button class="btn" data-act="bulk">Autorizar correos</button><label class="btn ghost" for="csv" style="cursor:pointer">Subir CSV</label><input id="csv" type="file" accept=".csv,.txt" hidden></div></div>
+ <div class="leader"><div class="section-title"><h3>Registro de miembros</h3></div><p class="meta" style="margin:0">Descarga correo, estado, nombre, país, WhatsApp, último ingreso y puntos de todos los autorizados. Se abre en Excel o Google Sheets.</p><div><button class="btn ghost" data-act="csvMembers">Descargar registro (CSV)</button></div></div>
  <div class="leader"><div class="section-title"><h3>Facturación de miembros</h3><span class="meta">La carga el equipo</span></div><p class="meta" style="margin:0">Escribe un miembro por línea: correo y facturación total en dólares, separados por coma. Ejemplo: ana@gmail.com, 52000. Reemplaza el valor que tenía.</p><div class="field"><label for="revBulk">Correo, facturación</label><textarea id="revBulk" rows="5" placeholder="ana@gmail.com, 52000&#10;pedro@hotmail.com, 120000"></textarea></div><div><button class="btn" data-act="setRevenue">Actualizar facturación</button></div></div>
- ${OWNER()?`<div class="leader danger"><div class="section-title"><h3>Quitar miembros</h3><span class="meta">Para quien se sale de la comunidad</span></div><p class="meta" style="margin:0">Pierden el acceso a la herramienta y se borra todo su progreso: puntos, ruta, clases vistas y mensajes. No se puede deshacer. Un correo por línea.</p><div class="field"><label for="rmBulk">Correos a quitar</label><textarea id="rmBulk" rows="4" placeholder="correo@gmail.com"></textarea></div><div><button class="btn ghost" data-act="removeMembers">Quitar acceso y borrar progreso</button></div></div>`:''}`;
- if(tab==='ajustes')body=`<div class="leader"><div class="section-title"><h3>Ajustes generales</h3></div><div class="form-grid">${field('sV','Video 1 · Bienvenida y motivación (YouTube no listado)',`value="${esc(SET.welcome_video_url||'')}"`,true)}${field('sT','Video 2 · Tutorial de cómo usar la herramienta (YouTube no listado)',`value="${esc(SET.tutorial_video_url||'')}"`,true)}${field('sW','Grupo de WhatsApp',`value="${esc(SET.whatsapp_url||'')}"`,true)}${field('sC','Cambio a la comunidad',`value="${esc(SET.cambio_url||'')}"`,true)}${field('sD','Carpeta de material (Drive)',`value="${esc(SET.drive_url||'')}"`,true)}</div><div><button class="btn" data-act="saveSettings">Guardar ajustes</button></div></div>
+ ${OWNER()?`<div class="leader danger"><div class="section-title"><h3>Borrar definitivamente</h3><span class="meta">Solo si de verdad hay que eliminar la cuenta</span></div><p class="meta" style="margin:0">Para quien sale de la comunidad usa Revocar (arriba): quita el acceso y guarda su progreso. Esto, en cambio, borra la cuenta y todo su progreso: puntos, ruta, clases vistas y mensajes. No se puede deshacer. Un correo por línea.</p><div class="field"><label for="rmBulk">Correos a quitar</label><textarea id="rmBulk" rows="4" placeholder="correo@gmail.com"></textarea></div><div><button class="btn ghost" data-act="removeMembers">Borrar cuenta y progreso</button></div></div>`:''}`;
+ if(tab==='ajustes')body=`<div class="leader"><div class="section-title"><h3>Ajustes generales</h3></div><div class="form-grid">${field('sV','Video 1 · Bienvenida y motivación (YouTube no listado)',`value="${esc(SET.welcome_video_url||'')}"`,true)}${field('sT','Video 2 · Tutorial de cómo usar la herramienta (YouTube no listado)',`value="${esc(SET.tutorial_video_url||'')}"`,true)}${field('sW','Grupo de WhatsApp',`value="${esc(SET.whatsapp_url||'')}"`,true)}${field('sC','Cambio a la comunidad',`value="${esc(SET.cambio_url||'')}"`,true)}${field('sD','Carpeta de material (Drive)',`value="${esc(SET.drive_url||'')}"`,true)}${field('sPw','Premio del ranking semanal (se muestra a todos)',`value="${esc(SET.prize_week||'')}" placeholder="Ej: Cupo en la clínica de anuncios"`,true)}${field('sPm','Premio del ranking mensual',`value="${esc(SET.prize_month||'')}" placeholder="Ej: Mentoría 1:1 de 30 minutos"`,true)}</div><div><button class="btn" data-act="saveSettings">Guardar ajustes</button></div></div>
   <div class="leader"><div class="section-title"><h3>Valores de las calculadoras</h3><span class="meta">Fletes, efectividad y comisión reales por país</span></div>${cd.map(c=>`<div class="form-grid" style="border-top:1px solid var(--line);padding-top:10px"><div class="field"><label>${esc(c.flag+' '+c.country)}</label><span class="pill">${esc(c.currency)}</span></div>${CF.map(([k,l])=>`<div class="field"><label for="cd_${esc(c.country)}_${k}">${l}</label><input id="cd_${esc(c.country)}_${k}" type="number" step="any" value="${c[k]??0}"></div>`).join('')}<div class="field"><label>&nbsp;</label><button class="btn ghost" data-act="saveCalc" data-id="${esc(c.country)}">Guardar ${esc(c.country)}</button></div></div>`).join('')}</div>`;
- $('#view').innerHTML=await top('Panel de admins','Todo lo que el equipo maneja, en un solo lugar')+`<div class="chips">${T.map(([k,l])=>`<button class="${k===tab?'on':''}" data-act="atab" data-id="${k}">${l}${k==='aprobar'&&pc?` (${pc})`:''}</button>`).join('')}</div>${body}`;
+ $('#view').innerHTML=await top('Panel del equipo','Todo lo que el equipo maneja, en un solo lugar')+`<div class="chips">${T.map(([k,l])=>`<button class="${k===tab?'on':''}" data-act="atab" data-id="${k}">${l}${k==='aprobar'&&pc?` (${pc})`:''}</button>`).join('')}</div>${body}`;
+ if(tab==='miembros')bindMembers(MEM);
  bindClassForm();bindImport();bindPicker('bL');bindPicker('tI');bindPicker('pI');const csv=$('#csv');if(csv)csv.onchange=()=>{const f=csv.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#bulk').value=r.result};r.readAsText(f)}};
+const ST_L={active:'Con acceso',suspended:'Suspendido',revoked:'Revocado'};
+function bindMembers(MEM){let f='all';const sel=new Set();const box=$('#mList'),sI=$('#mS');
+ const draw=()=>{const t=norm(sI.value.trim()),now=Date.now();const L=MEM.filter(m=>(!t||norm((m.name||'')+' '+m.email).includes(t))&&(f==='all'||(f==='active'&&m.status==='active')||(f==='never'&&!m.joined_at&&m.status==='active')||(f==='inactive'&&m.joined_at&&m.status==='active'&&(!m.last_seen||now-new Date(m.last_seen)>14*864e5))||m.status===f));
+  box.innerHTML=L.slice(0,300).map(m=>`<label class="rrow mrow"><input type="checkbox" data-em="${esc(m.email)}" ${sel.has(m.email)?'checked':''} ${m.is_admin||m.is_support||!OWNER()?'disabled':''}><div style="min-width:0"><b>${esc(m.name||m.email)}</b><div class="meta">${esc(m.email)}${m.country?' · '+esc(m.country):''}${m.is_admin?' · Admin':m.is_support?' · Soporte':''}</div></div><span class="pill ${m.status==='active'?'':'hot'}">${ST_L[m.status]||m.status}</span><span class="meta">${m.joined_at?(m.last_seen?'Entró '+new Date(m.last_seen).toLocaleDateString('es',{day:'numeric',month:'short'}):'Entró'):'Nunca entró'}</span><span class="num meta">${Number(m.points||0).toLocaleString('es')} pts</span></label>`).join('')+(L.length>300?`<p class="meta" style="padding:10px">Mostrando 300 de ${L.length}. Usa el buscador.</p>`:'')||'<p class="meta" style="padding:10px">Nadie con ese filtro.</p>';
+  box.querySelectorAll('[data-em]').forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.em):sel.delete(c.dataset.em);const s2=$('#mSel');if(s2)s2.textContent=sel.size+' seleccionados'})};
+ sI.oninput=draw;document.querySelectorAll('#mF [data-mf]').forEach(b=>b.onclick=()=>{f=b.dataset.mf;document.querySelectorAll('#mF button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ window.__MSEL=sel;draw();
+ const bk=$('#bulk'),pv=$('#bulkPrev');if(bk&&pv)bk.oninput=()=>{const em=[...new Set((bk.value.toLowerCase().match(/[^\s,;"']+@[^\s,;"']+\.[^\s,;"']+/g)||[]))],have=new Set(MEM.map(m=>m.email));const nw=em.filter(e=>!have.has(e)).length;pv.textContent=em.length?`${nw} nuevos · ${em.length-nw} ya estaban`:''}}
 async function openConv(member,name){const msgs=await rpc('message_authors',{p_member:member});$('#convBox').innerHTML=chatBox(msgs,name,'Conversación con el miembro',false);bindChat(member);$('#convBox').scrollIntoView({behavior:'smooth'})}
 
 /* ---------- país (todos los del mundo) + WhatsApp ---------- */
@@ -2240,25 +1584,39 @@ function askWhatsapp(){modal(`<div class="box" role="dialog" aria-label="Complet
  $('#awSave').onclick=async()=>{const r=readCountry('aw');if(!r)return;try{await q(sb.from('profiles').update(r).eq('id',ME.id));Object.assign(ME,r);closeModal();toast('Datos guardados ✓');route()}catch(e){toast(errMsg(e))}}}
 
 /* ---------- onboarding, asistencia, eventos, video ---------- */
+const DQ=[['sells','¿Ya has vendido por internet?',['Todavía no','Sí, ya vendí']],
+ ['orders','¿Cuántos pedidos despachas al mes?',['Ninguno','1 a 50','51 a 300','Más de 300']],
+ ['blocker','¿Qué te frena hoy?',['Elegir producto','Armar la tienda','Los anuncios','Las devoluciones','Mis números']],
+ ['hours','¿Cuánto tiempo le dedicas a la semana?',['Menos de 5 horas','5 a 15 horas','Más de 15 horas']]];
+const stageOf=d=>d.orders==='51 a 300'||d.orders==='Más de 300'?3:(d.sells==='Sí, ya vendí'&&d.orders==='1 a 50')?2:1;
+const STAGE_TXT={1:'Nivel 1 · Arranque: vamos paso a paso hasta tu primera venta.',2:'Nivel 2 · Primera venta: ya vendes, ahora a vender más seguido.',3:'Nivel 3 · Escalar: vendes constante, ahora a crecer con buenos números.'};
+function diagHtml(d){return DQ.map(([k,qq,ops])=>`<div class="dq"><b>${qq}</b><div class="choice row2">${ops.map(o=>`<button type="button" class="${d[k]===o?'on':''}" data-dg="${k}" data-dv="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`).join('')}
+function bindDiag(d,rer){document.querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>{d[b.dataset.dg]=b.dataset.dv;if(b.dataset.dg==='sells'&&b.dataset.dv==='Todavía no')d.orders='Ninguno';rer()})}
+const diagOk=d=>DQ.every(([k])=>d[k]);
+function openDiag(){const d={sells:ME.sells,orders:ME.orders,blocker:ME.blocker,hours:ME.hours};const draw=()=>{modal(`<div class="box" role="dialog" aria-label="Diagnóstico"><div class="body" style="display:grid;gap:16px;padding:24px"><div><div class="eyebrow">1 minuto</div><h3 style="margin:4px 0 0;font-size:22px">Tu diagnóstico</h3><p class="meta" style="margin:6px 0 0">Con esto te mostramos por dónde empezar. Si ya sabes algo, no te hacemos repetirlo.</p></div>${diagHtml(d)}<div class="row"><button class="btn" id="dgSave">Guardar</button><button class="btn ghost" data-act="close">Ahora no</button></div></div></div>`);bindDiag(d,draw);
+ $('#dgSave').onclick=async()=>{if(!diagOk(d)){toast('Responde las 4 preguntas');return}const row={...d,stage:stageOf(d)};try{await q(sb.from('profiles').update(row).eq('id',ME.id));Object.assign(ME,row);closeModal();toast(STAGE_TXT[row.stage]);route()}catch(e){toast(errMsg(e))}}};draw()}
+
 async function onboarding(step,data){data=data||{};
- const dots=`<div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
+ const dots=`<div class="steps">${[0,1,2,3,4].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
  const body=[
  `<img src="${LOGO}" alt="" width="72" height="72" style="border-radius:16px"><h3 style="font-size:26px">Bienvenido a Leyendas Ecom</h3>${videoCard()}<p style="margin:0;color:var(--muted)">Mira el mensaje de Sergio: la historia de la comunidad, su misión y lo que viene. Aquí tienes todo en un solo lugar: ruta paso a paso, clases en vivo martes y jueves, retos, ranking, beneficios y el equipo para tus dudas.</p><div><button class="btn" data-ob="1">Empezar</button></div>`,
- `<h3 style="font-size:22px">Arma tu perfil</h3><div class="pfhead"><label class="pfphoto" for="obF"><span id="obPv">${data.photoUrl?`<span class="avatar xl"><img src="${data.photoUrl}" alt=""></span>`:av(data.name||ME.name||'L',ME.avatar_url,'xl')}</span><span class="pfcam">Subir foto</span></label><input type="file" id="obF" accept="image/*" hidden><div class="meta">Sube una foto tuya (opcional). Así la comunidad te reconoce en el ranking y en los logros.</div></div><div class="field"><label for="obN">Nombre de tu perfil</label><input id="obN" value="${esc(data.name||ME.name||'')}" maxlength="40"></div><h3 style="font-size:20px">¿Cuál es tu meta ahora?</h3><div class="choice">${['Hacer mi primera venta','Escalar mi tienda','Aprender desde cero'].map(o=>`<button type="button" class="${data.goal===o?'on':''}" data-goal="${o}">${o}</button>`).join('')}</div><div><button class="btn" data-ob="2">Siguiente</button></div>`,
+ `<h3 style="font-size:22px">Arma tu perfil</h3><div class="pfhead"><label class="pfphoto" for="obF"><span id="obPv">${data.photoUrl?`<span class="avatar xl"><img src="${data.photoUrl}" alt=""></span>`:av(data.name||ME.name||'L',ME.avatar_url,'xl')}</span><span class="pfcam">Subir foto</span></label><input type="file" id="obF" accept="image/*" hidden><div class="meta">Sube una foto tuya (opcional). Así la comunidad te reconoce en el ranking y en los logros.</div></div><div class="field"><label for="obN">Nombre de tu perfil</label><input id="obN" value="${esc(data.name||ME.name||'')}" maxlength="40"></div><div><button class="btn" data-ob="2">Siguiente</button></div>`,
  `<h3 style="font-size:24px">¿De qué país eres?</h3>${countryFields('ob',data.country||ME.country,data.whatsapp||ME.whatsapp)}<div><button class="btn" data-ob="3">Siguiente</button></div>`,
- `<span class="pill hot">RETO INICIAL</span><h3 style="font-size:24px">Completa "Empieza aquí"</h3><p style="margin:0;color:var(--muted)">Son 5 pasos para sacarle todo el provecho a la herramienta: mira el video de bienvenida, el tutorial, arma tu perfil, mira tu primera clase y hazle tu primera pregunta al equipo. Los puntos se suman solos cuando completas cada paso.</p>${leaveNote()}<div><button class="btn" data-ob="done">Aceptar el reto</button></div>`][step];
+ `<h3 style="font-size:24px">Tu diagnóstico</h3><p class="meta" style="margin:0">4 preguntas para mostrarte por dónde empezar. Si ya vendes, no te hacemos repetir lo básico.</p>${diagHtml(data)}<div><button class="btn" data-ob="4">Siguiente</button></div>`,
+ `<span class="pill hot">${esc((STAGE_TXT[stageOf(data)]||'').split(':')[0])}</span><h3 style="font-size:24px">Listo, ya sabemos por dónde empezar</h3><p style="margin:0;color:var(--muted)">${esc(((STAGE_TXT[stageOf(data)]||'').split(': ')[1]||'').replace(/^./,c=>c.toUpperCase()))} En Mi ruta verás tu siguiente paso. Los puntos se suman solos cuando aprendes y haces cosas por tu negocio.</p>${leaveNote()}<div><button class="btn" data-ob="done">Aceptar el reto</button></div>`][step];
  modal(`<div class="box" role="dialog" aria-label="Bienvenida"><div class="body" style="padding:24px">${dots}${body}</div></div>`,false);
  if(step===2)bindCountry('ob');
+ if(step===3)bindDiag(data,()=>onboarding(3,data));
  if(step===1){const f=$('#obF');f.onchange=async()=>{const x=f.files[0];if(!x)return;try{data.photo=await squareJpeg(x,400);data.photoUrl=URL.createObjectURL(data.photo);$('#obPv').innerHTML=`<span class="avatar xl"><img src="${data.photoUrl}" alt=""></span>`}catch(e){toast('No pudimos leer esa imagen')}}}
- document.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{data.goal=b.dataset.goal;data.name=val('obN');onboarding(1,data)});
  document.querySelectorAll('[data-ob]').forEach(b=>b.onclick=async()=>{const n=b.dataset.ob;
-  if(n==='2'){data.name=val('obN');if(!data.name){toast('Escribe tu nombre');return}if(!data.goal){toast('Elige tu meta');return}}
+  if(n==='2'){data.name=val('obN');if(!data.name){toast('Escribe tu nombre');return}}
+  if(n==='4'&&!diagOk(data)){toast('Responde las 4 preguntas');return}
   if(n==='3'){const r=readCountry('ob');if(!r)return;data.country=r.country;data.whatsapp=r.whatsapp}
-  if(n==='done'){try{const row={name:data.name,goal:data.goal,country:data.country,whatsapp:data.whatsapp,onboarded:true};if(data.photo){try{row.avatar_url=await upload(data.photo,'avatars/'+ME.id)}catch(e){}}await q(sb.from('profiles').update(row).eq('id',ME.id));Object.assign(ME,row)}catch(e){toast(errMsg(e));return}closeModal();if(location.hash==='#inicio'||!location.hash)route();else location.hash='inicio';toast('¡Bienvenido a la familia!');return}
+  if(n==='done'){try{const stg=stageOf(data);const row={name:data.name,goal:['Aprender desde cero','Hacer mi primera venta','Escalar mi tienda'][stg-1],country:data.country,whatsapp:data.whatsapp,sells:data.sells,orders:data.orders,blocker:data.blocker,hours:data.hours,stage:stg,onboarded:true};if(data.photo){try{row.avatar_url=await upload(data.photo,'avatars/'+ME.id)}catch(e){}}await q(sb.from('profiles').update(row).eq('id',ME.id));Object.assign(ME,row)}catch(e){toast(errMsg(e));return}closeModal();if(location.hash==='#inicio'||!location.hash)route();else location.hash='inicio';toast('¡Bienvenido a la familia!');return}
   onboarding(+n,data)});
  const v=document.querySelector('.box [data-act="video"]');if(v)v.onclick=()=>playVideo(()=>onboarding(step,data))}
-const VIDS={welcome:{set:'welcome_video_url',seen:'welcome_video_seen',rpc:'mark_welcome_video',pts:50,tag:'BIENVENIDA',title:'Bienvenido a Leyendas Ecom',sub:'Cómo nació la comunidad, cuál es el objetivo y hacia dónde vamos juntos.'},
- tutorial:{set:'tutorial_video_url',seen:'tutorial_video_seen',rpc:'mark_tutorial_video',pts:30,tag:'TUTORIAL',title:'Cómo usar la herramienta',sub:'Un recorrido corto: dónde está cada cosa y cómo ganar puntos.'}};
+const VIDS={welcome:{set:'welcome_video_url',seen:'welcome_video_seen',rpc:'mark_welcome_video',pts:20,tag:'BIENVENIDA',title:'Bienvenido a Leyendas Ecom',sub:'Cómo nació la comunidad, cuál es el objetivo y hacia dónde vamos juntos.'},
+ tutorial:{set:'tutorial_video_url',seen:'tutorial_video_seen',rpc:'mark_tutorial_video',pts:20,tag:'TUTORIAL',title:'Cómo usar la herramienta',sub:'Un recorrido corto: dónde está cada cosa y cómo ganar puntos.'}};
 function startVideos(nx){const list=['welcome','tutorial'].filter(k=>{const v=VIDS[k];return safeUrl(SET[v.set])&&!ME[v.seen]&&!(nx&&nx.auto===(k==='welcome'?'video':'tutorial'))});
  if(!list.length)return '';
  return `<div class="section-title"><h3>Empieza por aquí</h3></div><div class="vids">${list.map(k=>{const v=VIDS[k],id=ytId(SET[v.set]);return `<button class="vidcard" data-act="${k==='welcome'?'video':'tutorial'}"><span class="vthumb"${id?` style="background-image:url(https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg)"`:''}><span class="wplay"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l14 8-14 8z"/></svg></span></span><span class="vtxt"><span class="eyebrow">${v.tag}</span><b>${v.title}</b><small>${v.sub} · +${v.pts} pts</small></span></button>`}).join('')}</div>`}
@@ -2282,10 +1640,10 @@ function startTour(i){document.querySelectorAll('.tourbox,.tourhole').forEach(e=
 async function askAttendance(){const wd=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:TZ}).format(new Date()),dow=wd==='Tue'||wd==='Thu';
  if(!dow)return false;const k='asked_'+todayKey();if(local.get(k,false))return false;
  const start=new Date(todayKey()+'T00:00:00-05:00').toISOString(),end=new Date(todayKey()+'T23:59:59-05:00').toISOString();
- const s=(await q(sb.from('live_sessions').select('*').gte('starts_at',start).lte('starts_at',end).limit(1)))[0];if(!s||!liveOpen(s))return false;
+ const s=(await q(sb.from('live_sessions').select(LIVE).gte('starts_at',start).lte('starts_at',end).limit(1)))[0];if(!s||!liveOpen(s))return false;
  const done=(await q(sb.from('attendance').select('session_id').eq('user_id',ME.id).eq('session_id',s.id))).length;if(done)return false;
- modal(`<div class="box" role="dialog" aria-label="Asistencia"><div class="body" style="padding:24px"><span class="pill hot">● CLASE DE HOY</span><h3 style="font-size:24px">¿Entraste a la clase en vivo de hoy?</h3><p class="meta" style="margin:0">Confirmar tu asistencia suma +100 pts al ranking.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="attY">Sí, estuve en la clase</button><button class="btn ghost" id="attN">Hoy no pude</button></div></div></div>`,false);
- $('#attY').onclick=async()=>{local.set(k,true);try{await rpc('mark_attendance',{p_session:s.id});await refreshStats();toast('+100 pts · Asistencia confirmada')}catch(e){toast(errMsg(e))}closeModal();route()};
+ modal(`<div class="box" role="dialog" aria-label="Asistencia"><div class="body" style="padding:24px"><span class="pill hot">● CLASE DE HOY</span><h3 style="font-size:24px">¿Entraste a la clase en vivo de hoy?</h3><p class="meta" style="margin:0">Escribe el código que dijeron durante la clase. Confirmar tu asistencia suma +40 pts.</p><div class="field"><label for="attC">Código de la clase</label><input id="attC" autocomplete="off" maxlength="12" style="text-transform:uppercase" placeholder="Ej: LEY4"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="attY">Confirmar asistencia</button><button class="btn ghost" id="attN">Hoy no pude entrar</button></div></div></div>`,false);
+ $('#attY').onclick=async()=>{const c=val('attC');if(!c){toast('Escribe el código de la clase');return}try{const ok=await rpc('mark_attendance',{p_session:s.id,p_code:c});local.set(k,true);await afterAuto(ok?'+40 pts · Asistencia confirmada':'Asistencia confirmada');closeModal();route()}catch(e){toast(errMsg(e))}};
  $('#attN').onclick=()=>{local.set(k,true);closeModal()};return true}
 async function showEvents(all){const ev=await q(sb.from('events').select('*').order('starts_at',{ascending:true,nullsFirst:false}));const seen=new Set((await q(sb.from('event_seen').select('event_id').eq('user_id',ME.id))).map(x=>x.event_id));
  const list=all?ev:ev.filter(e=>!seen.has(e.id));if(!list.length){if(all)toast('No hay eventos por ahora');return false}
@@ -2295,12 +1653,13 @@ async function showEvents(all){const ev=await q(sb.from('events').select('*').or
 /* ---------- buscador, perfil y edición ---------- */
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 let SIDX=null;
-async function searchIndex(){if(SIDX)return SIDX;const [cl,tl,wh,pr]=await Promise.all(['classes','tools','warehouses','products'].map(t=>q(sb.from(t).select('*')).catch(()=>[])));
+async function searchIndex(){if(SIDX)return SIDX;const [cl,tl,wh,pr,rs]=await Promise.all(['classes','tools','warehouses','products','resources'].map(t=>q(sb.from(t).select('*')).catch(()=>[])));
  SIDX=[...VIEWS.filter(([k])=>k!=='inicio'&&(k!=='admin'||STAFF())).map(([k,l])=>({ic:'📌',t:l,s:zoneOf(k),k:norm(l+' '+(KEYS[k]||'')),go:'#'+k})),
   ...cl.filter(c=>c.published!==false).map(c=>{CLASS_CACHE[c.id]=c;return{ic:'🎬',t:c.title,s:'Clase'+(c.category?' · '+c.category:''),k:norm(c.title+' '+c.category+' '+c.description),cls:c.id}}),
   ...tl.map(t=>({ic:'🎁',t:t.name,s:'Herramienta · '+(t.category||''),k:norm(t.name+' '+t.category+' '+t.description),go:'#herramientas',set:['tc','Todas']})),
   ...wh.map(b=>({ic:'🏭',t:b.name,s:'Bodega · '+b.country,k:norm(b.name+' '+b.country+' '+b.city),go:'#bodegas',set:['bp',b.country]})),
-  ...pr.map(p=>({ic:'📦',t:p.name,s:'Producto · '+p.country,k:norm(p.name+' '+p.category+' '+p.country),go:'#productos',set:['pp','Todos']}))];return SIDX}
+  ...pr.map(p=>({ic:'📦',t:p.name,s:'Producto · '+p.country,k:norm(p.name+' '+p.category+' '+p.country),go:'#productos',set:['pp','Todos']})),
+  ...rs.map(r=>({ic:'📚',t:r.title,s:'Biblioteca · '+r.kind+(r.category?' · '+r.category:''),k:norm(r.title+' '+r.category+' '+r.kind+' '+(r.description||'')),go:'#biblioteca',set:['rbc','Todas']}))];return SIDX}
 async function openSearch(){modal(`<div class="box" role="dialog" aria-label="Buscar"><div class="body"><div class="field"><label for="sIn">¿Qué estás buscando?</label><input id="sIn" type="search" placeholder="Ej: calculadora, Shopify, bodega, anuncios…" autocomplete="off"></div><div id="sRes" class="sres"></div><button class="btn ghost" data-act="close">Cerrar</button></div></div>`);
  const ix=await searchIndex(),inp=$('#sIn'),out=$('#sRes');inp.focus();
  const draw=()=>{const t=norm(inp.value.trim()),words=t.split(/\s+/).filter(Boolean);const r=(words.length?ix.filter(x=>words.every(w=>x.k.includes(w)||norm(x.t).includes(w))):ix.filter(x=>x.ic==='📌')).slice(0,12);
@@ -2311,7 +1670,7 @@ async function openProfile(){const lv=level(STATS.total);
  modal(`<div class="box" role="dialog" aria-label="Mi perfil"><div class="body"><div class="eyebrow">Mi perfil</div>
  <div class="pfhead"><label class="pfphoto" for="pfF" title="Cambiar foto"><span id="pfPv">${av(nick(),ME.avatar_url,'xl')}</span><span class="pfcam">Cambiar foto</span></label><input type="file" id="pfF" accept="image/*" hidden><div><b style="font-size:18px">${esc(nick())}</b><div class="meta">${esc(ME.email)}</div><div class="meta">${STATS.total} pts · ${esc(lv.name)}${STATS.week_rank?' · #'+STATS.week_rank+' esta semana':''}</div></div></div>
  <div class="form-grid">${field('pfN','Nombre de tu perfil (así te ven en el ranking)',`value="${esc(ME.name||'')}" maxlength="40"`)}${countryFields('pf',ME.country,ME.whatsapp)}
- <div class="field" style="grid-column:1/-1"><label for="pfG">Tu meta</label><select id="pfG">${['Hacer mi primera venta','Escalar mi tienda','Aprender desde cero'].map(o=>`<option ${ME.goal===o?'selected':''}>${o}</option>`).join('')}</select></div></div>
+ <div class="field" style="grid-column:1/-1"><label>Tu etapa</label><div class="row"><span class="meta">${ME.stage?esc(STAGE_TXT[ME.stage]):'Aún no haces tu diagnóstico'}</span><button type="button" class="btn ghost sm" data-act="diag">${ME.stage?'Repetir diagnóstico':'Hacer diagnóstico'}</button></div></div></div>
  ${leaveNote()}<div class="row"><button class="btn" data-act="saveProfile">Guardar</button><button class="btn ghost" data-act="close">Cancelar</button><button class="btn ghost" data-act="chpw">Cambiar contraseña</button><button class="btn ghost" data-act="theme">${document.documentElement.dataset.theme==='light'?'Tema oscuro':'Tema claro'}</button><button class="btn ghost" data-act="tour">Ver recorrido</button><button class="btn ghost" data-act="newpw">Crear o cambiar contraseña</button><button class="btn ghost" data-act="logout" style="margin-left:auto">Cerrar sesión</button></div></div></div>`);
  bindPhoto('pfF','pfPv');bindCountry('pf')}
 let PHOTO=null;
@@ -2325,6 +1684,7 @@ const EDIT={
  products:['Producto','name',[['name','Producto'],['price','Precio de venta','num'],['cost','Costo proveedor','num'],['category','Categoría'],['week_label','Semana'],['why','Por qué es ganador','area'],['dropi_url','Link en Dropi'],['creatives_url','Link de creativos'],['image_url','Foto','img']]],
  route_modules:['Módulo de la ruta','title',[['title','Título'],['description','Descripción corta','area'],['level','Nivel (1 Arranque, 2 Primera venta, 3 Escalar)','num'],['position','Orden','num']]],
  route_steps:['Paso de la ruta','title',[['title','Título del paso'],['description','Qué debe hacer el miembro','area'],['class_id','Video de la clase para este paso','class'],['action_label','Texto del botón (si no hay video)'],['action_url','A dónde lleva el botón (#herramientas, #bodegas o un link https)'],['position','Orden dentro del módulo','num']]],
+ resources:['Recurso','title',[['title','Título'],['kind','Tipo (Guía, Plantilla, Link, Documento o Video)'],['category','Categoría'],['country','País (vacío = todos)'],['url','Link'],['description','Para qué sirve','area']]],
  events:['Evento','title',[['title','Evento'],['kind','Tipo'],['place','Lugar'],['description','Descripción','area']]]};
 function imgPicker(id,cur,label,help){return `<div class="field imgpick" style="grid-column:1/-1"><label>${label}</label><div class="ipk"><div class="ipv" id="${id}_pv">${safeUrl(cur)?`<img src="${esc(cur)}" alt="">`:'<span class="meta">Sin imagen</span>'}</div><div class="ipb"><label class="btn ghost sm" for="${id}">${safeUrl(cur)?'Cambiar imagen':'Subir imagen'}</label><input type="file" id="${id}" accept="image/png,image/jpeg,image/webp" hidden>${safeUrl(cur)?`<label class="meta"><input type="checkbox" id="${id}_rm"> Quitar la imagen</label>`:''}${help?`<small class="meta">${help}</small>`:''}</div></div></div>`}
 function bindPicker(id){const f=$('#'+id);if(!f)return;f.onchange=()=>{const x=f.files[0];if(!x)return;if(x.size>5e6){toast('La imagen pesa más de 5 MB. Usa una más liviana.');f.value='';return}$('#'+id+'_pv').innerHTML=`<img src="${URL.createObjectURL(x)}" alt="">`}}
@@ -2337,6 +1697,7 @@ async function saveEdit(t,id){const F=EDIT[t][2],row={};
  for(const [k,,ty] of F){if(ty==='img'){const f=$('#ed_'+k);if(f.files[0])row[k]=await upload(f.files[0],t);else if($('#ed_'+k+'_rm')?.checked)row[k]=null;continue}
   const v=val('ed_'+k);if(ty==='class'){row[k]=+v||null;continue}if(k==='action_url'){row[k]=v||null;continue}row[k]=ty==='list'?v.split('\n').map(s=>s.trim()).filter(Boolean):ty==='num'?(+v||0):(/url|link|website/.test(k)?(safeUrl(v)||null):(v||null))}
  if(t==='classes'&&row.video_url&&!ytEmbed(row.video_url)){toast('Ese link no es de YouTube ni Vimeo');return}
+ if(t==='resources')row.updated_at=new Date().toISOString();
  await q(sb.from(t).update(row).eq('id',id));SIDX=null;CALC=null;closeModal();toast('Cambios guardados');route()}
 function bindClassForm(){const inp=$('#clV'),drop=$('#ytDrop');if(!inp)return;
  const show=async()=>{const u=inp.value.trim(),id=ytId(u),pv=$('#ytPrev');if(!u){pv.innerHTML='';drop.classList.remove('ok');return}
@@ -2384,9 +1745,10 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
    $('#rmGo').onclick=async()=>{$('#rmGo').disabled=true;try{const r=await rpc('admin_remove_members',{p_emails:list});closeModal();toast(`Quitados: ${r.removed}`+(r.skipped&&r.skipped.length?` · Admins no se pueden quitar: ${r.skipped.join(', ')}`:'')+(r.missing&&r.missing.length?` · No encontrados: ${r.missing.join(', ')}`:''));route()}catch(er){toast(errMsg(er));$('#rmGo').disabled=false}}}break;
   case 'theme':{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('le_theme',t)}catch(e){}document.querySelectorAll('[data-act=theme]').forEach(b=>{b.innerHTML=b.classList.contains('iconbtn')?themeIco():(t==='light'?'Tema oscuro':'Tema claro')});break}
   case 'chpw':askNewPassword();break;
+  case 'diag':openDiag();break;
   case 'tour':closeModal();local.set('tour1',false);if(CUR!=='inicio'){location.hash='inicio'}else{route()}break;
   case 'gomod':{const d=document.getElementById('mod'+el.dataset.id);if(d){d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})}}break;
- case 'saveProfile':busy(async()=>{const n=val('pfN');if(!n){toast('Escribe tu nombre');return}const rc=readCountry('pf');if(!rc)return;const row={name:n,...rc,goal:val('pfG')};const ph=await savePhoto();if(ph)row.avatar_url=ph;await q(sb.from('profiles').update(row).eq('id',ME.id));Object.assign(ME,row);closeModal();toast('Perfil guardado');route()});break;
+ case 'saveProfile':busy(async()=>{const n=val('pfN');if(!n){toast('Escribe tu nombre');return}const rc=readCountry('pf');if(!rc)return;const row={name:n,...rc};const ph=await savePhoto();if(ph)row.avatar_url=ph;await q(sb.from('profiles').update(row).eq('id',ME.id));Object.assign(ME,row);closeModal();toast('Perfil guardado');route()});break;
  case 'ccat':local.set('ccat',id);route();break;
  case 'edit':openEdit(el.dataset.t,+id);break;
  case 'tpl':{const c=IMP[val('imK')],csv='﻿'+[c.h,c.ex].map(r=>r.map(x=>/[",;\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='plantilla-'+(val('imK')==='tools'?'herramientas':'bodegas')+'.csv';document.body.appendChild(a);a.click();a.remove();break}
@@ -2398,43 +1760,49 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  case 'video':playVideo();break;
   case 'tutorial':playVideo(null,'tutorial');break;
  case 'chest':busy(async()=>{const n=await rpc('open_chest');ME.last_chest=todayKey();await refreshStats();toast(n?`+${n} pts · Cofre del día`:'Ya abriste el cofre de hoy');route()});break;
- case 'attend':busy(async()=>{await rpc('mark_attendance',{p_session:+id});await refreshStats();toast('+100 pts · Asistencia marcada');route()});break;
- case 'step':busy(async()=>{try{const ok=await rpc('complete_route_step',{p_step:+id});await refreshStats();toast(ok?'+30 pts · Paso de la ruta':'Paso marcado ✓')}catch(e){toast(errMsg(e))}route()});break;
+ case 'attend':modal(`<div class="box" role="dialog" aria-label="Confirmar asistencia"><div class="body" style="display:grid;gap:14px;padding:24px"><h3 style="margin:0;font-size:20px">Confirma tu asistencia</h3><p class="meta" style="margin:0">Durante la clase en vivo dicen un código. Escríbelo aquí y sumas +40 pts.</p><div class="field"><label for="attC2">Código de la clase</label><input id="attC2" autocomplete="off" maxlength="12" style="text-transform:uppercase" placeholder="Ej: LEY4"></div><div class="row"><button class="btn" id="attGo">Confirmar</button><button class="btn ghost" data-act="close">Cancelar</button></div></div></div>`);$('#attGo').onclick=()=>busy(async()=>{const c=val('attC2');if(!c){toast('Escribe el código');return}try{const ok=await rpc('mark_attendance',{p_session:+id,p_code:c});closeModal();await afterAuto(ok?'+40 pts · Asistencia confirmada':'Asistencia confirmada');route()}catch(e){toast(errMsg(e))}});break;
+ case 'step':busy(async()=>{try{const ok=await rpc('complete_route_step',{p_step:+id});await refreshStats();toast(ok?'+100 pts · Módulo completo':'Paso marcado ✓')}catch(e){toast(errMsg(e))}route()});break;
  case 'openClass':openClass(+id);break;
- case 'watch':busy(async()=>{const ok=await rpc('mark_class_viewed',{p_class:+id});await refreshStats();if(ok)toast('+50 pts · Clase vista');closeModal();route()});break;
+ case 'watch':busy(async()=>{const ok=await rpc('mark_class_viewed',{p_class:+id});await refreshStats();if(ok)toast('+20 pts · Clase vista');closeModal();route()});break;
  case 'ctab':local.set('ctab',id);route();break;
  case 'pp':local.set('pp',id);route();break;
   case 'dropiClaim':modal(`<div class="box" role="dialog" aria-label="Dropi ${esc(id)}"><div class="body" style="display:grid;gap:14px;padding:24px"><h3 style="margin:0;font-size:20px">${flagImg(id)}Dropi ${esc(id)}</h3><p class="meta" style="margin:0">Escribe el correo con el que creaste tu cuenta de Dropi en ${esc(id)}. El equipo lo valida y te da <b>+20 pts</b>.</p><div class="field"><label for="drE">Correo de tu cuenta Dropi</label><input id="drE" type="email" value="${esc(ME.email||'')}" autocomplete="email"></div><div class="row"><button class="btn" id="drSend">Enviar al equipo</button><button class="btn ghost" data-act="close">Cancelar</button></div></div></div>`);
    $('#drSend').onclick=()=>busy(async()=>{const e=val('drE').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){toast('Escribe un correo válido');return}try{await rpc('report_dropi',{p_country:id,p_email:e});closeModal();toast('Enviado ✓ El equipo lo valida pronto');route()}catch(er){toast(errMsg(er))}});break;
-  case 'csvMembers':busy(async()=>{const rows=await q(sb.from('profiles').select('name,email,country,whatsapp,created_at').order('created_at'));const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv='\ufeff'+[['Nombre','Correo','País','WhatsApp','Fecha de ingreso'],...rows.map(r=>[r.name,r.email,r.country,r.whatsapp,r.created_at?new Date(r.created_at).toLocaleDateString('es'):''])].map(r=>r.map(cell).join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='miembros-leyendas-ecom.csv';document.body.appendChild(a);a.click();a.remove();toast(rows.length+' miembros descargados')});break;
+  case 'csvMembers':busy(async()=>{const rows=await rpc('admin_members');const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const dd=v=>v?new Date(v).toLocaleDateString('es'):'';const csv='\ufeff'+[['Correo','Estado','Nombre','País','WhatsApp','Autorizado','Primer ingreso','Último ingreso','Puntos','Motivo'],...rows.map(r=>[r.email,ST_L[r.status]||r.status,r.name,r.country,r.whatsapp,dd(r.added_at),dd(r.joined_at),dd(r.last_seen),r.points,r.status_note])].map(r=>r.map(cell).join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='miembros-leyendas-ecom.csv';document.body.appendChild(a);a.click();a.remove();toast(rows.length+' miembros descargados')});break;
  case 'cp':local.set('cp',id);local.set('calcFrom',null);route();break;
  case 'calcReset':local.set('calc_'+local.get('cp','Colombia'),null);local.set('calcFrom',null);route();break;
  case 'toCalc':{const p=(await q(sb.from('products').select('*').eq('id',+id).single())),c=(await calcDefaults()).find(x=>x.country===p.country);if(c){local.set('calc_'+c.country,{...Object.fromEntries(CF.map(([k])=>[k,+c[k]||0])),price:+p.price,cost:+p.cost});local.set('cp',c.country);local.set('calcFrom',p.name)}location.hash='calculadoras';break}
  case 'claim':busy(async()=>{const n=await rpc('claim_challenge',{p_id:+id});await refreshStats();toast(n?`+${n} pts · Reto cobrado`:'Reto cobrado');route()});break;
- case 'markDone':busy(async()=>{await rpc('mark_challenge_done',{p_id:+id});route()});break;
+ case 'markDone':break;
+ case 'sendReto':{const c=(window.__RETOS||{})[+id];modal(`<div class="box" role="dialog" aria-label="Enviar reto"><div class="body" style="display:grid;gap:14px;padding:24px"><span class="pill gold">+${c?c.xp:''} pts al aprobar</span><h3 style="margin:0;font-size:20px">${esc(c?c.title:'Reto')}</h3><div class="field"><label for="rtB">Cuéntanos qué hiciste (puedes pegar links)</label><textarea id="rtB" rows="4" maxlength="3000"></textarea></div><div class="field"><label for="rtF">Captura (opcional)</label><input id="rtF" type="file" accept="image/*"></div><div class="row"><button class="btn" id="rtGo">Enviar al equipo</button><button class="btn ghost" data-act="close">Cancelar</button></div></div></div>`);
+  $('#rtGo').onclick=()=>busy(async()=>{const b=val('rtB'),f=$('#rtF').files[0];if(b.length<5&&!f){toast('Cuéntanos qué hiciste o sube una captura');return}const u=f?await upload(f,'retos/'+ME.id):null;await rpc('submit_challenge',{p_id:+id,p_body:b,p_proof:u});closeModal();toast('Enviado. El equipo lo revisa pronto');route()});break}
  case 'rk':local.set('rk',id);route();break;
+ case 'rcat':local.set('rcat',id);route();break;
  case 'fire':busy(async()=>{await q(sb.from('achievement_fires').insert({user_id:ME.id,achievement_id:+id}));route()});break;
  case 'story':story(window.__ACH[+id]);break;
  case 'copy':copy(id);break;
  case 'tc':local.set('tc',id);route();break;
+ case 'rbc':local.set('rbc',id);route();break;
  case 'bp':local.set('bp',id);route();break;
  case 'fill':{const i=$('#msgIn');i.value=id;i.focus();break}
  case 'follow':busy(async()=>{const u=val('u_'+id);if(!u){toast('Escribe tu usuario para que el equipo lo revise');return}await q(sb.from('social_follows').insert({user_id:ME.id,network:id,username:u}));toast('Enviado al equipo para validar');route()});break;
  // admin
  case 'atab':local.set('atab',id);route();break;
- case 'review':busy(async()=>{const fn={achievement:'admin_review_achievement',follow:'admin_review_follow',revenue:'admin_review_revenue',dropi:'admin_review_dropi'}[el.dataset.kind];await rpc(fn,{p_id:+id,p_ok:el.dataset.ok==='1'});toast(el.dataset.ok==='1'?'Aprobado':'Rechazado');route()});break;
+ case 'review':busy(async()=>{const fn={achievement:'admin_review_achievement',follow:'admin_review_follow',revenue:'admin_review_revenue',dropi:'admin_review_dropi',challenge:'admin_review_challenge'}[el.dataset.kind];await rpc(fn,{p_id:+id,p_ok:el.dataset.ok==='1'});toast(el.dataset.ok==='1'?'Aprobado':'Rechazado');route()});break;
  case 'openConv':openConv(id,el.dataset.name);break;
+ case 'mstatus':{const sel=[...(window.__MSEL||[])];if(!sel.length){toast('Selecciona al menos un miembro');break}const lb={suspended:'suspender',revoked:'revocar',active:'reactivar'}[id];if(el.dataset.confirm!=='1'){el.dataset.confirm='1';el.textContent='¿Seguro? Toca otra vez';return}busy(async()=>{const n=await rpc('admin_set_status',{p_emails:sel,p_status:id,p_note:val('mNote')});toast(`${n} ${n===1?'miembro':'miembros'}: listo (${lb})`);route()});break}
  case 'bulk':busy(async()=>{const em=(val('bulk').match(/[^\s,;"']+@[^\s,;"']+\.[^\s,;"']+/g)||[]);if(!em.length){toast('No encontré correos válidos');return}let n=0;for(let i=0;i<em.length;i+=500)n+=await rpc('admin_add_emails',{p_emails:em.slice(i,i+500)});toast(`${n} correos nuevos autorizados`);route()});break;
- case 'saveMeet':busy(async()=>{const u=val('meet_'+id);if(u&&!safeUrl(u)){toast('El link debe empezar por https://');return}await q(sb.from('live_sessions').update({meet_url:u}).eq('id',+id));toast('Link guardado')});break;
+ case 'saveMeet':busy(async()=>{const u=val('meet_'+id);if(u&&!safeUrl(u)){toast('El link debe empezar por https://');return}await q(sb.from('live_sessions').update({meet_url:u}).eq('id',+id));await rpc('admin_set_code',{p_session:+id,p_code:val('code_'+id)});toast('Link y código guardados')});break;
  case 'addLive':busy(async()=>{const t=val('lsT'),d=val('lsD');if(!t||!d){toast('Escribe título, fecha y hora');return}await q(sb.from('live_sessions').insert({title:t,starts_at:new Date(d+':00-05:00').toISOString(),meet_url:safeUrl(val('lsU')),host:'Sergio y equipo'}));toast('Clase programada');route()});break;
  case 'addClass':busy(async()=>{const t=val('clT'),u=val('clV');if(!t){toast('Escribe el título');return}if(!u||!ytEmbed(u)){toast('Pega o arrastra el link del video de YouTube');return}const own=document.querySelector('[name="cv"]:checked')?.value==='own';const img=own?await upload($('#clI').files[0],'classes'):null;if(own&&!img){toast('Elige la imagen de portada o usa la de YouTube');return}await q(sb.from('classes').insert({title:t,category:val('clC')||null,duration:val('clD')||null,description:val('clX')||null,video_url:u,cover_url:img}));SIDX=null;toast('Clase publicada');route()});break;
  case 'addProd':busy(async()=>{const n=val('pN'),v=+val('pV'),c=+val('pC');if(!n||!v||!c){toast('Completa producto, precio y costo');return}const img=await upload($('#pI').files[0],'products');await q(sb.from('products').insert({name:n,country:val('pP'),price:v,cost:c,category:val('pK')||null,week_label:val('pW')||null,dropi_url:safeUrl(val('pL'))||null,creatives_url:safeUrl(val('pR'))||null,why:val('pY')||null,image_url:img}));toast('Producto publicado');route()});break;
  case 'addEvent':busy(async()=>{const t=val('evT');if(!t){toast('Escribe el nombre del evento');return}const f=val('evF');await q(sb.from('events').insert({title:t,kind:val('evK'),place:val('evL')||null,description:val('evD')||null,starts_at:f?new Date(f+'T12:00:00Z').toISOString():null}));toast('Evento publicado. Les aparece a todos al entrar');route()});break;
  case 'addWh':busy(async()=>{const n=val('bN');if(!n){toast('Escribe el nombre de la bodega');return}const img=await upload($('#bL').files[0],'warehouses');await q(sb.from('warehouses').insert({name:n,country:val('bP'),city:val('bC')||null,whatsapp:val('bW')||null,email:val('bM')||null,benefits:val('bB').split('\n').map(s=>s.trim()).filter(Boolean),how_to:val('bH')||null,logo_url:img}));toast('Bodega agregada');route()});break;
  case 'addTool':busy(async()=>{const n=val('tN');if(!n){toast('Escribe el nombre');return}const img=await upload($('#tI').files[0],'tools');await q(sb.from('tools').insert({name:n,category:val('tC'),code:val('tK')||null,link:safeUrl(val('tL'))||null,description:val('tD')||null,website:safeUrl(val('tW'))||null,logo_url:img,position:99}));toast('Herramienta agregada');route()});break;
- case 'saveSettings':busy(async()=>{const rows=[['welcome_video_url','sV'],['tutorial_video_url','sT'],['whatsapp_url','sW'],['cambio_url','sC'],['drive_url','sD']].map(([k,i])=>({key:k,value:val(i)}));await q(sb.from('settings').upsert(rows));rows.forEach(r=>SET[r.key]=r.value);toast('Ajustes guardados')});break;
+ case 'addRes':busy(async()=>{const t=val('rsTt'),u=val('rsUr');if(!t){toast('Escribe el título');return}if(u&&!safeUrl(u)){toast('El link debe empezar por https://');return}await q(sb.from('resources').insert({title:t,kind:val('rsK'),category:val('rsCt'),country:val('rsPa')||null,url:safeUrl(u)||null,description:val('rsDs')||null}));SIDX=null;toast('Recurso publicado');route()});break;
+ case 'saveSettings':busy(async()=>{const rows=[['welcome_video_url','sV'],['tutorial_video_url','sT'],['whatsapp_url','sW'],['cambio_url','sC'],['drive_url','sD'],['prize_week','sPw'],['prize_month','sPm']].map(([k,i])=>({key:k,value:val(i)}));await q(sb.from('settings').upsert(rows));rows.forEach(r=>SET[r.key]=r.value);toast('Ajustes guardados')});break;
  case 'saveCalc':busy(async()=>{const row={};CF.forEach(([k])=>row[k]=+val(`cd_${id}_${k}`)||0);await q(sb.from('calc_defaults').update(row).eq('country',id));CALC=null;toast('Valores de '+id+' guardados')});break;
- case 'loadManage':busy(async()=>{const T=[['classes','Clases','title'],['products','Productos','name'],['events','Eventos','title'],['warehouses','Bodegas','name'],['tools','Herramientas','name'],['route_modules','Módulos de la ruta','title'],['route_steps','Pasos de la ruta','title']];const res=await Promise.all(T.map(([t])=>q(sb.from(t).select('*').order('id',{ascending:false}).limit(50))));
+ case 'loadManage':busy(async()=>{const T=[['classes','Clases','title'],['products','Productos','name'],['events','Eventos','title'],['warehouses','Bodegas','name'],['tools','Herramientas','name'],['route_modules','Módulos de la ruta','title'],['route_steps','Pasos de la ruta','title'],['resources','Biblioteca','title']];const res=await Promise.all(T.map(([t])=>q(sb.from(t).select('*').order('id',{ascending:false}).limit(50))));
   $('#manage').innerHTML=T.map(([t,l,f],i)=>`<div><div class="eyebrow" style="margin:8px 0">${l}</div><div class="rank-table">${res[i].map(r=>`<div class="rrow" style="grid-template-columns:1fr auto"><span>${esc(r[f])}</span><span class="row"><button class="btn ghost sm" data-act="edit" data-t="${t}" data-id="${r.id}">Editar</button>${OWNER()?`<button class="btn ghost sm" data-act="del" data-t="${t}" data-id="${r.id}">Borrar</button>`:''}</span></div>`).join('')||'<p class="meta" style="padding:10px">Vacío</p>'}</div></div>`).join('')});break;
  case 'del':if(!OWNER()){toast('Solo el dueño puede borrar');break}if(el.dataset.confirm!=='1'){el.dataset.confirm='1';el.textContent='¿Seguro? Toca otra vez';el.style.borderColor='var(--gold)';return}busy(async()=>{await q(sb.from(el.dataset.t).delete().eq('id',+id));el.closest('.rrow').remove();toast('Borrado')});break;
  }});
