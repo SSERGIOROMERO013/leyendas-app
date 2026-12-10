@@ -842,3 +842,26 @@ html[data-theme=light] .leavenote{background:#F4F4F5;border-color:#E4E4E7;border
 .pareto2 .psteps span{background:none;border:1.5px solid #D92D20;color:#D92D20}
 @media(max-width:760px){.benhero{padding:22px}.benhero h2{font-size:24px}.benstats{grid-template-columns:1fr}.benstats>div+div{border-left:none;border-top:1px solid var(--line)}.benstats>div{padding:12px 4px}.benstats b{font-size:24px}.pareto2{padding:18px}.ptrophy{display:none}}
 html[data-theme=light] .ben:hover{border-color:#CFCFD4}
+/* v17 fase 1: miembros, diagnóstico, biblioteca */
+.mrow{grid-template-columns:22px minmax(0,1fr) auto auto auto!important;cursor:pointer}
+.mrow input[type=checkbox]{width:18px;height:18px;accent-color:#D92D20;margin:0}
+.mrow input:disabled{opacity:.35}
+.msel{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;z-index:2}
+.msel input{flex:1 1 180px;min-width:0;background:var(--ink);border:1px solid var(--line2,var(--line));border-radius:10px;padding:9px 12px;color:var(--fg)}
+.msel input:focus{outline:none;border-color:#55555c}
+#mF{margin-top:8px}
+.dq{display:grid;gap:8px}
+.dq>b{font-size:15px}
+.choice.row2{display:flex;flex-wrap:wrap;gap:8px}
+.choice.row2 button{flex:1 1 auto;min-width:120px;text-align:center;padding:10px 12px}
+.res .rkind{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:#D92D20}
+.res h4{margin:0 0 4px}
+.res .meta{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:640px){
+ .mrow{grid-template-columns:22px minmax(0,1fr) auto!important}
+ .mrow>span.meta,.mrow>.num{display:none}
+ .choice.row2 button{min-width:calc(50% - 4px)}
+}
+@media (max-width:860px){.msel{bottom:96px}}
+.field input[type=radio],.field input[type=checkbox]{width:18px;height:18px;min-width:18px;padding:0;margin:0 6px 0 0;background:none;border:0;flex:none;vertical-align:middle;accent-color:#D92D20}
+.covopt span{min-width:0}
