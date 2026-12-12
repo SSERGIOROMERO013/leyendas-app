@@ -89,9 +89,6 @@ main{min-width:0;padding-block:24px 96px;padding-left:max(16px,env(safe-area-ins
 .ladder{display:flex;gap:6px;flex-wrap:wrap}
 .ladder span{font-size:11px;padding:3px 8px;border-radius:6px;background:var(--ink);color:var(--muted)}
 .ladder span.on{background:var(--gold);color:#fff;font-weight:800}
-.chest{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:12px;justify-items:start;align-content:start}
-.chest-ico{font-size:44px;line-height:1;transition:transform .3s}
-.chest.open .chest-ico{transform:scale(1.15) rotate(-6deg)}
 .reward{background:var(--ink);border:1px dashed var(--gold);border-radius:10px;padding:10px 12px;width:100%}
 
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
@@ -672,10 +669,6 @@ body{font-size:16px}
 /* ================= v13: ideas aprobadas ================= */
 .eiw{display:contents}.ei{display:inline-block;vertical-align:-.15em;flex:none}
 /* racha */
-.wdots{display:flex;gap:4px;margin-top:2px}
-.wd{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:700;color:var(--muted);background:var(--ink);border:1px solid var(--line)}
-.wd.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.wd.today:not(.on){border-color:var(--muted)}
 .lvnext{font-size:12px!important;color:var(--muted)}
 /* camino */
 .camino{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 4px 14px;gap:0;scrollbar-width:thin}
@@ -710,7 +703,6 @@ body{font-size:16px}
 @media(prefers-reduced-motion:reduce){.tourhole{transition:none}}
 @media(max-width:760px){.statrow{grid-template-columns:repeat(2,minmax(0,1fr))}.statrow>div:nth-child(3){border-left:0}.statrow>div:nth-child(n+3){border-top:1px solid var(--line)}}
 .cnode.cur .cring{background:conic-gradient(var(--accent) calc(var(--pc)*1%),color-mix(in srgb,var(--accent) 40%,var(--line)) 0)}
-@media(max-width:760px){.wdots{gap:3px}.wd{width:18px;height:18px;font-size:9.5px}}
 .logo-tile.own{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .leavenote{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--accent) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;color:var(--fg)}
 .leavenote .ei{color:var(--accent);margin-top:2px}
@@ -855,7 +847,7 @@ html[data-theme=light] .leavenote{background:#F4F4F5;border-color:#E4E4E7;border
 @media(max-width:760px){.benhero{padding:22px}.benhero h2{font-size:24px}.benstats{grid-template-columns:1fr}.benstats>div+div{border-left:none;border-top:1px solid var(--line)}.benstats>div{padding:12px 4px}.benstats b{font-size:24px}.pareto2{padding:18px}.ptrophy{display:none}}
 html[data-theme=light] .ben:hover{border-color:#CFCFD4}
 /* v17 fase 1: miembros, diagnóstico, biblioteca */
-.mrow{grid-template-columns:22px minmax(0,1fr) auto auto auto!important;cursor:pointer}
+.mrow{grid-template-columns:22px minmax(0,1fr) auto auto auto;cursor:pointer}
 .mrow input[type=checkbox]{width:18px;height:18px;accent-color:#D92D20;margin:0}
 .mrow input:disabled{opacity:.35}
 .msel{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;z-index:2}
@@ -870,7 +862,7 @@ html[data-theme=light] .ben:hover{border-color:#CFCFD4}
 .res h4{margin:0 0 4px}
 .res .meta{display:flex;flex-wrap:wrap;gap:6px}
 @media (max-width:640px){
- .mrow{grid-template-columns:22px minmax(0,1fr) auto!important}
+ .mrow{grid-template-columns:22px minmax(0,1fr) auto}
  .mrow>span.meta,.mrow>.num{display:none}
  .choice.row2 button{min-width:calc(50% - 4px)}
 }
@@ -1008,7 +1000,7 @@ function ytWatch(fr,onDone,onProg){if(!fr)return;const id='yt'+(++WID);fr.id=id;
  const hello=()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id,channel:'widget'}),'*')}catch(e){}};
  fr.addEventListener('load',()=>{hello();let k=0;const iv=setInterval(()=>{if(fired||!document.body.contains(fr)||++k>15){clearInterval(iv);return}hello()},1000)})}
 window.addEventListener('message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(_){return}if(!/(^|\.)youtube(-nocookie)?\.com$/.test(h))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}if(d&&d.id&&WATCH[d.id]&&d.info)WATCH[d.id](d.info)});
-async function afterAuto(msg){let p=0;try{p=await rpc('sync_route')||0}catch(e){}try{const r=await rpc('checkin');if(r&&r.pts)p+=r.pts}catch(e){}await refreshStats();const t=[msg,p?'+'+p+' pts extra (módulo o semana activa)':''].filter(Boolean).join(' · ');if(t)toast(t)}
+async function afterAuto(msg){const [a,r]=await Promise.all([rpc('sync_route').catch(()=>0),STATS.semana_activa?null:rpc('checkin').catch(()=>null)]);const p=(a||0)+(r&&r.pts||0);await refreshStats();const t=[msg,p?'+'+p+' pts extra (módulo o semana activa)':''].filter(Boolean).join(' · ');if(t)toast(t)}
 const isAuto=s=>!!(s.auto||s.class_id);
 const stepPts=s=>s.auto==='video'||s.auto==='tutorial'?20:s.auto==='avatar'?0:s.class_id||s.auto==='class'?20:s.auto==='attend'?40:s.auto==='question'?10:0;
 const stepPtsTxt=s=>stepPts(s)?' · +'+stepPts(s)+' pts':'';
@@ -1053,8 +1045,9 @@ sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){RECOV=true
 (async()=>{const {data}=await sb.auth.getSession();if(data.session)boot(data.session);else{$('#login').hidden=false}})();
 
 async function boot(session){
+ const accP=rpc('my_access').catch(()=>'active');
  try{ME=(await q(sb.from('profiles').select('*').eq('id',session.user.id).single()))}catch(e){toast('No pudimos cargar tu perfil');return}
- let acc='active';try{acc=await rpc('my_access')}catch(e){}
+ const acc=await accP;
  if(acc!=='active'){$('#login').hidden=true;$('#app').hidden=false;modal(`<div class="box" role="dialog" aria-label="Acceso pausado"><div class="body" style="display:grid;gap:14px;padding:26px"><img src="${LOGO}" alt="" width="64" height="64" style="border-radius:14px"><h3 style="margin:0;font-size:22px">Tu acceso está pausado</h3><p class="meta" style="margin:0">Tu cuenta y tu progreso siguen guardados. Si crees que es un error o quieres volver a la comunidad, escríbele al equipo de Leyendas Ecom por el grupo de WhatsApp de tu país.</p><div><button class="btn ghost" data-act="logout">Cerrar sesión</button></div></div></div>`,false);return}
  $('#login').hidden=true;$('#app').hidden=false;
  sb.from('profiles').update({last_seen:new Date().toISOString()}).eq('id',ME.id).then(()=>{});
@@ -1195,7 +1188,6 @@ ${ME.stage?'':`<button class="panel welcome" data-act="diag"><span class="avatar
  ${startVideos(nx)}
  <div class="section-title"><h3>Continúa aprendiendo</h3><a href="#clases">Ver todas</a></div>
  ${classes.length?`<div class="grid">${classes.map(c=>classCard(c,viewed.has(c.id))).join('')}</div>`:empty('Pronto subimos las primeras clases','Mientras tanto, empieza tu ruta.')}`;tick();maybeTour()};
-function weekDots(){const days=new Set(STATS.racha_days||[]),out=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*864e5);const k=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(d);const l=new Intl.DateTimeFormat('es',{weekday:'narrow',timeZone:TZ}).format(d);out.push(`<span class="wd ${days.has(k)?'on':''} ${i===0?'today':''}" title="${k}">${l.toUpperCase()}</span>`)}return `<div class="wdots" aria-label="Días que entraste esta semana">${out.join('')}</div>`}
 function videoCard(){return `<div class="video" role="button" tabindex="0" data-act="video" aria-label="Ver video de bienvenida"><span class="play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l14 8-14 8z"/></svg></span><div><span class="pill hot">MENSAJE DE SERGIO</span><div style="font-family:var(--display);font-weight:800;font-size:20px;margin-top:6px">Por qué creé Leyendas Ecom</div></div></div>`}
 function badgesWon(c){return [true,c.route>=4,c.views>=1,c.classes>0&&c.views>=c.classes,c.att>=2,c.qs>=3,c.follows>=2,c.ach>=1].filter(Boolean).length}
 function badges(c){const B=[['🔥','Leyenda nueva','Entraste a la comunidad',true],['🧭','Primeros pasos','4 pasos de la ruta',c.route>=4],['🎬','Primera clase','Viste tu primera clase',c.views>=1],['📚','Clases completas','Viste todas las clases',c.classes>0&&c.views>=c.classes],['📅','Asistencia seguida','2 clases en vivo',c.att>=2],['🙋','Preguntón','Hiciste 3 preguntas',c.qs>=3],['📲','Seguidor','Sigues 2 redes',c.follows>=2],['💰','Primera venta','Logro aprobado',c.ach>=1]];
@@ -1446,12 +1438,12 @@ R.admin=async()=>{if(!STAFF()){location.hash='inicio';return}
    <div class="form-grid">${field('rmT','Nuevo módulo')}<div class="field"><label for="rmL">Nivel</label><select id="rmL"><option value="1">1 · Arranque</option><option value="2">2 · Primera venta</option><option value="3">3 · Escalar</option></select></div>${field('rmD','Descripción corta','',true)}</div><div><button class="btn ghost" data-act="addMod">Agregar módulo</button></div>
    <div class="form-grid" style="border-top:1px solid var(--line);padding-top:12px"><div class="field"><label for="rsM">Módulo</label><select id="rsM">${mods.map(m=>`<option value="${m.id}">${lvOf(m)} · ${esc(m.title)}</option>`).join('')}</select></div>${field('rsT','Título del paso')}<div class="field"><label for="rsC">Video de la clase (opcional)</label><select id="rsC">${CLO}</select></div>${field('rsD','Qué debe hacer el miembro','',true)}${field('rsB','Texto del botón (si no hay video)','placeholder="Ver herramientas"')}${field('rsU','A dónde lleva el botón','placeholder="#herramientas o https://..."')}</div><div><button class="btn ghost" data-act="addStep">Agregar paso</button></div></div>
   <div class="leader"><div class="section-title"><h3>🗂️ Editar o borrar contenido</h3><span class="meta">Cambia logos, portadas, links y textos</span></div><div id="manage" class="list"><button class="btn ghost" data-act="loadManage">Ver contenido publicado</button></div></div>`}
- if(tab==='miembros'){var MEM=await rpc('admin_members').catch(()=>[]),MLOG=await rpc('admin_member_log').catch(()=>[]);window.__MEM=MEM;}
+ if(tab==='miembros'){var [MEM,MLOG]=await Promise.all([rpc('admin_members').catch(()=>[]),rpc('admin_member_log').catch(()=>[])]);}
  if(tab==='miembros')body=`<div class="kpis"><div class="kpi"><span class="eyebrow">Autorizados</span><b>${MEM.length}</b></div><div class="kpi"><span class="eyebrow">Ya entraron</span><b>${MEM.filter(m=>m.joined_at).length}</b></div><div class="kpi"><span class="eyebrow">Activos 7 días</span><b style="color:var(--teal)">${MEM.filter(m=>m.last_seen&&Date.now()-new Date(m.last_seen)<7*864e5).length}</b></div><div class="kpi"><span class="eyebrow">Nunca entraron</span><b style="color:var(--coral)">${MEM.filter(m=>!m.joined_at&&m.status==='active').length}</b></div></div>
  <div class="leader"><div class="section-title"><h3>Miembros</h3><span class="meta">Suspender o revocar quita el acceso, pero guarda su progreso</span></div>
   <div class="filterbar"><input id="mS" type="search" placeholder="Buscar por nombre o correo…" aria-label="Buscar miembro"><div class="chips" id="mF">${[['all','Todos'],['active','Con acceso'],['never','Nunca entraron'],['inactive','Inactivos +14 días'],['suspended','Suspendidos'],['revoked','Revocados']].map(([k,l],i)=>`<button type="button" class="${i===0?'on':''}" data-mf="${k}">${l}</button>`).join('')}</div></div>
   <div id="mList" class="rank-table"></div>
-  ${OWNER()?`<div class="msel"><span class="meta" id="mSel">0 seleccionados</span><input id="mNote" placeholder="Motivo (opcional)" maxlength="200"><button class="btn ghost sm" data-act="mstatus" data-id="suspended">Suspender</button><button class="btn ghost sm" data-act="mstatus" data-id="revoked">Revocar</button><button class="btn sm" data-act="mstatus" data-id="active">Reactivar</button></div>`:''}
+  ${OWNER()?`<div class="msel"><span class="meta" id="mSel">0 seleccionados</span><input id="mNote" placeholder="Motivo (opcional)" maxlength="200"><button class="btn ghost sm" data-ms="suspended">Suspender</button><button class="btn ghost sm" data-ms="revoked">Revocar</button><button class="btn sm" data-ms="active">Reactivar</button></div>`:''}
   <details class="calcdet"><summary>Historial de cambios de acceso</summary><div class="rank-table">${MLOG.map(l=>`<div class="rrow" style="grid-template-columns:1fr auto"><div style="min-width:0"><b>${esc(l.email)}</b><div class="meta">${esc({added:'Autorizado',active:'Reactivado',suspended:'Suspendido',revoked:'Revocado'}[l.action]||l.action)}${l.note?' · '+esc(l.note):''} · por ${esc(l.by_email||'equipo')}</div></div><span class="meta">${new Date(l.created_at).toLocaleString('es',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</span></div>`).join('')||'<p class="meta" style="padding:10px">Aún no hay cambios.</p>'}</div></details></div>
  <div class="leader"><div class="section-title"><h3>Autorizar correos</h3><span class="meta">${MEM.length} autorizados</span></div><p class="meta" style="margin:0">Pega los correos (uno por línea o separados por coma) o sube un archivo CSV. Solo esos correos podrán entrar.</p><div class="field"><label for="bulk">Correos</label><textarea id="bulk" rows="6" placeholder="ana@gmail.com&#10;pedro@hotmail.com"></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="meta" id="bulkPrev"></span><button class="btn" data-act="bulk">Autorizar correos</button><label class="btn ghost" for="csv" style="cursor:pointer">Subir CSV</label><input id="csv" type="file" accept=".csv,.txt" hidden></div></div>
  <div class="leader"><div class="section-title"><h3>Registro de miembros</h3></div><p class="meta" style="margin:0">Descarga correo, estado, nombre, país, WhatsApp, último ingreso y puntos de todos los autorizados. Se abre en Excel o Google Sheets.</p><div><button class="btn ghost" data-act="csvMembers">Descargar registro (CSV)</button></div></div>
@@ -1462,14 +1454,17 @@ R.admin=async()=>{if(!STAFF()){location.hash='inicio';return}
  $('#view').innerHTML=await top('Panel del equipo','Todo lo que el equipo maneja, en un solo lugar')+`<div class="chips">${T.map(([k,l])=>`<button class="${k===tab?'on':''}" data-act="atab" data-id="${k}">${l}${k==='aprobar'&&pc?` (${pc})`:''}</button>`).join('')}</div>${body}`;
  if(tab==='miembros')bindMembers(MEM);
  bindClassForm();bindImport();bindPicker('bL');bindPicker('tI');bindPicker('pI');const csv=$('#csv');if(csv)csv.onchange=()=>{const f=csv.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#bulk').value=r.result};r.readAsText(f)}};
+const withBtn=async(btn,fn)=>{btn.disabled=true;try{await fn()}catch(er){toast(errMsg(er))}finally{btn.disabled=false}};
+const parseEmails=t=>[...new Set(String(t).toLowerCase().match(/[^\s,;"']+@[^\s,;"']+\.[^\s,;"']+/g)||[])];
 const ST_L={active:'Con acceso',suspended:'Suspendido',revoked:'Revocado'};
 function bindMembers(MEM){let f='all';const sel=new Set();const box=$('#mList'),sI=$('#mS');
  const draw=()=>{const t=norm(sI.value.trim()),now=Date.now();const L=MEM.filter(m=>(!t||norm((m.name||'')+' '+m.email).includes(t))&&(f==='all'||(f==='active'&&m.status==='active')||(f==='never'&&!m.joined_at&&m.status==='active')||(f==='inactive'&&m.joined_at&&m.status==='active'&&(!m.last_seen||now-new Date(m.last_seen)>14*864e5))||m.status===f));
   box.innerHTML=L.slice(0,300).map(m=>`<label class="rrow mrow"><input type="checkbox" data-em="${esc(m.email)}" ${sel.has(m.email)?'checked':''} ${m.is_admin||m.is_support||!OWNER()?'disabled':''}><div style="min-width:0"><b>${esc(m.name||m.email)}</b><div class="meta">${esc(m.email)}${m.country?' · '+esc(m.country):''}${m.is_admin?' · Admin':m.is_support?' · Soporte':''}</div></div><span class="pill ${m.status==='active'?'':'hot'}">${ST_L[m.status]||m.status}</span><span class="meta">${m.joined_at?(m.last_seen?'Entró '+new Date(m.last_seen).toLocaleDateString('es',{day:'numeric',month:'short'}):'Entró'):'Nunca entró'}</span><span class="num meta">${Number(m.points||0).toLocaleString('es')} pts</span></label>`).join('')+(L.length>300?`<p class="meta" style="padding:10px">Mostrando 300 de ${L.length}. Usa el buscador.</p>`:'')||'<p class="meta" style="padding:10px">Nadie con ese filtro.</p>';
   box.querySelectorAll('[data-em]').forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.em):sel.delete(c.dataset.em);const s2=$('#mSel');if(s2)s2.textContent=sel.size+' seleccionados'})};
  sI.oninput=draw;document.querySelectorAll('#mF [data-mf]').forEach(b=>b.onclick=()=>{f=b.dataset.mf;document.querySelectorAll('#mF button').forEach(x=>x.classList.toggle('on',x===b));draw()});
- window.__MSEL=sel;draw();
- const bk=$('#bulk'),pv=$('#bulkPrev');if(bk&&pv)bk.oninput=()=>{const em=[...new Set((bk.value.toLowerCase().match(/[^\s,;"']+@[^\s,;"']+\.[^\s,;"']+/g)||[]))],have=new Set(MEM.map(m=>m.email));const nw=em.filter(e=>!have.has(e)).length;pv.textContent=em.length?`${nw} nuevos · ${em.length-nw} ya estaban`:''}}
+ document.querySelectorAll('[data-ms]').forEach(el=>el.onclick=()=>{const st=el.dataset.ms;if(!sel.size){toast('Selecciona al menos un miembro');return}if(el.dataset.confirm!=='1'){el.dataset.confirm='1';el.textContent='¿Seguro? Toca otra vez';return}withBtn(el,async()=>{const n=await rpc('admin_set_status',{p_emails:[...sel],p_status:st,p_note:val('mNote')});toast(`${n} ${n===1?'miembro':'miembros'}: listo (${{suspended:'suspender',revoked:'revocar',active:'reactivar'}[st]})`);route()})});
+ draw();
+ const bk=$('#bulk'),pv=$('#bulkPrev'),have=new Set(MEM.map(m=>m.email));if(bk&&pv)bk.oninput=()=>{const em=parseEmails(bk.value);const nw=em.filter(e=>!have.has(e)).length;pv.textContent=em.length?`${nw} nuevos · ${em.length-nw} ya estaban`:''}}
 async function openConv(member,name){const msgs=await rpc('message_authors',{p_member:member});$('#convBox').innerHTML=chatBox(msgs,name,'Conversación con el miembro',false);bindChat(member);$('#convBox').scrollIntoView({behavior:'smooth'})}
 
 /* ---------- país (todos los del mundo) + WhatsApp ---------- */
@@ -1538,9 +1533,10 @@ async function askAttendance(){const wd=new Intl.DateTimeFormat('en-US',{weekday
  const start=new Date(todayKey()+'T00:00:00-05:00').toISOString(),end=new Date(todayKey()+'T23:59:59-05:00').toISOString();
  const s=(await q(sb.from('live_sessions').select(LIVE).gte('starts_at',start).lte('starts_at',end).limit(1)))[0];if(!s||!liveOpen(s))return false;
  const done=(await q(sb.from('attendance').select('session_id').eq('user_id',ME.id).eq('session_id',s.id))).length;if(done)return false;
- modal(`<div class="box" role="dialog" aria-label="Asistencia"><div class="body" style="padding:24px"><span class="pill hot">● CLASE DE HOY</span><h3 style="font-size:24px">¿Entraste a la clase en vivo de hoy?</h3><p class="meta" style="margin:0">Escribe el código que dijeron durante la clase. Confirmar tu asistencia suma +40 pts.</p><div class="field"><label for="attC">Código de la clase</label><input id="attC" autocomplete="off" maxlength="12" style="text-transform:uppercase" placeholder="Ej: LEY4"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="attY">Confirmar asistencia</button><button class="btn ghost" id="attN">Hoy no pude entrar</button></div></div></div>`,false);
- $('#attY').onclick=async()=>{const c=val('attC');if(!c){toast('Escribe el código de la clase');return}try{const ok=await rpc('mark_attendance',{p_session:s.id,p_code:c});local.set(k,true);await afterAuto(ok?'+40 pts · Asistencia confirmada':'Asistencia confirmada');closeModal();route()}catch(e){toast(errMsg(e))}};
- $('#attN').onclick=()=>{local.set(k,true);closeModal()};return true}
+ attendCode(s.id,{title:'¿Entraste a la clase en vivo de hoy?',today:true,onSkip:()=>local.set(k,true),onOk:()=>local.set(k,true)});return true}
+function attendCode(sid,o){modal(`<div class="box" role="dialog" aria-label="Asistencia"><div class="body" style="display:grid;gap:14px;padding:24px">${o.today?'<span class="pill hot" style="justify-self:start">● CLASE DE HOY</span>':''}<h3 style="margin:0;font-size:22px">${o.title}</h3><p class="meta" style="margin:0">Durante la clase en vivo dicen un código. Escríbelo aquí y sumas +40 pts.</p><div class="field"><label for="attC">Código de la clase</label><input id="attC" autocomplete="off" maxlength="12" style="text-transform:uppercase" placeholder="Ej: LEY4"></div><div class="row"><button class="btn" id="attY">Confirmar asistencia</button><button class="btn ghost" id="attN">${o.onSkip?'Hoy no pude entrar':'Cancelar'}</button></div></div></div>`,!o.today);
+ $('#attY').onclick=e=>withBtn(e.currentTarget,async()=>{const c=val('attC');if(!c){toast('Escribe el código de la clase');return}try{const ok=await rpc('mark_attendance',{p_session:sid,p_code:c});o.onOk&&o.onOk();closeModal();await afterAuto(ok?'+40 pts · Asistencia confirmada':'Asistencia confirmada');route()}catch(e){toast(errMsg(e))}});
+ $('#attN').onclick=()=>{o.onSkip&&o.onSkip();closeModal()}}
 async function showEvents(all){const ev=await q(sb.from('events').select('*').order('starts_at',{ascending:true,nullsFirst:false}));const seen=new Set((await q(sb.from('event_seen').select('event_id').eq('user_id',ME.id))).map(x=>x.event_id));
  const list=all?ev:ev.filter(e=>!seen.has(e.id));if(!list.length){if(all)toast('No hay eventos por ahora');return false}
  modal(`<div class="box" role="dialog" aria-label="Eventos"><div class="body" style="padding:22px"><div class="eyebrow">🔔 ${all?'Eventos de la comunidad':'Nuevo evento'}</div><div class="list">${list.map(e=>{const d=e.starts_at?new Date(e.starts_at):null;return `<div class="event"><div class="date">${d?`<b>${d.getUTCDate()}</b><small>${d.toLocaleDateString('es',{month:'short',timeZone:'UTC'})}</small>`:'<b>📣</b>'}</div><div style="min-width:0"><span class="pill hot">${esc(String(e.kind).toUpperCase())}</span><b style="display:block;margin-top:4px">${esc(e.title)}</b><div class="meta">${esc(e.place||'')}</div>${e.description?`<p class="meta" style="margin:4px 0 0">${esc(e.description)}</p>`:''}</div></div>`}).join('')}</div><div><button class="btn" id="evOk">Entendido</button></div></div></div>`,false);
@@ -1655,8 +1651,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  case 'saveEdit':busy(()=>saveEdit(el.dataset.t,+id));break;
  case 'video':playVideo();break;
   case 'tutorial':playVideo(null,'tutorial');break;
- case 'chest':busy(async()=>{const n=await rpc('open_chest');ME.last_chest=todayKey();await refreshStats();toast(n?`+${n} pts · Cofre del día`:'Ya abriste el cofre de hoy');route()});break;
- case 'attend':modal(`<div class="box" role="dialog" aria-label="Confirmar asistencia"><div class="body" style="display:grid;gap:14px;padding:24px"><h3 style="margin:0;font-size:20px">Confirma tu asistencia</h3><p class="meta" style="margin:0">Durante la clase en vivo dicen un código. Escríbelo aquí y sumas +40 pts.</p><div class="field"><label for="attC2">Código de la clase</label><input id="attC2" autocomplete="off" maxlength="12" style="text-transform:uppercase" placeholder="Ej: LEY4"></div><div class="row"><button class="btn" id="attGo">Confirmar</button><button class="btn ghost" data-act="close">Cancelar</button></div></div></div>`);$('#attGo').onclick=()=>busy(async()=>{const c=val('attC2');if(!c){toast('Escribe el código');return}try{const ok=await rpc('mark_attendance',{p_session:+id,p_code:c});closeModal();await afterAuto(ok?'+40 pts · Asistencia confirmada':'Asistencia confirmada');route()}catch(e){toast(errMsg(e))}});break;
+ case 'attend':attendCode(+id,{title:'Confirma tu asistencia'});break;
  case 'step':busy(async()=>{try{const ok=await rpc('complete_route_step',{p_step:+id});await refreshStats();toast(ok?'+100 pts · Módulo completo':'Paso marcado ✓')}catch(e){toast(errMsg(e))}route()});break;
  case 'openClass':openClass(+id);break;
  case 'watch':busy(async()=>{const ok=await rpc('mark_class_viewed',{p_class:+id});await refreshStats();if(ok)toast('+20 pts · Clase vista');closeModal();route()});break;
@@ -1669,7 +1664,6 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  case 'calcReset':local.set('calc_'+local.get('cp','Colombia'),null);local.set('calcFrom',null);route();break;
  case 'toCalc':{const p=(await q(sb.from('products').select('*').eq('id',+id).single())),c=(await calcDefaults()).find(x=>x.country===p.country);if(c){local.set('calc_'+c.country,{...Object.fromEntries(CF.map(([k])=>[k,+c[k]||0])),price:+p.price,cost:+p.cost});local.set('cp',c.country);local.set('calcFrom',p.name)}location.hash='calculadoras';break}
  case 'claim':busy(async()=>{const n=await rpc('claim_challenge',{p_id:+id});await refreshStats();toast(n?`+${n} pts · Reto cobrado`:'Reto cobrado');route()});break;
- case 'markDone':break;
  case 'sendReto':{const c=(window.__RETOS||{})[+id];modal(`<div class="box" role="dialog" aria-label="Enviar reto"><div class="body" style="display:grid;gap:14px;padding:24px"><span class="pill gold">+${c?c.xp:''} pts al aprobar</span><h3 style="margin:0;font-size:20px">${esc(c?c.title:'Reto')}</h3><div class="field"><label for="rtB">Cuéntanos qué hiciste (puedes pegar links)</label><textarea id="rtB" rows="4" maxlength="3000"></textarea></div><div class="field"><label for="rtF">Captura (opcional)</label><input id="rtF" type="file" accept="image/*"></div><div class="row"><button class="btn" id="rtGo">Enviar al equipo</button><button class="btn ghost" data-act="close">Cancelar</button></div></div></div>`);
   $('#rtGo').onclick=()=>busy(async()=>{const b=val('rtB'),f=$('#rtF').files[0];if(b.length<5&&!f){toast('Cuéntanos qué hiciste o sube una captura');return}const u=f?await upload(f,'retos/'+ME.id):null;await rpc('submit_challenge',{p_id:+id,p_body:b,p_proof:u});closeModal();toast('Enviado. El equipo lo revisa pronto');route()});break}
  case 'rk':local.set('rk',id);route();break;
@@ -1686,8 +1680,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  case 'atab':local.set('atab',id);route();break;
  case 'review':busy(async()=>{const fn={achievement:'admin_review_achievement',follow:'admin_review_follow',revenue:'admin_review_revenue',dropi:'admin_review_dropi',challenge:'admin_review_challenge'}[el.dataset.kind];await rpc(fn,{p_id:+id,p_ok:el.dataset.ok==='1'});toast(el.dataset.ok==='1'?'Aprobado':'Rechazado');route()});break;
  case 'openConv':openConv(id,el.dataset.name);break;
- case 'mstatus':{const sel=[...(window.__MSEL||[])];if(!sel.length){toast('Selecciona al menos un miembro');break}const lb={suspended:'suspender',revoked:'revocar',active:'reactivar'}[id];if(el.dataset.confirm!=='1'){el.dataset.confirm='1';el.textContent='¿Seguro? Toca otra vez';return}busy(async()=>{const n=await rpc('admin_set_status',{p_emails:sel,p_status:id,p_note:val('mNote')});toast(`${n} ${n===1?'miembro':'miembros'}: listo (${lb})`);route()});break}
- case 'bulk':busy(async()=>{const em=(val('bulk').match(/[^\s,;"']+@[^\s,;"']+\.[^\s,;"']+/g)||[]);if(!em.length){toast('No encontré correos válidos');return}let n=0;for(let i=0;i<em.length;i+=500)n+=await rpc('admin_add_emails',{p_emails:em.slice(i,i+500)});toast(`${n} correos nuevos autorizados`);route()});break;
+ case 'bulk':busy(async()=>{const em=parseEmails(val('bulk'));if(!em.length){toast('No encontré correos válidos');return}let n=0;for(let i=0;i<em.length;i+=500)n+=await rpc('admin_add_emails',{p_emails:em.slice(i,i+500)});toast(`${n} correos nuevos autorizados`);route()});break;
  case 'saveMeet':busy(async()=>{const u=val('meet_'+id);if(u&&!safeUrl(u)){toast('El link debe empezar por https://');return}await q(sb.from('live_sessions').update({meet_url:u}).eq('id',+id));await rpc('admin_set_code',{p_session:+id,p_code:val('code_'+id)});toast('Link y código guardados')});break;
  case 'addLive':busy(async()=>{const t=val('lsT'),d=val('lsD');if(!t||!d){toast('Escribe título, fecha y hora');return}await q(sb.from('live_sessions').insert({title:t,starts_at:new Date(d+':00-05:00').toISOString(),meet_url:safeUrl(val('lsU')),host:'Sergio y equipo'}));toast('Clase programada');route()});break;
  case 'addClass':busy(async()=>{const t=val('clT'),u=val('clV');if(!t){toast('Escribe el título');return}if(!u||!ytEmbed(u)){toast('Pega o arrastra el link del video de YouTube');return}const own=document.querySelector('[name="cv"]:checked')?.value==='own';const img=own?await upload($('#clI').files[0],'classes'):null;if(own&&!img){toast('Elige la imagen de portada o usa la de YouTube');return}await q(sb.from('classes').insert({title:t,category:val('clC')||null,duration:val('clD')||null,description:val('clX')||null,video_url:u,cover_url:img}));SIDX=null;toast('Clase publicada');route()});break;
